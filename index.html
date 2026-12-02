@@ -126,12 +126,12 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><a href="#q17">Polarización; cargas ligadas de volumen y de superficie.</a><span class="tag ok">lista</span></li>
   <li><a href="#q18">Desplazamiento \(\mathbf D\); condiciones de borde.</a><span class="tag ok">lista</span></li>
   <li><a href="#q19">Dieléctrico lineal; susceptibilidad y permitividad.</a><span class="tag ok">lista</span></li>
-  <li class="todo">Energía en un dieléctrico lineal: \(W=\tfrac12\int\mathbf D\cdot\E\,d\tau\).<span class="tag no">pendiente</span></li>
+  <li><a href="#q20">Energía en un dieléctrico lineal: \(W=\tfrac12\int\mathbf D\cdot\E\,d\tau\).</a><span class="tag ok">lista</span></li>
 </ol>
 <h3>Corrientes y magnetostática</h3>
 <ol start="21">
-  <li class="todo">Corriente; densidades superficial y volumétrica; cómo se relacionan.<span class="tag no">pendiente</span></li>
-  <li class="todo">Fuerza magnética sobre corrientes lineales, superficiales y volumétricas.<span class="tag no">pendiente</span></li>
+  <li><a href="#q21">Corriente; densidades superficial y volumétrica; cómo se relacionan.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q22">Fuerza magnética sobre corrientes lineales, superficiales y volumétricas.</a><span class="tag ok">lista</span></li>
   <li class="todo">Ecuación de continuidad ⇔ conservación de la carga.<span class="tag no">pendiente</span></li>
   <li class="todo">Corriente estacionaria; ley de Biot-Savart.<span class="tag no">pendiente</span></li>
   <li class="todo">A partir de Biot-Savart, ley de Ampère (integral y diferencial).<span class="tag no">pendiente</span></li>
@@ -1389,7 +1389,158 @@ $$\boxed{\epsilon_r \equiv 1+\chi_e = \frac{\epsilon}{\eo}}$$
 
 <p class="libro">Griffiths: §4.4.1 «Susceptibility, Permittivity, Dielectric Constant», pág. 179–181 (PDF 196–198), ec. 4.30–4.34, tabla 4.2.</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 20 a 22 (energía en dieléctricos, densidades de corriente, fuerza magnética sobre corrientes). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q20">20 · Energía en un sistema dieléctrico lineal: \(W=\tfrac12\int\mathbf D\cdot\E\,d\tau\) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Muestre que la energía almacenada en un sistema dieléctrico lineal puede escribirse como \(W=\frac12\int\mathbf D\cdot\E\,d\tau\).</div>
+
+<div class="box pre">Trabajo para traer carga \(dW=V\,dq\) (pregunta 5) · \(\nabla\cdot\mathbf D=\rho_f\) (pregunta 18) · \(\mathbf D=\epsilon\E\) (pregunta 19) · integración por partes como en la pregunta 6.</div>
+
+<h3>Planteo</h3>
+<p>«Energía del sistema» = trabajo para armarlo. Con dieléctricos, lo natural es: el dieléctrico (sin polarizar) ya está en su lugar y nosotros traemos la carga <b>libre</b> de a poquito, dejando que el material se polarice como quiera. Contamos solo el trabajo que hacemos sobre la carga libre.</p>
+
+<div class="step"><span class="n">1</span>
+<p><b>Trabajo para un incremento de carga libre.</b> Si la densidad de carga libre aumenta en \(\Delta\rho_f\), traer esa carga desde el infinito a un lugar donde el potencial es \(V\) cuesta (pregunta 5, \(W=QV\)):</p>
+$$\Delta W = \int(\Delta\rho_f)\,V\,d\tau .$$
+<div class="box why">Al agregar carga libre, la polarización y la carga ligada también cambian, pero nosotros solo empujamos la carga libre: ese es el trabajo que hacemos.</div>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Usar \(\nabla\cdot\mathbf D=\rho_f\).</b> El incremento de carga libre produce un incremento \(\Delta\mathbf D\), con \(\Delta\rho_f=\nabla\cdot(\Delta\mathbf D)\):</p>
+$$\Delta W = \int[\nabla\cdot(\Delta\mathbf D)]\,V\,d\tau .$$
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Integración por partes.</b> Regla del producto: \(\nabla\cdot[(\Delta\mathbf D)V]=[\nabla\cdot(\Delta\mathbf D)]V+\Delta\mathbf D\cdot\nabla V\). Despejando, integrando y usando \(\nabla V=-\E\):</p>
+$$\Delta W = \oint_S V\,\Delta\mathbf D\cdot\da + \int(\Delta\mathbf D)\cdot\E\,d\tau .$$
+<p>Integrando sobre <b>todo el espacio</b>, el término de superficie se anula (igual que en la pregunta 6: los campos caen rápido lejos de una distribución localizada). Queda</p>
+$$\Delta W = \int(\Delta\mathbf D)\cdot\E\,d\tau .$$
+<p>Hasta acá vale para <b>cualquier</b> material.</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Usar que el medio es lineal.</b> Con \(\mathbf D=\epsilon\E\) (\(\epsilon\) fija en cada punto):</p>
+$$\tfrac12\Delta(\mathbf D\cdot\E) = \tfrac12\Delta(\epsilon E^2) = \epsilon\,\E\cdot\Delta\E = (\Delta\mathbf D)\cdot\E \quad\text{(para incrementos infinitesimales)} .$$
+<p>Entonces</p>
+$$\Delta W = \Delta\left(\frac12\int\mathbf D\cdot\E\,d\tau\right).$$
+<div class="box why">\(\Delta(E^2)=2\E\cdot\Delta\E\) es la regla de la cadena para un incremento chico. Y \(\epsilon\,\Delta\E=\Delta(\epsilon\E)=\Delta\mathbf D\) porque \(\epsilon\) no cambia.</div>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Sumar todos los incrementos</b> desde carga libre cero (campos nulos) hasta la configuración final:</p>
+$$\boxed{W = \frac12\int\mathbf D\cdot\E\,d\tau}$$
+<p>En el vacío \(\mathbf D=\eo\E\) y se recupera \(\frac{\eo}{2}\int E^2\,d\tau\) (pregunta 6).</p>
+</div>
+
+<div class="box warn"><b>¿Y la fórmula \(\frac{\eo}{2}\int E^2\)?</b> No está mal: responde otra pregunta. \(\frac{\eo}{2}\int E^2\) es el trabajo de colocar <i>todas</i> las cargas (libres y ligadas) una por una, y no incluye la energía «de resorte» para estirar y girar las moléculas. \(\frac12\int\mathbf D\cdot\E\) es el trabajo de traer la carga libre dejando que el material responda, y sí incluye esa energía (indirectamente, porque la fuerza que hacés depende de la carga ligada). Lo que nos interesa en la práctica es lo segundo.</div>
+
+<div class="box warn">No se puede partir de \(\frac12\int\rho_fV\,d\tau\) «por analogía» con la pregunta 6: esa fórmula vale con la carga total, no en general con la libre. Por eso se arma incremento por incremento.</div>
+
+<div class="box key">\(\Delta W=\int\Delta\rho_fV=\int(\nabla\cdot\Delta\mathbf D)V\) ⇒ por partes ⇒ \(\int\Delta\mathbf D\cdot\E\). Si el medio es lineal, \(\Delta\mathbf D\cdot\E=\tfrac12\Delta(\mathbf D\cdot\E)\) ⇒ \(W=\tfrac12\int\mathbf D\cdot\E\).</div>
+
+<p class="libro">Griffiths: §4.4.3 «Energy in Dielectric Systems», pág. 191–193 (PDF 208–210), ec. 4.55–4.58 y la discusión posterior (nota 12 sobre \(\frac12\int\rho_fV\)).</p>
+
+<!-- ===================================================== -->
+<h2 id="q21">21 · Corriente; densidades superficial y volumétrica de corriente <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Defina corriente, densidad superficial de corriente, y densidad volumétrica de corriente. Explique cómo estas tres nociones se relacionan entre ellas.</div>
+
+<div class="box pre">Densidades de carga \(\lambda\), \(\sigma\), \(\rho\) · velocidad de las cargas.</div>
+
+<h3>Corriente (en un cable)</h3>
+<div class="step"><span class="n">1</span>
+<p><b>Definición.</b> La corriente \(I\) en un cable es la <b>carga por unidad de tiempo</b> que pasa por un punto. Se mide en amperes: \(1\,\text{A}=1\,\text{C/s}\). Por convención, cargas negativas moviéndose a la izquierda cuentan igual que positivas moviéndose a la derecha (casi todos los efectos dependen del producto \(q\mathbf v\)).</p>
+</div>
+<div class="step"><span class="n">2</span>
+<p><b>En términos de la carga que se mueve.</b> Si una densidad lineal de carga móvil \(\lambda\) avanza con velocidad \(v\), en un tiempo \(\Delta t\) pasa por el punto un tramo de largo \(v\Delta t\), con carga \(\lambda v\Delta t\). Dividiendo por \(\Delta t\):</p>
+$$\boxed{\mathbf I = \lambda\,\mathbf v}$$
+<p>Es un vector (apunta hacia donde se mueve la carga positiva). \(\lambda\) es solo la carga que <b>se mueve</b>: en un cable neutro, las cargas fijas no cuentan.</p>
+</div>
+
+<h3>Densidad superficial de corriente \(\mathbf K\)</h3>
+<div class="step"><span class="n">3</span>
+<p>Cuando la carga fluye sobre una superficie, tomamos una cinta de ancho \(dl_\perp\) <b>perpendicular al flujo</b>. Si por ella pasa una corriente \(dI\):</p>
+$$\boxed{\mathbf K \equiv \frac{d\mathbf I}{dl_\perp}} \qquad\text{(corriente por unidad de ancho; A/m)}$$
+<p>Con densidad superficial de carga móvil \(\sigma\) y velocidad \(\mathbf v\): \(\mathbf K=\sigma\mathbf v\) (mismo argumento que el paso 2, por unidad de ancho).</p>
+</div>
+
+<h3>Densidad volumétrica de corriente \(\mathbf J\)</h3>
+<div class="step"><span class="n">4</span>
+<p>Cuando la carga fluye en una región 3D, tomamos un tubito de sección \(da_\perp\) <b>perpendicular al flujo</b>. Si por él pasa \(dI\):</p>
+$$\boxed{\mathbf J \equiv \frac{d\mathbf I}{da_\perp}} \qquad\text{(corriente por unidad de área; A/m}^2\text{)}$$
+<p>Con densidad de carga móvil \(\rho\) y velocidad \(\mathbf v\): \(\mathbf J=\rho\mathbf v\).</p>
+</div>
+
+<h3>Cómo se relacionan</h3>
+<div class="step"><span class="n">5</span>
+<p><b>De densidad a corriente total.</b> Integrando las definiciones:</p>
+<ul>
+  <li>Corriente que cruza una superficie \(S\) en un volumen: \(I=\int_S\mathbf J\cdot\da\) (el producto escalar se queda con la parte del área perpendicular al flujo, que es \(da_\perp\)).</li>
+  <li>Corriente que cruza una línea \(\mathcal C\) dibujada sobre una superficie: \(I=\int_{\mathcal C}\mathbf K\cdot\hat{\mathbf n}\,dl\), con \(\hat{\mathbf n}\) perpendicular a la línea dentro de la superficie.</li>
+</ul>
+</div>
+<div class="step"><span class="n">6</span>
+<p><b>De una a otra (límites).</b></p>
+<ul>
+  <li>Una corriente volumétrica en una capa muy delgada de espesor \(t\) se ve como superficial: \(\mathbf K=\int_0^t\mathbf J\,dz\) (integrar \(\mathbf J\) a través del espesor).</li>
+  <li>Una corriente superficial en una cinta muy angosta de ancho \(w\) se ve como una corriente en un cable: \(\mathbf I=\int_0^w\mathbf K\,dl_\perp\).</li>
+</ul>
+</div>
+<div class="step"><span class="n">7</span>
+<p><b>Equivalencia en las fórmulas.</b> Las tres describen «carga por velocidad»: \(\mathbf v\,dq\) es \(\lambda\mathbf v\,dl=\mathbf I\,dl\), \(\sigma\mathbf v\,da=\mathbf K\,da\) o \(\rho\mathbf v\,d\tau=\mathbf J\,d\tau\). Por eso, en cualquier fórmula (fuerza, Biot-Savart) se pasa de un caso a otro con</p>
+$$\boxed{\mathbf I\,dl \;\longleftrightarrow\; \mathbf K\,da \;\longleftrightarrow\; \mathbf J\,d\tau}$$
+<p>(análogo a \(\lambda\,dl\leftrightarrow\sigma\,da\leftrightarrow\rho\,d\tau\) para la carga).</p>
+</div>
+
+<div class="box key">\(I\) = carga/tiempo; \(K\) = corriente por unidad de ancho perpendicular al flujo; \(J\) = corriente por unidad de área perpendicular al flujo. \(\mathbf I=\lambda\mathbf v\), \(\mathbf K=\sigma\mathbf v\), \(\mathbf J=\rho\mathbf v\), y \(\mathbf I\,dl\leftrightarrow\mathbf K\,da\leftrightarrow\mathbf J\,d\tau\).</div>
+
+<p class="libro">Griffiths: §5.1.3 «Currents», pág. 208–212 (PDF 225–229), ec. 5.12–5.14 (\(I\)), 5.22–5.23 (\(K\)), 5.25–5.26 (\(J\)) · ec. 5.28 (\(I=\int\mathbf J\cdot d\mathbf a\)), pág. 213 · «diccionario» \(\mathbf I\,dl\leftrightarrow\mathbf K\,da\leftrightarrow\mathbf J\,d\tau\): ec. 5.30, pág. 214 (PDF 231).</p>
+
+<!-- ===================================================== -->
+<h2 id="q22">22 · Fuerza magnética sobre corrientes lineales, superficiales y volumétricas <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Escriba una expresión para la fuerza magnética sobre una distribución de corriente lineal, superficial y volumétrica.</div>
+
+<div class="box pre">Fuerza de Lorentz \(\F=Q(\E+\mathbf v\times\B)\) · pregunta 21 (\(\mathbf I=\lambda\mathbf v\), \(\mathbf K=\sigma\mathbf v\), \(\mathbf J=\rho\mathbf v\)) · fuerza sobre carga superficial con campo promedio (pregunta 8).</div>
+
+<div class="step"><span class="n">1</span>
+<p><b>Punto de partida.</b> La parte magnética de la fuerza de Lorentz sobre una carga \(Q\) con velocidad \(\mathbf v\) es \(\F_{\text{mag}}=Q(\mathbf v\times\B)\). Para una distribución, partimos en pedacitos \(dq\) y sumamos:</p>
+$$\F_{\text{mag}} = \int(\mathbf v\times\B)\,dq .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Cable (corriente lineal).</b> \(dq=\lambda\,dl\) y \(\lambda\mathbf v=\mathbf I\):</p>
+$$\F_{\text{mag}} = \int(\mathbf v\times\B)\lambda\,dl = \int(\mathbf I\times\B)\,dl .$$
+<p>Como \(\mathbf I\) apunta a lo largo del cable, igual que \(d\mathbf l\), se puede escribir \(\mathbf I\,dl=I\,d\mathbf l\):</p>
+$$\boxed{\F_{\text{mag}} = \int I\,(d\mathbf l\times\B)}$$
+<p>Si \(I\) es la misma en todo el cable (lo usual), sale afuera: \(\F_{\text{mag}}=I\int d\mathbf l\times\B\).</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Corriente superficial.</b> \(dq=\sigma\,da\) y \(\sigma\mathbf v=\mathbf K\):</p>
+$$\boxed{\F_{\text{mag}} = \int(\mathbf K\times\B)\,da}$$
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Corriente volumétrica.</b> \(dq=\rho\,d\tau\) y \(\rho\mathbf v=\mathbf J\):</p>
+$$\boxed{\F_{\text{mag}} = \int(\mathbf J\times\B)\,d\tau}$$
+</div>
+
+<div class="box why">Las tres son la misma fórmula con el reemplazo \(\mathbf I\,dl\leftrightarrow\mathbf K\,da\leftrightarrow\mathbf J\,d\tau\) de la pregunta 21: todas son \(\int(\mathbf v\,dq)\times\B\).</div>
+
+<div class="box warn">En la superficial, \(\B\) es <b>discontinuo</b> en una corriente superficial (igual que \(\E\) en una carga superficial). Hay que usar el <b>promedio</b> de los dos lados, por la misma razón que en la pregunta 8: el parche no se empuja a sí mismo.</div>
+
+<div class="box warn">\(\B\) es el campo <b>externo</b> a cada pedacito (el de las otras corrientes o de fuentes externas). Una corriente no ejerce fuerza neta sobre sí misma por su propio campo en el mismo punto.</div>
+
+<details><summary>Nota: la fuerza magnética no hace trabajo</summary>
+<p>\(Q(\mathbf v\times\B)\) es perpendicular a \(\mathbf v\), así que \(\F\cdot d\mathbf l=Q(\mathbf v\times\B)\cdot\mathbf v\,dt=0\). Cuando una espira con corriente sube por la fuerza magnética, el trabajo lo hace la fuente que mantiene la corriente (la batería); la fuerza magnética solo «redirige» ese esfuerzo (Griffiths, Ejemplo 5.3). Esto vuelve en la pregunta 39.</p>
+</details>
+
+<div class="box key">\(\F=\int(\mathbf v\times\B)\,dq\) y \(\mathbf v\,dq\) es \(I\,d\mathbf l\), \(\mathbf K\,da\) o \(\mathbf J\,d\tau\): \(\F=\int I\,d\mathbf l\times\B\), \(\int\mathbf K\times\B\,da\), \(\int\mathbf J\times\B\,d\tau\).</div>
+
+<p class="libro">Griffiths: §5.1.3 «Currents», pág. 209 (PDF 226), ec. 5.15–5.17 (lineal) · pág. 211–212 (PDF 228–229), ec. 5.24 (superficial, con la advertencia del promedio) y 5.27 (volumétrica) · Ejemplo 5.3.</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 23 a 25 (ecuación de continuidad, corriente estacionaria y Biot-Savart, ley de Ampère). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
