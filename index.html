@@ -159,9 +159,9 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><a href="#q38">Fem de movimiento; regla del flujo para una espira rectangular.</a><span class="tag ok">lista</span></li>
   <li><a href="#q39">Fem magnética aunque la fuerza magnética no hace trabajo.</a><span class="tag ok">lista</span></li>
   <li><a href="#q40">Ley de Faraday integral; relación con la regla del flujo.</a><span class="tag ok">lista</span></li>
-  <li class="todo">Forma diferencial de la ley de Faraday.<span class="tag no">pendiente</span></li>
-  <li class="todo">Inductancia mutua; fórmula de Neumann.<span class="tag no">pendiente</span></li>
-  <li class="todo">Autoinductancia y fuerza contraelectromotriz.<span class="tag no">pendiente</span></li>
+  <li><a href="#q41">Forma diferencial de la ley de Faraday.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q42">Inductancia mutua; fórmula de Neumann.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q43">Autoinductancia y fuerza contraelectromotriz.</a><span class="tag ok">lista</span></li>
   <li class="todo">Trabajo para crear una corriente: \(W=\tfrac12LI^2\).<span class="tag no">pendiente</span></li>
   <li class="todo">Energía magnética: \(W=\tfrac{1}{2\mu_0}\int B^2\,d\tau\).<span class="tag no">pendiente</span></li>
   <li class="todo">Incompatibilidad con la continuidad; corrección de Maxwell a Ampère.<span class="tag no">pendiente</span></li>
@@ -2196,7 +2196,7 @@ $$\boxed{\mu \equiv \mu_0(1+\chi_m)}, \qquad \mu_r \equiv \frac{\mu}{\mu_0} = 1+
 
 <div class="box enunciado">Defina resistividad y conductividad. Muestre que, en condiciones estacionarias, el campo eléctrico en materiales óhmicos satisface las mismas ecuaciones de electrostática sin cargas.</div>
 
-<div class="box pre">\(\nabla\cdot\mathbf J=0\) para corrientes estacionarias (pregunta 24) · \(\nabla\times\E=0\) y \(\E=-\nabla V\) (pregunta 2) · Laplace (pregunta 3).</div>
+<div class="box pre">\(\nabla\cdot\mathbf J=0\) para corrientes estacionarias (pregunta 24) · \(\nabla\times\E=0\) y \(\E=-\nabla V\) (pregunta 2) · Poisson/Laplace y unicidad (preguntas 3 y 10–12).</div>
 
 <h3>Definiciones</h3>
 <div class="step"><span class="n">1</span>
@@ -2368,7 +2368,7 @@ $$\frac{d\Phi}{dt}=\oint\B\cdot(\mathbf v\times\dl).$$
 
 <div class="box enunciado">Discuta cómo puede existir una fem magnética si la fuerza magnética no realiza trabajo.</div>
 
-<div class="box pre">Espira de la pregunta 38 · la fuerza magnética no trabaja: \(\mathbf F\perp\mathbf v\) (pregunta 26) · la fem es una integral en un instante fijo (pregunta 38).</div>
+<div class="box pre">Espira de la pregunta 38 · la fuerza magnética no trabaja porque \(\mathbf F\perp\mathbf v\) · la fem es una integral en un instante fijo (pregunta 38).</div>
 
 <div class="step"><span class="n">1</span>
 <p><b>La paradoja.</b> En la espira de la pregunta 38 circula una corriente y la resistencia se calienta: alguien entrega energía. La fem \(vBh\) sale de la fuerza magnética, pero la fuerza magnética <b>nunca hace trabajo</b>, porque siempre es perpendicular a la velocidad de la carga. ¿Quién paga, entonces?</p>
@@ -2499,7 +2499,185 @@ $$-\frac{d\Phi}{dt}=\oint\big(\E+\mathbf v\times\B\big)\cdot\dl=\mathcal E,$$
 
 <p class="libro">Griffiths: §7.2.1 «Faraday's Law», pág. 301–304 (PDF 318–321), ec. 7.14–7.17, ley de Lenz y Ejemplos 7.5–7.6.</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 41 a 43 (Faraday diferencial, inductancia mutua y fórmula de Neumann, autoinductancia y fuerza contraelectromotriz). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q41">41 · Ley de Faraday: de la forma integral a la diferencial <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Deduzca la forma diferencial de la Ley de Faraday a partir de su forma integral.</div>
+
+<div class="box pre">Ley de Faraday integral (pregunta 40) · teorema de Stokes \(\oint_{\partial S}\mathbf F\cdot\dl=\int_S(\nabla\times\mathbf F)\cdot\da\) · \(\nabla\cdot\B=0\).</div>
+
+<div class="step"><span class="n">1</span>
+<p><b>Punto de partida.</b> Para cualquier curva cerrada \(C\) quieta y cualquier superficie <b>fija</b> \(S\) con borde \(C\) (orientada con la mano derecha):</p>
+$$\oint_C\E\cdot\dl = -\frac{d}{dt}\int_S\B\cdot\da .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Meter la derivada dentro de la integral.</b> Como \(S\) no se mueve, los límites de integración no dependen del tiempo; lo único que cambia es \(\B\) en cada punto. Por eso la derivada total pasa adentro como derivada parcial:</p>
+$$\frac{d}{dt}\int_S\B(\r,t)\cdot\da = \int_S\frac{\partial\B}{\partial t}\cdot\da .$$
+<div class="box why">Es parcial porque, dentro de la integral, \(\B\) depende de \(\r\) y de \(t\), y derivamos con \(\r\) fijo (cada punto de \(S\) está quieto).</div>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Stokes en el lado izquierdo.</b> La circulación de \(\E\) por el borde es el flujo de su rotor por la superficie:</p>
+$$\oint_C\E\cdot\dl = \int_S(\nabla\times\E)\cdot\da .$$
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Juntamos todo en un solo miembro:</b></p>
+$$\int_S\Big(\nabla\times\E + \frac{\partial\B}{\partial t}\Big)\cdot\da = 0 \qquad\text{para toda superficie } S .$$
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Si la integral es cero para toda superficie, el integrando es cero.</b> Supongamos que en algún punto \(P\) el vector \(\mathbf G\equiv\nabla\times\E+\partial_t\B\) no fuera cero. Como es continuo, en un entorno de \(P\) apunta aproximadamente igual. Elegimos un disquito \(S\) centrado en \(P\), perpendicular a \(\mathbf G(P)\) y orientado como él. Entonces \(\mathbf G\cdot\da>0\) en todo el disquito, y la integral sería positiva, en contradicción con el paso 4. Por lo tanto \(\mathbf G=0\) en todos lados:</p>
+$$\boxed{\nabla\times\E = -\frac{\partial\B}{\partial t}}$$
+<p>Esta es la <b>ley de Faraday en forma diferencial</b>.</p>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Chequeos de consistencia.</b></p>
+<ul>
+  <li><b>Caso estático:</b> si \(\partial_t\B=0\), queda \(\nabla\times\E=0\), la electrostática. ✓</li>
+  <li><b>Divergencia de los dos lados:</b> \(\nabla\cdot(\nabla\times\E)=0\) siempre, así que necesitamos \(\frac{\partial}{\partial t}(\nabla\cdot\B)=0\). Eso se cumple porque \(\nabla\cdot\B=0\). ✓ (Es la misma propiedad que hace que el flujo \(\int_S\B\cdot\da\) no dependa de qué superficie se elija con borde \(C\), así que la forma integral está bien definida.)</li>
+  <li><b>Vuelta atrás:</b> integrando la forma diferencial sobre \(S\) y usando Stokes se recupera la integral. Las dos formas son equivalentes.</li>
+</ul>
+</div>
+
+<details><summary>Para qué sirve: calcular el \(\E\) inducido</summary>
+<p>Si no hay cargas, el campo inducido cumple \(\nabla\cdot\E=0\) y \(\nabla\times\E=-\partial_t\B\). Son las mismas ecuaciones que la magnetostática (\(\nabla\cdot\B=0\), \(\nabla\times\B=\mu_0\mathbf J\)) con \(\mu_0\mathbf J\to-\partial_t\B\). Por eso se puede usar todo lo de magnetostática, por ejemplo un «Ampère» con la forma integral de Faraday en problemas con simetría (Griffiths §7.2.2).</p>
+</details>
+
+<div class="box key">Superficie fija ⇒ \(\frac{d}{dt}\int\B\cdot d\mathbf a=\int\partial_t\B\cdot d\mathbf a\). Con Stokes, \(\int(\nabla\times\E+\partial_t\B)\cdot d\mathbf a=0\) para toda \(S\) ⇒ \(\nabla\times\E=-\partial_t\B\).</div>
+
+<p class="libro">Griffiths: §7.2.1, pág. 302 (PDF 319), ec. 7.15 → 7.16 («applying Stokes' theorem»). El libro lo hace en una línea; acá se justifica el paso de la derivada y el «para toda \(S\)».</p>
+
+<!-- ===================================================== -->
+<h2 id="q42">42 · Inductancia mutua y fórmula de Neumann <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Defina la inductancia entre dos espiras. Deduzca la fórmula de Neumann.</div>
+
+<div class="box pre">Biot–Savart (pregunta 24) · potencial vector de una corriente filiforme \(\mathbf A=\frac{\mu_0 I}{4\pi}\oint\frac{\dl'}{\sr}\) (preguntas 27 y 29) · \(\B=\nabla\times\mathbf A\) · Stokes · Faraday (pregunta 40).</div>
+
+<h3>Definición</h3>
+<div class="step"><span class="n">1</span>
+<p><b>Dos espiras quietas.</b> Por la espira 1 circula una corriente estacionaria \(I_1\), que produce un campo \(\B_1\). Algunas líneas de \(\B_1\) atraviesan la espira 2. Llamamos \(\Phi_2\) al flujo de \(\B_1\) a través de la espira 2:</p>
+$$\Phi_2=\int_{S_2}\B_1\cdot\da_2 .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>\(\Phi_2\) es proporcional a \(I_1\).</b> Por Biot–Savart,</p>
+$$\B_1=\frac{\mu_0}{4\pi}I_1\oint_1\frac{\dl_1\times\srh}{\sr^2},$$
+<p>y la corriente sale fuera de la integral: si se duplica \(I_1\), se duplica \(\B_1\) en todos lados y, por lo tanto, se duplica \(\Phi_2\). Entonces</p>
+$$\boxed{\Phi_2 = M_{21}\,I_1}$$
+<p>La constante de proporcionalidad \(M_{21}\) es la <b>inductancia mutua</b> de las dos espiras. Se mide en henrios (\(\text{H}=\text{V·s/A}\)).</p>
+</div>
+
+<h3>Fórmula de Neumann</h3>
+<div class="step"><span class="n">3</span>
+<p><b>Escribimos el flujo con el potencial vector.</b> Como \(\B_1=\nabla\times\mathbf A_1\), aplicamos Stokes sobre \(S_2\):</p>
+$$\Phi_2=\int_{S_2}(\nabla\times\mathbf A_1)\cdot\da_2=\oint_2\mathbf A_1\cdot\dl_2 .$$
+<div class="box why">Ventaja: pasamos de una integral de superficie (donde hay que elegir \(S_2\)) a una integral sobre la curva de la espira 2, que es lo que conocemos.</div>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Potencial vector de la espira 1.</b> Para una corriente filiforme (en el gauge de Coulomb):</p>
+$$\mathbf A_1(\r_2)=\frac{\mu_0 I_1}{4\pi}\oint_1\frac{\dl_1}{\sr},\qquad \sr=|\r_2-\r_1| ,$$
+<p>donde \(\r_1\) recorre la espira 1 y \(\r_2\) es el punto de la espira 2 donde evaluamos \(\mathbf A_1\).</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Sustituimos:</b></p>
+$$\Phi_2=\oint_2\Big(\frac{\mu_0 I_1}{4\pi}\oint_1\frac{\dl_1}{\sr}\Big)\cdot\dl_2=\frac{\mu_0 I_1}{4\pi}\oint_1\oint_2\frac{\dl_1\cdot\dl_2}{\sr}.$$
+<p>Comparando con \(\Phi_2=M_{21}I_1\):</p>
+$$\boxed{M_{21}=\frac{\mu_0}{4\pi}\oint_1\oint_2\frac{\dl_1\cdot\dl_2}{\sr}}$$
+<p>Esta es la <b>fórmula de Neumann</b>: una integral doble, una vuelta por cada espira, donde \(\sr\) es la distancia entre los dos elementos \(\dl_1\) y \(\dl_2\).</p>
+</div>
+
+<h3>Consecuencias</h3>
+<div class="step"><span class="n">6</span>
+<ol>
+  <li><b>\(M\) es puramente geométrico:</b> depende solo de las formas, tamaños y posiciones relativas de las espiras, no de las corrientes.</li>
+  <li><b>Es simétrico:</b> la integral no cambia si se intercambian 1 y 2 (\(\dl_1\cdot\dl_2=\dl_2\cdot\dl_1\) y \(\sr\) es la misma distancia). Entonces
+  $$M_{21}=M_{12}\equiv M .$$
+  El flujo por 2 cuando circula \(I\) por 1 es <b>igual</b> al flujo por 1 cuando circula la misma \(I\) por 2, sin importar las formas. Esto permite calcular \(M\) en el sentido que sea más fácil.</li>
+  <li><b>Inducción mutua:</b> si \(I_1\) varía (lentamente, para que Biot–Savart siga valiendo: régimen cuasiestático), por Faraday aparece en la espira 2 una fem
+  $$\mathcal E_2=-\frac{d\Phi_2}{dt}=-M\frac{dI_1}{dt},$$
+  aunque no haya cables conectando las espiras.</li>
+</ol>
+</div>
+
+<details><summary>Ejemplo del libro: un solenoide corto dentro de uno largo</summary>
+<p>Calcular el flujo del solenoide corto (campo complicado) a través del largo es difícil. Al revés es fácil: el largo tiene un campo uniforme \(B=\mu_0n_2I\) adentro, que atraviesa las \(n_1l\) vueltas de área \(\pi a^2\) del corto. Entonces \(M=\mu_0\pi a^2n_1n_2l\), y por la simetría \(M_{12}=M_{21}\) ese es también el valor del caso difícil.</p>
+</details>
+
+<div class="box warn">La fórmula de Neumann casi nunca se usa para calcular en la práctica (la integral doble es fea); su valor es conceptual: muestra que \(M\) es geométrico y simétrico.</div>
+
+<div class="box key">Biot–Savart es lineal en \(I_1\) ⇒ \(\Phi_2=M I_1\). \(\Phi_2=\oint_2\mathbf A_1\cdot d\mathbf l_2\) (Stokes) con \(\mathbf A_1=\frac{\mu_0I_1}{4\pi}\oint\frac{d\mathbf l_1}{\sr}\) ⇒ \(M=\frac{\mu_0}{4\pi}\oint\oint\frac{d\mathbf l_1\cdot d\mathbf l_2}{\sr}\): geométrico y simétrico.</div>
+
+<p class="libro">Griffiths: §7.2.3 «Inductance», pág. 310–313 (PDF 327–330), ec. 7.21–7.24 (Neumann: 7.22; simetría: 7.23), Ejemplo 7.10; potencial vector filiforme: ec. 5.63.</p>
+
+<!-- ===================================================== -->
+<h2 id="q43">43 · Autoinductancia y fuerza contraelectromotriz <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Explique qué es la autoinductancia y la fuerza contraelectromotriz.</div>
+
+<div class="box pre">Inductancia mutua (pregunta 42) · Faraday y ley de Lenz (pregunta 40) · fem (pregunta 37).</div>
+
+<div class="step"><span class="n">1</span>
+<p><b>Una espira también se induce a sí misma.</b> En la pregunta 42, una corriente variable en la espira 1 inducía fem en la 2. Pero el campo de la espira 1 también atraviesa <b>la propia espira 1</b>. Si su corriente cambia, cambia su propio flujo, y por Faraday aparece una fem <b>en la misma espira</b>.</p>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Definición.</b> Por el mismo argumento de linealidad de Biot–Savart, el flujo propio es proporcional a la corriente:</p>
+$$\boxed{\Phi = L\,I}$$
+<p>\(L\) es la <b>autoinductancia</b> (o simplemente inductancia) del circuito. Como \(M\), depende solo de la geometría (tamaño, forma, número de vueltas). Unidad: henrio.</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Fem autoinducida.</b> Si la corriente varía (régimen cuasiestático), por Faraday:</p>
+$$\boxed{\mathcal E=-\frac{d\Phi}{dt}=-L\frac{dI}{dt}}$$
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Fuerza contraelectromotriz.</b> \(L\) es siempre <b>positiva</b>, así que el signo menos (ley de Lenz) dice que la fem autoinducida <b>se opone al cambio de la corriente</b>:</p>
+<ul>
+  <li>si \(I\) crece (\(dI/dt>0\)), la fem empuja en contra de la corriente;</li>
+  <li>si \(I\) decrece, la fem empuja a favor, tratando de mantenerla.</li>
+</ul>
+<p>Por eso se la llama <b>fuerza contraelectromotriz</b> (<i>back emf</i>): siempre que uno intenta cambiar la corriente, tiene que pelear contra ella.</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Analogía con la masa.</b> \(L\) cumple en un circuito el papel que la masa cumple en mecánica: cuanto mayor \(L\), más cuesta cambiar la corriente, como cuanto mayor la masa, más cuesta cambiar la velocidad. La inductancia le da «inercia» a la corriente.</p>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Ejemplos.</b></p>
+<ul>
+  <li><b>Cortar un circuito:</b> la corriente cae a cero casi instantáneamente, \(dI/dt\) es enorme y la fem contraelectromotriz también. Por eso salta una chispa al desenchufar una plancha: la inducción intenta mantener la corriente aunque tenga que saltar el hueco.</li>
+  <li><b>Encender un circuito RL</b> (pila \(\mathcal E_0\), resistencia \(R\), inductancia \(L\)): la fem total es la de la pila más la autoinducida, y por Ohm
+  $$\mathcal E_0-L\frac{dI}{dt}=IR .$$
+  Con \(I(0)=0\), la solución es
+  $$I(t)=\frac{\mathcal E_0}{R}\Big(1-e^{-Rt/L}\Big).$$
+  Sin inductancia, la corriente saltaría de golpe a \(\mathcal E_0/R\); con \(L\) crece suavemente, con constante de tiempo \(\tau=L/R\).</li>
+</ul>
+<details><summary>Cómo se resuelve la ecuación del RL</summary>
+<p>Llamamos \(y=I-\mathcal E_0/R\). Entonces \(L\,\dot y=-Ry\), cuya solución es \(y=k\,e^{-Rt/L}\). Así \(I=\mathcal E_0/R+k\,e^{-Rt/L}\), y \(I(0)=0\) da \(k=-\mathcal E_0/R\).</p>
+</details>
+</div>
+
+<details><summary>Ejemplo: toroide de sección rectangular</summary>
+<p>Toroide con \(N\) vueltas, radio interior \(a\), exterior \(b\) y altura \(h\). Por Ampère, adentro \(B=\frac{\mu_0NI}{2\pi s}\). Flujo por una vuelta: \(\int_a^b\frac{\mu_0NI}{2\pi s}h\,ds=\frac{\mu_0NIh}{2\pi}\ln\frac ba\). Las \(N\) vueltas encadenan \(N\) veces ese flujo:</p>
+$$L=\frac{\mu_0N^2h}{2\pi}\ln\frac ba .$$
+<p>Notar el \(N^2\): una \(N\) viene del campo y otra de contar el flujo en cada vuelta.</p>
+</details>
+
+<div class="box warn">No se puede calcular \(L\) con Neumann poniendo la misma espira dos veces si el cable es infinitamente fino: cuando \(\dl_1\) y \(\dl_2\) coinciden, \(\sr\to0\) y la integral diverge. Hay que tener en cuenta el grosor del cable (o calcular el flujo directamente, como en el toroide).</div>
+
+<div class="box key">\(\Phi=LI\) (flujo propio), \(\mathcal E=-L\,dI/dt\). Con \(L>0\) y Lenz, la fem se opone a cualquier cambio de corriente: es la fuerza contraelectromotriz. \(L\) es la «masa» del circuito.</div>
+
+<p class="libro">Griffiths: §7.2.3, pág. 313–315 (PDF 330–332), ec. 7.25–7.28, Ejemplos 7.11 (toroide) y 7.12 (RL).</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 44 a 46 (energía ½LI², energía B²/2μ₀, corrección de Maxwell a Ampère). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
