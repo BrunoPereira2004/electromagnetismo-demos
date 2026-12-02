@@ -72,6 +72,9 @@ document.addEventListener("DOMContentLoaded", function () {
   .tag.no { background: #f3f4f6; color: #9ca3af; }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   details { margin: 10px 0; }
+  main table { border-collapse: collapse; margin: 12px 0; font-size: .95em; display: block; overflow-x: auto; }
+  main th, main td { border: 1px solid #d1d5db; padding: 6px 10px; text-align: left; vertical-align: top; }
+  main th { background: #f3f4f6; }
   summary { cursor: pointer; font-family: system-ui, sans-serif; color: var(--accent); }
   .top { font: 13px system-ui, sans-serif; float: right; }
   @media print { .top, summary { display: none; } details { display: block; } h2 { page-break-before: always; } }
@@ -153,9 +156,9 @@ document.addEventListener("DOMContentLoaded", function () {
 <ol start="36">
   <li><a href="#q36">Resistividad y conductividad; en régimen estacionario, \(\E\) en un óhmico cumple las ecuaciones de la electrostática sin cargas.</a><span class="tag ok">lista</span></li>
   <li><a href="#q37">Fuerza electromotriz; circulación de \(\E\) nula en un circuito estacionario.</a><span class="tag ok">lista</span></li>
-  <li class="todo">Fem de movimiento; regla del flujo para una espira rectangular.<span class="tag no">pendiente</span></li>
-  <li class="todo">Fem magnética aunque la fuerza magnética no hace trabajo.<span class="tag no">pendiente</span></li>
-  <li class="todo">Ley de Faraday integral; relación con la regla del flujo.<span class="tag no">pendiente</span></li>
+  <li><a href="#q38">Fem de movimiento; regla del flujo para una espira rectangular.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q39">Fem magnética aunque la fuerza magnética no hace trabajo.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q40">Ley de Faraday integral; relación con la regla del flujo.</a><span class="tag ok">lista</span></li>
   <li class="todo">Forma diferencial de la ley de Faraday.<span class="tag no">pendiente</span></li>
   <li class="todo">Inductancia mutua; fórmula de Neumann.<span class="tag no">pendiente</span></li>
   <li class="todo">Autoinductancia y fuerza contraelectromotriz.<span class="tag no">pendiente</span></li>
@@ -2288,7 +2291,215 @@ $$\int_{\text{afuera}}\E\cdot\dl = -\int_{\text{adentro}}\E\cdot\dl = \int_{\tex
 
 <p class="libro">Griffiths: §7.1.2 «Electromotive Force», pág. 292–293 (PDF 309–310), ec. 7.8–7.10.</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 38 a 40 (fem de movimiento y regla del flujo, la fuerza magnética no hace trabajo, ley de Faraday). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q38">38 · Fem de movimiento y regla del flujo <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Explique qué es la fem de movimiento. Deduzca la regla de flujo para esta fem, para el caso de una espira rectangular en movimiento uniforme relativo a un campo magnético fijo.</div>
+
+<div class="box pre">Fem \(\mathcal E=\oint\mathbf f\cdot\dl\) (pregunta 37) · fuerza de Lorentz \(\mathbf F=q(\E+\mathbf v\times\B)\) · regla de la mano derecha para orientar superficies (Stokes).</div>
+
+<h3>Qué es</h3>
+<div class="step"><span class="n">1</span>
+<p>Cuando un <b>cable se mueve dentro de un campo magnético</b>, las cargas del cable se mueven con él y sienten la fuerza magnética \(q\,\mathbf v\times\B\). Si esa fuerza tiene componente <b>a lo largo del cable</b>, empuja las cargas por el circuito: actúa como una fuente. La fem que produce se llama <b>fem de movimiento</b>:</p>
+$$\mathcal E = \oint \mathbf f_{\text{mag}}\cdot\dl .$$
+<p>Es el principio de los <b>generadores</b>.</p>
+</div>
+
+<h3>Planteo: espira rectangular</h3>
+<div class="step"><span class="n">2</span>
+<p><b>Geometría.</b> Hay un campo uniforme \(\B\) <b>entrando a la hoja</b> en una región (a la izquierda) y nada fuera de ella. La espira es un rectángulo:</p>
+<ul>
+  <li>Su lado izquierdo \(ab\) es vertical, de largo \(h\), y está <b>dentro</b> del campo.</li>
+  <li>El lado derecho (donde está la resistencia \(R\)) queda <b>fuera</b> del campo.</li>
+  <li>\(x\) es el largo de la parte de la espira que está dentro del campo.</li>
+</ul>
+<p>Toda la espira se mueve hacia la <b>derecha</b> con velocidad constante \(v\). Así \(x\) disminuye: \(\dfrac{dx}{dt}=-v\).</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Fuerza sobre las cargas del lado \(ab\).</b> Tomemos \(\hat{\mathbf x}\) a la derecha, \(\hat{\mathbf y}\) hacia arriba y \(\hat{\mathbf z}\) saliendo de la hoja. Entonces \(\mathbf v=v\,\hat{\mathbf x}\) y \(\B=-B\,\hat{\mathbf z}\):</p>
+$$\mathbf f_{\text{mag}}=\mathbf v\times\B = vB\,\big(\hat{\mathbf x}\times(-\hat{\mathbf z})\big) = vB\,\hat{\mathbf y}.$$
+<p>(Usamos \(\hat{\mathbf x}\times\hat{\mathbf z}=-\hat{\mathbf y}\).) La fuerza es <b>vertical, hacia arriba</b>, es decir, a lo largo del cable \(ab\): empuja la corriente de \(a\) a \(b\), en sentido <b>horario</b>.</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Calculamos la fem.</b> La integral se hace <b>en un instante fijo</b> (una «foto» de la espira), recorriendo en sentido horario. Tramo por tramo:</p>
+<ul>
+  <li><b>Lado \(ab\)</b>: \(\mathbf f_{\text{mag}}\) es paralela a \(\dl\) (las dos hacia arriba) y vale \(vB\) en todo el lado, así que aporta \(vB\,h\).</li>
+  <li><b>Lados horizontales</b>: la parte que está dentro del campo siente \(vB\hat{\mathbf y}\), que es perpendicular al cable (\(\dl\) horizontal). Aportan 0.</li>
+  <li><b>Lado derecho</b>: está fuera del campo, así que no hay fuerza. Aporta 0.</li>
+</ul>
+$$\boxed{\mathcal E = vBh}$$
+<div class="box why">¿Por qué \(\dl\) es vertical en \(ab\) si el cable se mueve hacia la derecha? Por la definición: la fem se calcula recorriendo el cable <b>en un instante</b>, no siguiendo a una carga en su movimiento. (La diferencia importa en la pregunta 39.)</div>
+</div>
+
+<h3>Regla del flujo</h3>
+<div class="step"><span class="n">5</span>
+<p><b>Flujo a través de la espira.</b> Definimos \(\Phi\equiv\int_S\B\cdot\da\). Orientamos la superficie con la mano derecha a partir del sentido de recorrido (horario), así que \(\da\) <b>entra a la hoja</b>, igual que \(\B\). Solo la parte de largo \(x\) tiene campo:</p>
+$$\Phi = B\,(h\,x).$$
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Derivamos en el tiempo.</b> \(B\) y \(h\) son constantes; solo cambia \(x\):</p>
+$$\frac{d\Phi}{dt} = Bh\,\frac{dx}{dt} = Bh\,(-v) = -vBh .$$
+</div>
+
+<div class="step"><span class="n">7</span>
+<p><b>Comparamos con el paso 4.</b> \(\mathcal E=vBh\) y \(\frac{d\Phi}{dt}=-vBh\). Entonces:</p>
+$$\boxed{\mathcal E = -\frac{d\Phi}{dt}}$$
+<p>Esta es la <b>regla del flujo</b>: la fem de movimiento es menos la tasa de cambio del flujo a través de la espira.</p>
+<div class="box why"><b>El signo.</b> El sentido positivo de recorrido y el de \(\da\) se eligen juntos con la mano derecha (dedos = recorrido, pulgar = \(\da\)). Si \(\mathcal E\) da negativa, la corriente circula en el sentido contrario al elegido.</div>
+</div>
+
+<details><summary>Generalización: vale para cualquier espira (no hace falta en el examen si piden el caso rectangular)</summary>
+<p>Sea una espira de forma arbitraria que se mueve (y hasta se deforma) en un \(\B\) estático. En un tiempo \(dt\), cada punto del cable se desplaza \(\mathbf v\,dt\). El cambio de flujo es el flujo a través de la «cinta» que barre la espira: el elemento de área de la cinta es \(\da=(\mathbf v\times\dl)\,dt\). Entonces</p>
+$$\frac{d\Phi}{dt}=\oint\B\cdot(\mathbf v\times\dl).$$
+<p>Por el producto mixto, \(\B\cdot(\mathbf v\times\dl)=-(\mathbf v\times\B)\cdot\dl\), así que \(\frac{d\Phi}{dt}=-\oint(\mathbf v\times\B)\cdot\dl=-\mathcal E\). (Griffiths usa la velocidad total \(\mathbf w=\mathbf v+\mathbf u\) de la carga, pero \(\mathbf u\parallel\dl\) no aporta al producto mixto.) Que el flujo sea el mismo a través de cualquier superficie con el mismo borde lo garantiza \(\nabla\cdot\B=0\).</p>
+</details>
+
+<div class="box warn">La regla del flujo es un atajo y no contiene física nueva: es la fuerza de Lorentz reescrita. Falla cuando la corriente no tiene un camino bien definido (disco de Faraday, corrientes de Foucault). En esos casos hay que volver a \(\mathbf f=\mathbf v\times\B\).</div>
+
+<div class="box key">El cable se mueve en \(\B\) ⇒ \(\mathbf f=\mathbf v\times\B\) a lo largo del cable ⇒ \(\mathcal E=vBh\). Como \(\Phi=Bhx\) y \(\dot x=-v\), \(\mathcal E=-d\Phi/dt\).</div>
+
+<p class="libro">Griffiths: §7.1.3 «Motional emf», pág. 294–298 (PDF 311–315), ec. 7.11–7.13; prueba general con la «cinta», Fig. 7.13; Ejemplo 7.4 (disco).</p>
+
+<!-- ===================================================== -->
+<h2 id="q39">39 · Fem magnética sin que la fuerza magnética haga trabajo <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Discuta cómo puede existir una fem magnética si la fuerza magnética no realiza trabajo.</div>
+
+<div class="box pre">Espira de la pregunta 38 · la fuerza magnética no trabaja: \(\mathbf F\perp\mathbf v\) (pregunta 26) · la fem es una integral en un instante fijo (pregunta 38).</div>
+
+<div class="step"><span class="n">1</span>
+<p><b>La paradoja.</b> En la espira de la pregunta 38 circula una corriente y la resistencia se calienta: alguien entrega energía. La fem \(vBh\) sale de la fuerza magnética, pero la fuerza magnética <b>nunca hace trabajo</b>, porque siempre es perpendicular a la velocidad de la carga. ¿Quién paga, entonces?</p>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>La velocidad real de una carga.</b> Una vez que hay corriente, una carga en el lado \(ab\) tiene <b>dos</b> velocidades:</p>
+<ul>
+  <li>\(v\,\hat{\mathbf x}\), heredada de la espira que se mueve;</li>
+  <li>\(u\,\hat{\mathbf y}\), su avance a lo largo del cable (la corriente).</li>
+</ul>
+<p>La velocidad total es \(\mathbf w=v\,\hat{\mathbf x}+u\,\hat{\mathbf y}\): la carga se mueve <b>en diagonal</b>.</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Fuerza magnética con la velocidad total</b> (\(\B=-B\hat{\mathbf z}\)):</p>
+$$\mathbf f_{\text{mag}}=\mathbf w\times\B = vB\,\hat{\mathbf y}\;-\;uB\,\hat{\mathbf x}.$$
+<p>(Usamos \(\hat{\mathbf x}\times(-\hat{\mathbf z})=\hat{\mathbf y}\) y \(\hat{\mathbf y}\times(-\hat{\mathbf z})=-\hat{\mathbf x}\).) Tiene dos componentes:</p>
+<ul>
+  <li>\(vB\) <b>vertical</b>: empuja la corriente (es la que da la fem);</li>
+  <li>\(uB\) <b>horizontal hacia la izquierda</b>: frena la espira.</li>
+</ul>
+<p>Comprobamos que no hace trabajo: \(\mathbf f_{\text{mag}}\cdot\mathbf w = (vB)(u) + (-uB)(v) = 0\). ✓</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Quién hace el trabajo.</b> Para que la espira siga a velocidad constante, alguien (la persona que tira) tiene que compensar la componente \(-uB\hat{\mathbf x}\). Ejerce, por unidad de carga,</p>
+$$\mathbf f_{\text{pull}} = uB\,\hat{\mathbf x}.$$
+<p>Esa fuerza llega a las cargas a través de la estructura del cable (las «paredes» del conductor). Calculamos el trabajo por unidad de carga mientras una carga recorre el lado \(ab\):</p>
+<ul>
+  <li>tarda \(t=h/u\) en subir la altura \(h\);</li>
+  <li>en ese tiempo avanza horizontalmente \(v\,t=vh/u\);</li>
+  <li>\(\mathbf f_{\text{pull}}\) es horizontal, así que solo cuenta el desplazamiento horizontal:</li>
+</ul>
+$$W_{\text{pull}}/q = (uB)\cdot\frac{vh}{u} = vBh = \mathcal E .$$
+<p>El trabajo de la persona por unidad de carga es <b>exactamente la fem</b>.</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Por qué no hay contradicción.</b> Las dos integrales se hacen sobre caminos distintos:</p>
+<ul>
+  <li>La <b>fem</b> se calcula recorriendo el cable en un instante (\(\dl\) a lo largo del cable). Ahí \(\mathbf f_{\text{pull}}\) no aporta, porque es perpendicular al cable.</li>
+  <li>El <b>trabajo</b> se calcula siguiendo a la carga en su trayectoria (diagonal, \(\mathbf w\,dt\)). Ahí \(\mathbf f_{\text{mag}}\) no aporta, porque es perpendicular a \(\mathbf w\).</li>
+</ul>
+<p>La fuerza magnética hace de <b>intermediaria</b>: no aporta energía, solo <b>redirige</b> el empuje horizontal de la persona hacia la dirección del cable. Es parecido a una rampa sin rozamiento: la normal no trabaja, pero cambia la dirección del movimiento.</p>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Balance de potencia (comprobación).</b> La fuerza total que la persona hace sobre el lado \(ab\) es la que compensa la fuerza magnética sobre la corriente, \(F=IhB\). Su potencia es \(Fv=IBhv=\mathcal E\,I\), que es justo la potencia que entrega la fem al circuito (y se disipa en \(R\)).</p>
+</div>
+
+<div class="box key">La fuerza magnética sobre una carga que se mueve en diagonal tiene una componente a lo largo del cable (da la fem) y otra que frena la espira, y no hace trabajo neto. Quien trabaja es el agente externo que compensa ese freno: su trabajo por unidad de carga es \(vBh=\mathcal E\). La fuerza magnética solo redirige la energía.</div>
+
+<p class="libro">Griffiths: §7.1.3, pág. 295–296 (PDF 312–313), Fig. 7.11–7.12. Diferencia de enfoque: el libro calcula el trabajo con el camino diagonal de largo \(h/\cos\theta\) y el factor \(\sin\theta\); acá se usa directamente el desplazamiento horizontal \(vh/u\). Es la misma cuenta.</p>
+
+<!-- ===================================================== -->
+<h2 id="q40">40 · Ley de Faraday (forma integral) y su relación con la regla del flujo <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Enuncie y explique la Ley de Faraday en forma integral. Explique su relación con la regla de flujo para la fem de movimiento.</div>
+
+<div class="box pre">Regla del flujo \(\mathcal E=-d\Phi/dt\) (pregunta 38) · en electrostática \(\oint\E\cdot\dl=0\) (pregunta 2).</div>
+
+<h3>Los tres experimentos de Faraday</h3>
+<div class="step"><span class="n">1</span>
+<p>Faraday (1831) observó corriente inducida en una espira en tres situaciones:</p>
+<ol>
+  <li><b>Se mueve la espira</b> en un campo fijo.</li>
+  <li><b>Se mueve el imán</b> y la espira queda quieta.</li>
+  <li>Todo quieto, pero <b>cambia la intensidad del campo</b> (un electroimán al que se le varía la corriente).</li>
+</ol>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>El experimento 1 ya lo entendemos:</b> es fem de movimiento, causada por la fuerza magnética sobre las cargas que se mueven con el cable, y cumple \(\mathcal E=-d\Phi/dt\) (pregunta 38).</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>El experimento 2 es un problema.</b> La fem medida es la misma que en el 1 (solo importa el movimiento relativo). Pero ahora las cargas de la espira están <b>quietas</b>, y una carga quieta no siente fuerza magnética. Lo único que empuja cargas quietas es un <b>campo eléctrico</b>. La idea de Faraday:</p>
+<p style="text-align:center"><b>Un campo magnético que cambia en el tiempo induce un campo eléctrico.</b></p>
+<p>(En el experimento 2, el campo en un punto fijo cambia cuando pasa el imán.)</p>
+</div>
+
+<h3>Ley de Faraday</h3>
+<div class="step"><span class="n">4</span>
+<p><b>Enunciado.</b> Experimentalmente, la fem vuelve a ser \(-d\Phi/dt\). Como la espira está quieta, la fem es solo la circulación del campo eléctrico, y la derivada del flujo se puede meter dentro de la integral (la superficie no cambia; solo cambia \(\B\)):</p>
+$$\boxed{\oint_{\partial S}\E\cdot\dl = -\frac{d}{dt}\int_S\B\cdot\da = -\int_S\frac{\partial\B}{\partial t}\cdot\da}$$
+<p>donde \(S\) es una superficie <b>fija</b> cualquiera cuyo borde es la curva \(\partial S\), orientada con la mano derecha. Esta es la <b>ley de Faraday en forma integral</b>.</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Qué dice.</b></p>
+<ul>
+  <li>La circulación de \(\E\) <b>ya no es cero</b> si \(\B\) cambia: el campo inducido no es conservativo, no se puede escribir como \(-\nabla V\), y sus líneas pueden cerrarse sobre sí mismas.</li>
+  <li>Si \(\B\) es constante, vuelve \(\oint\E\cdot\dl=0\): la electrostática es un caso particular.</li>
+  <li>La curva no tiene que ser un cable: la ley vale para cualquier curva en el espacio. El cable solo sirve para que la fem produzca una corriente medible.</li>
+  <li><b>Signo (Lenz):</b> la corriente inducida circula de modo que su propio flujo se opone al <b>cambio</b> de flujo. La naturaleza «aborrece» los cambios de flujo.</li>
+</ul>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Experimento 3.</b> El campo cambia por otra razón (corriente variable), pero de nuevo \(\partial\B/\partial t\neq0\) induce un \(\E\) con la misma ley y la misma fem \(-d\Phi/dt\).</p>
+</div>
+
+<h3>Relación con la regla del flujo</h3>
+<div class="step"><span class="n">7</span>
+<p><b>Regla universal del flujo.</b> Los tres casos (y cualquier combinación) se resumen en</p>
+$$\boxed{\mathcal E = -\frac{d\Phi}{dt}}$$
+<p>Siempre que el flujo a través de una espira cambie, por la razón que sea, aparece esa fem. Pero detrás hay <b>dos mecanismos físicos distintos</b>:</p>
+<table>
+<tr><th></th><th>Espira que se mueve (exp. 1)</th><th>\(\B\) que cambia (exp. 2 y 3)</th></tr>
+<tr><td>Quién empuja</td><td>fuerza magnética \(\mathbf v\times\B\)</td><td>campo eléctrico inducido \(\E\)</td></tr>
+<tr><td>Ley</td><td>fuerza de Lorentz (regla del flujo para fem de movimiento)</td><td>ley de Faraday</td></tr>
+</table>
+<p>Que los dos den <b>exactamente la misma fórmula</b> es, dentro del electromagnetismo clásico, una «coincidencia»: llevó a Einstein a la relatividad especial, donde se ve que son el mismo fenómeno visto desde sistemas de referencia distintos.</p>
+</div>
+
+<details><summary>Caso mixto: espira que se mueve en un \(\B\) que cambia</summary>
+<p>El flujo cambia por las dos razones a la vez. Derivando el flujo sobre una superficie que se mueve (con la cinta de la pregunta 38):</p>
+$$\frac{d\Phi}{dt}=\int_S\frac{\partial\B}{\partial t}\cdot\da\;-\;\oint(\mathbf v\times\B)\cdot\dl .$$
+<p>Con la ley de Faraday, el primer término es \(-\oint\E\cdot\dl\). Entonces</p>
+$$-\frac{d\Phi}{dt}=\oint\big(\E+\mathbf v\times\B\big)\cdot\dl=\mathcal E,$$
+<p>que es la fem total por la fuerza de Lorentz completa. La regla universal sigue valiendo.</p>
+</details>
+
+<div class="box warn">Griffiths reserva el nombre «ley de Faraday» para el campo eléctrico inducido por un \(\B\) variable (exp. 2 y 3), y <b>no</b> considera al experimento 1 un caso de ley de Faraday, aunque la fórmula de la fem sea la misma. Mucha gente llama «ley de Faraday» a \(\mathcal E=-d\Phi/dt\) en general. En el examen conviene mostrar que se conoce la distinción.</div>
+
+<div class="box key">Faraday: \(\oint\E\cdot d\mathbf l=-\int\partial_t\B\cdot d\mathbf a\); un \(\B\) variable induce un \(\E\) no conservativo. Junto con la fem de movimiento da la regla universal \(\mathcal E=-d\Phi/dt\): misma fórmula, dos mecanismos (\(\E\) inducido o \(\mathbf v\times\B\)). Signo: ley de Lenz.</div>
+
+<p class="libro">Griffiths: §7.2.1 «Faraday's Law», pág. 301–304 (PDF 318–321), ec. 7.14–7.17, ley de Lenz y Ejemplos 7.5–7.6.</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 41 a 43 (Faraday diferencial, inductancia mutua y fórmula de Neumann, autoinductancia y fuerza contraelectromotriz). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
