@@ -123,9 +123,9 @@ document.addEventListener("DOMContentLoaded", function () {
 </ol>
 <h3>Campos eléctricos en la materia</h3>
 <ol start="17">
-  <li class="todo">Polarización; cargas ligadas de volumen y de superficie.<span class="tag no">pendiente</span></li>
-  <li class="todo">Desplazamiento \(\mathbf D\); condiciones de borde.<span class="tag no">pendiente</span></li>
-  <li class="todo">Dieléctrico lineal; susceptibilidad y permitividad.<span class="tag no">pendiente</span></li>
+  <li><a href="#q17">Polarización; cargas ligadas de volumen y de superficie.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q18">Desplazamiento \(\mathbf D\); condiciones de borde.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q19">Dieléctrico lineal; susceptibilidad y permitividad.</a><span class="tag ok">lista</span></li>
   <li class="todo">Energía en un dieléctrico lineal: \(W=\tfrac12\int\mathbf D\cdot\E\,d\tau\).<span class="tag no">pendiente</span></li>
 </ol>
 <h3>Corrientes y magnetostática</h3>
@@ -1233,7 +1233,163 @@ $$\boxed{\F = (\mathbf p\cdot\nabla)\E}$$
 
 <p class="libro">Griffiths: §4.1.3 «Alignment of Polar Molecules», pág. 163–165 (PDF 180–182), ec. 4.4–4.5 · energía: Problema 4.7 (ec. 4.6).</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 17 a 19 (polarización y cargas ligadas, desplazamiento D, dieléctricos lineales). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q17">17 · Polarización; cargas ligadas de volumen y de superficie <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Defina polarización. Muestre que el potencial eléctrico de un material polarizado puede escribirse como el potencial de una distribución de carga «ligada» (volumétrica y superficial).</div>
+
+<div class="box pre">Potencial de un dipolo \(V=\frac{1}{4\pi\eo}\frac{\mathbf p\cdot\srh}{\srm^2}\) (pregunta 14) · H1 (notación) · H2 (divergencia) · H7 · regla del producto \(\nabla\cdot(f\mathbf A)=f\,\nabla\cdot\mathbf A+\mathbf A\cdot\nabla f\).</div>
+
+<h3>Definición</h3>
+<p>Un dieléctrico en un campo eléctrico se llena de dipolitos alineados con el campo: o bien el campo <b>induce</b> un dipolo en cada átomo (estira la nube electrónica), o bien <b>orienta</b> moléculas que ya tenían un dipolo permanente (como el agua). En los dos casos se describe con la <b>polarización</b>:</p>
+$$\mathbf P \equiv \text{momento dipolar por unidad de volumen}.$$
+<p>Ahora no importa de dónde salió \(\mathbf P\): la damos como dato y calculamos el potencial que <i>ella</i> produce.</p>
+
+<div class="step"><span class="n">1</span>
+<p><b>Sumar los dipolitos.</b> Un pedacito de volumen \(d\tau'\) en \(\rp\) tiene momento dipolar \(\mathbf p=\mathbf P(\rp)\,d\tau'\). Su potencial en \(\r\) es el de un dipolo, con \(\srh\) apuntando del dipolo al punto campo. Sumando todos:</p>
+$$V(\r) = \kc\int_{\mathcal V}\frac{\mathbf P(\rp)\cdot\srh}{\srm^2}\,d\tau' .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Truco: escribir \(\srh/\srm^2\) como gradiente respecto de la fuente.</b> Por H7, \(\nabla(1/\srm)=-\srh/\srm^2\) derivando respecto de \(\r\). Si derivamos respecto de \(\rp\) (lo indicamos \(\nabla'\)), cambia el signo, porque \(\sr=\r-\rp\):</p>
+$$\nabla'\!\left(\frac1\srm\right) = +\frac{\srh}{\srm^2}
+\qquad\Longrightarrow\qquad
+V = \kc\int_{\mathcal V}\mathbf P\cdot\nabla'\!\left(\frac1\srm\right)d\tau' .$$
+<div class="box why">Derivar \(|\r-\rp|\) respecto de \(x'\) da lo mismo que respecto de \(x\) pero con signo opuesto, porque \(x'\) aparece con un menos.</div>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Integración por partes.</b> La regla del producto con \(f=1/\srm\) y \(\mathbf A=\mathbf P\), en las coordenadas \(\rp\):</p>
+$$\nabla'\cdot\!\left(\frac{\mathbf P}{\srm}\right) = \frac1\srm\,\nabla'\cdot\mathbf P + \mathbf P\cdot\nabla'\!\left(\frac1\srm\right)
+\;\Longrightarrow\;
+\mathbf P\cdot\nabla'\!\left(\frac1\srm\right) = \nabla'\cdot\!\left(\frac{\mathbf P}{\srm}\right) - \frac1\srm\,\nabla'\cdot\mathbf P .$$
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Teorema de la divergencia</b> (H2) en el primer término. \(S\) es la superficie del material y \(\hat{\mathbf n}\) su normal hacia afuera:</p>
+$$V = \kc\oint_S\frac{\mathbf P\cdot\hat{\mathbf n}}{\srm}\,da' \;+\; \kc\int_{\mathcal V}\frac{-\nabla'\cdot\mathbf P}{\srm}\,d\tau' .$$
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Leer el resultado.</b> El primer término es exactamente el potencial de una carga superficial; el segundo, el de una carga volumétrica (comparar con \(V=\frac{1}{4\pi\eo}\int\frac{dq}{\srm}\)). Definiendo las <b>cargas ligadas</b></p>
+$$\boxed{\sigma_b \equiv \mathbf P\cdot\hat{\mathbf n}, \qquad \rho_b \equiv -\nabla\cdot\mathbf P}$$
+<p>el potencial del material polarizado es</p>
+$$\boxed{V(\r) = \kc\oint_S\frac{\sigma_b}{\srm}\,da' + \kc\int_{\mathcal V}\frac{\rho_b}{\srm}\,d\tau'}$$
+<p>En vez de sumar infinitos dipolitos, calculamos \(\sigma_b\) y \(\rho_b\) y resolvemos un problema de electrostática común (con Gauss, separación de variables, etc.).</p>
+</div>
+
+<h3>Interpretación física</h3>
+<ul>
+  <li><b>\(\sigma_b\):</b> en un material uniformemente polarizado, adentro las puntas \(+\) y \(-\) de dipolos vecinos se cancelan, pero en la superficie queda una capa sin compensar: \(+\) del lado hacia donde apunta \(\mathbf P\), \(-\) del otro. Esa capa es \(\mathbf P\cdot\hat{\mathbf n}\).</li>
+  <li><b>\(\rho_b\):</b> si \(\mathbf P\) no es uniforme, las cancelaciones adentro no son completas. Donde \(\mathbf P\) «diverge» (sale más de lo que entra) queda carga negativa: por eso el signo menos.</li>
+  <li>Son cargas <b>reales</b> (están en los átomos), pero no se pueden sacar del material: por eso «ligadas».</li>
+</ul>
+
+<div class="box why"><b>Comprobación:</b> la carga ligada total es cero, como debe ser porque el material es neutro: \(\oint\sigma_b\,da+\int\rho_b\,d\tau=\oint\mathbf P\cdot\da-\int\nabla\cdot\mathbf P\,d\tau=0\) por el teorema de la divergencia.</div>
+
+<div class="box key">Potencial de dipolitos \(\mathbf P\,d\tau'\) ⇒ escribir \(\srh/\srm^2=\nabla'(1/\srm)\) ⇒ integrar por partes ⇒ aparece un término de superficie con \(\mathbf P\cdot\hat{\mathbf n}\) y uno de volumen con \(-\nabla\cdot\mathbf P\).</div>
+
+<p class="libro">Griffiths: §4.1.4 «Polarization», pág. 166 (PDF 183) · §4.2.1 «Bound Charges», pág. 166–169 (PDF 183–186), ec. 4.8–4.13 · §4.2.2 «Physical Interpretation of Bound Charges», pág. 170–173.</p>
+
+<!-- ===================================================== -->
+<h2 id="q18">18 · Desplazamiento eléctrico \(\mathbf D\); condiciones de borde <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Defina desplazamiento eléctrico. Muestre las condiciones de borde que debe satisfacer el desplazamiento a través de una superficie que separa dos materiales.</div>
+
+<div class="box pre">Cargas ligadas \(\rho_b=-\nabla\cdot\mathbf P\) (pregunta 17) · Gauss (pregunta 1) · cajita y lazo de la pregunta 4 · Stokes (H3).</div>
+
+<h3>Definición</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Separar la carga en ligada y libre.</b> Dentro de un dieléctrico, la carga total es la ligada (producida por la polarización) más la <b>libre</b> (todo lo demás: electrones en conductores, iones que agregamos, etc.; la que nosotros controlamos):</p>
+$$\rho = \rho_b + \rho_f = -\nabla\cdot\mathbf P + \rho_f .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Gauss con el campo total.</b> \(\eo\nabla\cdot\E=\rho=-\nabla\cdot\mathbf P+\rho_f\). Pasando el término de \(\mathbf P\) al otro lado:</p>
+$$\nabla\cdot(\eo\E+\mathbf P) = \rho_f .$$
+<p>Definimos el <b>desplazamiento eléctrico</b></p>
+$$\boxed{\mathbf D \equiv \eo\E + \mathbf P}
+\qquad\Longrightarrow\qquad
+\boxed{\nabla\cdot\mathbf D = \rho_f}, \qquad \boxed{\oint\mathbf D\cdot\da = Q_{f,\text{enc}}}$$
+<p>(la forma integral sale con el teorema de la divergencia). Es útil porque solo involucra la carga <b>libre</b>, que es la que conocemos.</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Pero \(\mathbf D\) no es «como \(\E\)».</b> Su rotor no es cero en general:</p>
+$$\nabla\times\mathbf D = \eo\underbrace{\nabla\times\E}_{0} + \nabla\times\mathbf P = \nabla\times\mathbf P .$$
+<p>Por eso no hay «ley de Coulomb para \(\mathbf D\)» con la carga libre, ni potencial para \(\mathbf D\). Saber la divergencia sola no alcanza para determinar un campo.</p>
+<div class="box warn">Solo con simetría (esférica, cilíndrica o plana) se puede sacar \(\mathbf D\) directamente de \(\oint\mathbf D\cdot\da=Q_{f,\text{enc}}\), como se hace con Gauss.</div>
+</div>
+
+<h3>Condiciones de borde</h3>
+<p>Superficie entre dos materiales, con carga libre superficial \(\sigma_f\) y normal \(\hat{\mathbf n}\) de abajo hacia arriba. Mismas construcciones que en la pregunta 4.</p>
+
+<div class="step"><span class="n">4</span>
+<p><b>Componente normal: cajita.</b> Aplicamos \(\oint\mathbf D\cdot\da=Q_{f,\text{enc}}\) a una cajita chata de tapas \(A\) que atraviesa la superficie. Los costados no aportan cuando la altura \(\to0\); la carga libre encerrada es \(\sigma_fA\):</p>
+$$D^\perp_{\text{arriba}}A - D^\perp_{\text{abajo}}A = \sigma_fA
+\quad\Longrightarrow\quad
+\boxed{D^\perp_{\text{arriba}} - D^\perp_{\text{abajo}} = \sigma_f}$$
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Componente tangencial: lazo.</b> Por Stokes, \(\oint\mathbf D\cdot\dl=\int(\nabla\times\mathbf D)\cdot\da=\int(\nabla\times\mathbf P)\cdot\da=\oint\mathbf P\cdot\dl\). Aplicado a un rectángulo fino que atraviesa la superficie (los lados cortos no aportan):</p>
+$$\boxed{\mathbf D^\parallel_{\text{arriba}} - \mathbf D^\parallel_{\text{abajo}} = \mathbf P^\parallel_{\text{arriba}} - \mathbf P^\parallel_{\text{abajo}}}$$
+<div class="box why">Es lo mismo que decir que \(\E^\parallel\) es continuo (porque \(\mathbf D^\parallel-\mathbf P^\parallel=\eo\E^\parallel\)). La parte tangencial de \(\mathbf D\) salta solo si \(\mathbf P^\parallel\) salta.</div>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Comparación con las de \(\E\)</b> (con la carga <b>total</b> \(\sigma=\sigma_f+\sigma_b\)):</p>
+$$E^\perp_{\text{arriba}}-E^\perp_{\text{abajo}} = \frac{\sigma}{\eo}, \qquad \E^\parallel_{\text{arriba}}-\E^\parallel_{\text{abajo}} = 0 .$$
+<p>Con dieléctricos suelen ser más cómodas las de \(\mathbf D\), porque usan solo \(\sigma_f\).</p>
+</div>
+
+<div class="box key">\(\mathbf D=\eo\E+\mathbf P\) absorbe la carga ligada: \(\nabla\cdot\mathbf D=\rho_f\). Borde: \(D^\perp\) salta \(\sigma_f\) (cajita); \(\mathbf D^\parallel\) salta lo que salta \(\mathbf P^\parallel\) (lazo, porque \(\nabla\times\mathbf D=\nabla\times\mathbf P\)).</div>
+
+<p class="libro">Griffiths: §4.3.1 «Gauss's Law in the Presence of Dielectrics», pág. 175–176 (PDF 192–193), ec. 4.20–4.23 · §4.3.2 «A Deceptive Parallel», pág. 178 (PDF 195), ec. 4.25 · §4.3.3 «Boundary Conditions», pág. 178–179 (PDF 195–196), ec. 4.26–4.29.</p>
+
+<!-- ===================================================== -->
+<h2 id="q19">19 · Dieléctrico lineal; susceptibilidad y permitividad <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Explique qué es un dieléctrico lineal. Defina susceptibilidad eléctrica y permitividad.</div>
+
+<div class="box pre">Polarización (pregunta 17) · desplazamiento \(\mathbf D=\eo\E+\mathbf P\) (pregunta 18).</div>
+
+<div class="step"><span class="n">1</span>
+<p><b>Dieléctrico lineal.</b> En muchos materiales, si el campo no es demasiado intenso, la polarización es <b>proporcional</b> al campo:</p>
+$$\boxed{\mathbf P = \eo\,\chi_e\,\E}$$
+<p>Un material que cumple esto es un <b>dieléctrico lineal</b>. La constante \(\chi_e\) es la <b>susceptibilidad eléctrica</b>; se saca un \(\eo\) afuera para que \(\chi_e\) sea adimensional. Depende de la estructura microscópica del material y de condiciones externas como la temperatura.</p>
+<div class="box why">Es el primer término de un desarrollo de Taylor de \(\mathbf P\) en potencias de \(\E\): para campos chicos, el término lineal domina. Materiales no lineales (usados en óptica) tienen términos de orden superior.</div>
+</div>
+
+<div class="box warn">El \(\E\) de \(\mathbf P=\eo\chi_e\E\) es el campo <b>total</b>: el externo más el que produce la propia polarización. Por eso no se puede calcular \(\mathbf P\) directamente a partir del campo externo: la polarización cambia el campo, que cambia la polarización, etc. Suele ser más fácil empezar por \(\mathbf D\).</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Permitividad.</b> En un medio lineal, \(\mathbf D\) también es proporcional a \(\E\):</p>
+$$\mathbf D = \eo\E+\mathbf P = \eo\E+\eo\chi_e\E = \eo(1+\chi_e)\E \equiv \epsilon\,\E ,$$
+$$\boxed{\epsilon \equiv \eo(1+\chi_e)} \qquad\text{(permitividad del material)}$$
+<p>En el vacío no hay nada que polarizar: \(\chi_e=0\) y \(\epsilon=\eo\) (por eso a \(\eo\) se le dice «permitividad del vacío»).</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Constante dieléctrica</b> (permitividad relativa): sacando el \(\eo\),</p>
+$$\boxed{\epsilon_r \equiv 1+\chi_e = \frac{\epsilon}{\eo}}$$
+<p>Ejemplos: aire seco \(\approx1{,}00054\), agua \(\approx80\). \(\chi_e\), \(\epsilon\) y \(\epsilon_r\) contienen la misma información: toda la física está en \(\mathbf P=\eo\chi_e\E\).</p>
+</div>
+
+<details><summary>Consecuencias útiles (no las piden, pero ayudan)</summary>
+<ul>
+  <li><b>Medio lineal y homogéneo que llena todo el espacio:</b> \(\nabla\times\mathbf D=\epsilon\nabla\times\E=0\), así que \(\mathbf D\) sale solo de la carga libre como si fuera vacío, y \(\E=\frac{1}{\epsilon_r}\E_{\text{vacío}}\): el dieléctrico reduce el campo en un factor \(\epsilon_r\).</li>
+  <li><b>Carga ligada en un medio homogéneo:</b> \(\rho_b=-\nabla\cdot\mathbf P=-\frac{\chi_e}{1+\chi_e}\rho_f\). Si no hay carga libre adentro, la ligada está solo en la superficie.</li>
+  <li><b>Capacitor relleno de dieléctrico:</b> la capacitancia se multiplica por \(\epsilon_r\).</li>
+</ul>
+</details>
+
+<div class="box key">Lineal = \(\mathbf P=\eo\chi_e\E\) (\(\E\) total). Entonces \(\mathbf D=\epsilon\E\) con \(\epsilon=\eo(1+\chi_e)\) y \(\epsilon_r=1+\chi_e\).</div>
+
+<p class="libro">Griffiths: §4.4.1 «Susceptibility, Permittivity, Dielectric Constant», pág. 179–181 (PDF 196–198), ec. 4.30–4.34, tabla 4.2.</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 20 a 22 (energía en dieléctricos, densidades de corriente, fuerza magnética sobre corrientes). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
