@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electromagnetismo 2026 — Demostraciones para el examen teórico</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\(", right: "\\)", display: false}
+    ],
+    macros: {
+      "\\sr": "\\boldsymbol{\\mathscr{R}}",
+      "\\srh": "\\hat{\\boldsymbol{\\mathscr{R}}}",
+      "\\srm": "\\mathscr{R}",
+      "\\E": "\\mathbf{E}",
+      "\\B": "\\mathbf{B}",
+      "\\F": "\\mathbf{F}",
+      "\\r": "\\mathbf{r}",
+      "\\rp": "\\mathbf{r}'",
+      "\\da": "\\,d\\mathbf{a}",
+      "\\dl": "\\,d\\mathbf{l}",
+      "\\eo": "\\varepsilon_0",
+      "\\kc": "\\dfrac{1}{4\\pi\\varepsilon_0}"
+    },
+    throwOnError: false
+  });
+});
+</script>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1f2328; --muted: #6b7280; --line: #e5e2da;
+    --accent: #1d4ed8; --accent-bg: #eef2ff; --why: #065f46; --why-bg: #ecfdf5;
+    --warn: #92400e; --warn-bg: #fffbeb; --key-bg: #f5f3ff; --key: #5b21b6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 17px/1.65 Georgia, "Times New Roman", serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 22px 80px; }
+  h1 { font-size: 1.9em; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 1.45em; margin: 56px 0 10px; padding-top: 18px; border-top: 2px solid var(--line); }
+  h3 { font-size: 1.12em; margin: 28px 0 8px; font-family: system-ui, sans-serif; }
+  h4 { font-size: 1em; margin: 22px 0 6px; font-family: system-ui, sans-serif; color: var(--accent); }
+  .sub { color: var(--muted); font-family: system-ui, sans-serif; font-size: .92em; }
+  a { color: var(--accent); }
+  .box { border-radius: 8px; padding: 12px 16px; margin: 14px 0; }
+  .enunciado { background: var(--accent-bg); border-left: 4px solid var(--accent); }
+  .why { background: var(--why-bg); border-left: 4px solid #10b981; color: #0f3d2e; }
+  .why::before { content: "¿Por qué? "; font-weight: bold; color: var(--why); font-family: system-ui, sans-serif; }
+  .warn { background: var(--warn-bg); border-left: 4px solid #f59e0b; }
+  .warn::before { content: "Ojo: "; font-weight: bold; color: var(--warn); font-family: system-ui, sans-serif; }
+  .key { background: var(--key-bg); border-left: 4px solid #8b5cf6; }
+  .key::before { content: "Idea clave: "; font-weight: bold; color: var(--key); font-family: system-ui, sans-serif; }
+  .libro { font-family: system-ui, sans-serif; font-size: .9em; color: var(--muted); }
+  .step { position: relative; padding-left: 46px; margin: 18px 0; }
+  .step > .n { position: absolute; left: 0; top: 2px; width: 32px; height: 32px; border-radius: 50%;
+               background: var(--accent); color: #fff; font: bold 15px/32px system-ui, sans-serif; text-align: center; }
+  .pre { background: #fff; border: 1px solid var(--line); }
+  .pre::before { content: "Lo que necesitás antes: "; font-weight: bold; font-family: system-ui, sans-serif; }
+  nav.toc { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 20px 14px; }
+  nav.toc h3 { margin-top: 16px; }
+  nav.toc ol { margin: 4px 0; padding-left: 26px; }
+  nav.toc li { margin: 3px 0; }
+  nav.toc li.todo, nav.toc li.todo a { color: #a3a3a3; }
+  .tag { font: 12px system-ui, sans-serif; padding: 1px 7px; border-radius: 10px; margin-left: 6px; vertical-align: 2px; }
+  .tag.ok { background: #dcfce7; color: #166534; }
+  .tag.no { background: #f3f4f6; color: #9ca3af; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  details { margin: 10px 0; }
+  summary { cursor: pointer; font-family: system-ui, sans-serif; color: var(--accent); }
+  .top { font: 13px system-ui, sans-serif; float: right; }
+  @media print { .top, summary { display: none; } details { display: block; } h2 { page-break-before: always; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Electromagnetismo 2026<br>Demostraciones para el examen teórico</h1>
+<p class="sub">Basado en el «listado de preguntas guía» del EVA · Cotejado con Griffiths, <i>Introduction to Electrodynamics</i>, 3.ª ed. (1999) · Escrito por Muñaño (Claude Opus 5.5)</p>
+
+<div class="box warn">Este texto lo escribí yo y lo comparé paso a paso con Griffiths. Si algo no coincide con lo que dio el profesor en clase, gana el profesor. Las páginas se indican como «pág. del libro» y entre paréntesis la página del PDF (el PDF va 17 páginas por delante).</div>
+
+<h3>Cómo usar esta página</h3>
+<ol>
+  <li>Leé la sección <a href="#herramientas">Herramientas matemáticas</a> una vez: todas las demostraciones se apoyan en ella.</li>
+  <li>Para cada pregunta: leé la demostración entera, después tapá la pantalla y escribila en una hoja mirando solo el enunciado.</li>
+  <li>Compará y marcá dónde te trabaste. Ese paso es el que repasás al día siguiente.</li>
+</ol>
+
+<nav class="toc" id="indice">
+<h3>Índice</h3>
+<p class="sub"><span class="tag ok">lista</span> = demostración escrita · <span class="tag no">pendiente</span> = todavía no</p>
+
+<h3>Electrostática</h3>
+<ol start="1">
+  <li><a href="#q1">A partir de la ley de Coulomb, demostrar la ley de Gauss (integral y diferencial).</a><span class="tag ok">lista</span></li>
+  <li><a href="#q2">A partir de Coulomb, \(\nabla\times\E=0\); existencia del potencial; \(\E\) en términos de \(V\) y \(V\) en términos de \(\E\).</a><span class="tag ok">lista</span></li>
+  <li><a href="#q3">Ecuación de Poisson y su solución para una distribución localizada.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q4">Condiciones de borde de los campos electrostáticos sobre una superficie con carga \(\sigma\).</a><span class="tag ok">lista</span></li>
+  <li class="todo">Trabajo para armar un conjunto de cargas: \(W=\tfrac12\sum_i q_iV(\r_i)\).<span class="tag no">pendiente</span></li>
+  <li class="todo">Energía de una distribución continua: \(W=\tfrac{\eo}{2}\int E^2\,d\tau\).<span class="tag no">pendiente</span></li>
+  <li class="todo">Conductor: \(\E=0\) adentro y \(\E\) normal a la superficie.<span class="tag no">pendiente</span></li>
+  <li class="todo">Fuerza por unidad de área sobre un conductor: \(P=\tfrac{\eo}{2}E^2\).<span class="tag no">pendiente</span></li>
+  <li class="todo">Capacitor y capacitancia; \(W=\tfrac12 CV^2\).<span class="tag no">pendiente</span></li>
+</ol>
+<h3>Ecuación de Laplace</h3>
+<ol start="10">
+  <li class="todo">Teorema del valor medio; los extremos de \(V\) están en el borde.<span class="tag no">pendiente</span></li>
+  <li class="todo">Teoremas de unicidad.<span class="tag no">pendiente</span></li>
+  <li class="todo">Separación de variables en cartesianas.<span class="tag no">pendiente</span></li>
+  <li class="todo">Separación de variables en esféricas con simetría azimutal; solución general.<span class="tag no">pendiente</span></li>
+</ol>
+<h3>Multipolos y dipolos</h3>
+<ol start="14">
+  <li class="todo">Expansión multipolar; primeros dos términos.<span class="tag no">pendiente</span></li>
+  <li class="todo">Campo eléctrico del dipolo a partir de su potencial.<span class="tag no">pendiente</span></li>
+  <li class="todo">Fuerza y torque sobre un dipolo eléctrico.<span class="tag no">pendiente</span></li>
+</ol>
+<h3>Campos eléctricos en la materia</h3>
+<ol start="17">
+  <li class="todo">Polarización; cargas ligadas de volumen y de superficie.<span class="tag no">pendiente</span></li>
+  <li class="todo">Desplazamiento \(\mathbf D\); condiciones de borde.<span class="tag no">pendiente</span></li>
+  <li class="todo">Dieléctrico lineal; susceptibilidad y permitividad.<span class="tag no">pendiente</span></li>
+  <li class="todo">Energía en un dieléctrico lineal: \(W=\tfrac12\int\mathbf D\cdot\E\,d\tau\).<span class="tag no">pendiente</span></li>
+</ol>
+<h3>Corrientes y magnetostática</h3>
+<ol start="21">
+  <li class="todo">Corriente; densidades superficial y volumétrica; cómo se relacionan.<span class="tag no">pendiente</span></li>
+  <li class="todo">Fuerza magnética sobre corrientes lineales, superficiales y volumétricas.<span class="tag no">pendiente</span></li>
+  <li class="todo">Ecuación de continuidad ⇔ conservación de la carga.<span class="tag no">pendiente</span></li>
+  <li class="todo">Corriente estacionaria; ley de Biot-Savart.<span class="tag no">pendiente</span></li>
+  <li class="todo">A partir de Biot-Savart, ley de Ampère (integral y diferencial).<span class="tag no">pendiente</span></li>
+  <li class="todo">A partir de Biot-Savart, \(\nabla\cdot\B=0\).<span class="tag no">pendiente</span></li>
+  <li class="todo">Potencial vector; ambigüedad (gauge); ecuación de Poisson para \(\mathbf A\).<span class="tag no">pendiente</span></li>
+  <li class="todo">Condiciones de borde magnetostáticas con corriente superficial.<span class="tag no">pendiente</span></li>
+  <li class="todo">Expansión multipolar de \(\mathbf A\) de una espira; monopolo nulo; término dipolar.<span class="tag no">pendiente</span></li>
+  <li class="todo">Campo magnético del dipolo a partir de \(\mathbf A\).<span class="tag no">pendiente</span></li>
+  <li class="todo">Torque sobre un dipolo magnético; cuándo hay fuerza neta.<span class="tag no">pendiente</span></li>
+</ol>
+<h3>Campos magnéticos en la materia</h3>
+<ol start="32">
+  <li class="todo">Magnetización; corrientes ligadas de volumen y de superficie.<span class="tag no">pendiente</span></li>
+  <li class="todo">Paramagnetismo y diamagnetismo: mecanismos microscópicos.<span class="tag no">pendiente</span></li>
+  <li class="todo">Campo \(\mathbf H\); susceptibilidad y permeabilidad.<span class="tag no">pendiente</span></li>
+  <li class="todo">Ferromagnetismo (cualitativo).<span class="tag no">pendiente</span></li>
+</ol>
+<h3>Electrodinámica</h3>
+<ol start="36">
+  <li class="todo">Resistividad y conductividad; en régimen estacionario, \(\E\) en un óhmico cumple las ecuaciones de la electrostática sin cargas.<span class="tag no">pendiente</span></li>
+  <li class="todo">Fuerza electromotriz; circulación de \(\E\) nula en un circuito estacionario.<span class="tag no">pendiente</span></li>
+  <li class="todo">Fem de movimiento; regla del flujo para una espira rectangular.<span class="tag no">pendiente</span></li>
+  <li class="todo">Fem magnética aunque la fuerza magnética no hace trabajo.<span class="tag no">pendiente</span></li>
+  <li class="todo">Ley de Faraday integral; relación con la regla del flujo.<span class="tag no">pendiente</span></li>
+  <li class="todo">Forma diferencial de la ley de Faraday.<span class="tag no">pendiente</span></li>
+  <li class="todo">Inductancia mutua; fórmula de Neumann.<span class="tag no">pendiente</span></li>
+  <li class="todo">Autoinductancia y fuerza contraelectromotriz.<span class="tag no">pendiente</span></li>
+  <li class="todo">Trabajo para crear una corriente: \(W=\tfrac12LI^2\).<span class="tag no">pendiente</span></li>
+  <li class="todo">Energía magnética: \(W=\tfrac{1}{2\mu_0}\int B^2\,d\tau\).<span class="tag no">pendiente</span></li>
+  <li class="todo">Incompatibilidad con la continuidad; corrección de Maxwell a Ampère.<span class="tag no">pendiente</span></li>
+</ol>
+<p><a href="#herramientas">→ Herramientas matemáticas</a></p>
+</nav>
+
+<!-- ===================================================== -->
+<h2 id="herramientas">Herramientas matemáticas <a class="top" href="#indice">↑ índice</a></h2>
+<p>Esto no es una pregunta del examen, pero todas las demostraciones lo usan. Si en una demostración aparece «(H3)», se refiere a esta lista.</p>
+
+<h4>H1 · Notación: punto fuente, punto campo y el vector separación</h4>
+<p>\(\rp\) (con prima) es donde está la carga: el <b>punto fuente</b>. \(\r\) (sin prima) es donde medimos el campo: el <b>punto campo</b>. El vector que va de la fuente al punto campo es</p>
+$$\sr = \r - \rp, \qquad \srm = |\r-\rp|, \qquad \srh = \frac{\sr}{\srm}.$$
+<p>Griffiths lo escribe con una «r» cursiva; acá usamos \(\srm\). Cuando escribimos \(\nabla\), siempre derivamos respecto de \(\r\) (el punto campo), nunca respecto de \(\rp\).</p>
+
+<h4>H2 · Teorema de la divergencia (de Gauss, el matemático)</h4>
+$$\int_V (\nabla\cdot\F)\,d\tau = \oint_S \F\cdot\da$$
+<p>\(S\) es la superficie cerrada que encierra al volumen \(V\), y \(d\mathbf a\) apunta hacia afuera. Traduce «lo que sale por el borde» en «lo que se genera adentro».</p>
+
+<h4>H3 · Teorema de Stokes</h4>
+$$\int_S (\nabla\times\F)\cdot\da = \oint_{\partial S} \F\cdot\dl$$
+<p>\(\partial S\) es la curva cerrada que bordea a la superficie \(S\) (que no tiene por qué ser cerrada). El sentido de recorrido y el de \(d\mathbf a\) se relacionan por la regla de la mano derecha.</p>
+
+<h4>H4 · Teorema fundamental del gradiente</h4>
+$$\int_{\mathbf a}^{\mathbf b} (\nabla f)\cdot\dl = f(\mathbf b)-f(\mathbf a)$$
+<p>Vale <b>para cualquier camino</b> entre \(\mathbf a\) y \(\mathbf b\): la integral de un gradiente solo depende de los extremos.</p>
+
+<h4>H5 · Delta de Dirac en 3D</h4>
+<p>\(\delta^3(\r)\) vale 0 en todos lados salvo en el origen, y su integral es 1:</p>
+$$\int_{\text{todo el espacio}} \delta^3(\r)\,d\tau = 1, \qquad \int f(\rp)\,\delta^3(\r-\rp)\,d\tau' = f(\r).$$
+<p>La segunda igualdad es la que más se usa: integrar contra una delta «elige» el valor de la función en el punto donde la delta se dispara.</p>
+
+<h4>H6 · La divergencia de \(\srh/\srm^2\)</h4>
+$$\nabla\cdot\left(\frac{\srh}{\srm^2}\right) = 4\pi\,\delta^3(\sr) = 4\pi\,\delta^3(\r-\rp).$$
+<p><b>Por qué.</b> Pongamos el origen en \(\rp\), así \(\sr=\r\) y la función es \(\hat{\mathbf r}/r^2\).</p>
+<ul>
+  <li><b>Lejos del origen</b> (\(r\neq 0\)): en esféricas, la divergencia de un campo puramente radial \(F_r\,\hat{\mathbf r}\) es \(\frac{1}{r^2}\frac{\partial}{\partial r}(r^2F_r)\). Con \(F_r=1/r^2\) queda \(\frac{1}{r^2}\frac{\partial}{\partial r}(1)=0\).</li>
+  <li><b>Pero el flujo no es cero:</b> por una esfera de radio \(R\), \(\oint \frac{\hat{\mathbf r}}{R^2}\cdot (R^2\sin\theta\,d\theta\,d\phi\,\hat{\mathbf r}) = \int_0^{\pi}\!\sin\theta\,d\theta\int_0^{2\pi}\!d\phi = 4\pi\).</li>
+  <li>Por el teorema de la divergencia (H2), la integral de la divergencia en la bola debe ser \(4\pi\). Como la divergencia es cero en todos lados salvo el origen, todo ese \(4\pi\) está concentrado en un punto: eso es exactamente \(4\pi\,\delta^3(\r)\).</li>
+</ul>
+
+<h4>H7 · El gradiente de \(1/\srm\)</h4>
+$$\nabla\!\left(\frac{1}{\srm}\right) = -\frac{\srh}{\srm^2}.$$
+<p><b>Cuenta.</b> \(\srm=\sqrt{(x-x')^2+(y-y')^2+(z-z')^2}\). Derivando respecto de \(x\):</p>
+$$\frac{\partial}{\partial x}\frac{1}{\srm} = -\frac{1}{\srm^2}\frac{\partial \srm}{\partial x} = -\frac{1}{\srm^2}\cdot\frac{x-x'}{\srm} = -\frac{x-x'}{\srm^3}.$$
+<p>Igual con \(y\) y \(z\). Juntando las tres componentes: \(\nabla(1/\srm) = -\sr/\srm^3 = -\srh/\srm^2\).</p>
+
+<h4>H8 · El laplaciano de \(1/\srm\)</h4>
+<p>Juntando H7 y H6: \(\nabla^2(1/\srm) = \nabla\cdot\nabla(1/\srm) = -\nabla\cdot(\srh/\srm^2)\), así que</p>
+$$\nabla^2\!\left(\frac{1}{\srm}\right) = -4\pi\,\delta^3(\r-\rp).$$
+
+<h4>H9 · «Si la integral se anula para toda región, el integrando es cero»</h4>
+<p>Si \(f\) es continua y \(\int_V f\,d\tau=0\) para <b>todo</b> volumen \(V\), entonces \(f=0\) en todo punto.</p>
+<p><b>Por qué.</b> Supongamos que en algún punto \(\r_0\) vale \(f(\r_0)>0\). Por continuidad, \(f\) sigue siendo positiva en una bolita alrededor de \(\r_0\). Si elegimos \(V\) = esa bolita, la integral es positiva: contradicción. Igual si \(f(\r_0)<0\). Lo mismo vale con integrales de superficie (elegís un disquito) o de línea (un segmentito).</p>
+
+<h4>H10 · Ángulo sólido</h4>
+<p>Un elemento de área \(d\mathbf a\) visto desde el origen a distancia \(r\) ocupa un ángulo sólido</p>
+$$d\Omega = \frac{\hat{\mathbf r}\cdot\da}{r^2}.$$
+<p>\(\hat{\mathbf r}\cdot d\mathbf a\) es la parte del área «de frente» al origen (la proyección perpendicular a la línea de visión), y dividir por \(r^2\) es lo mismo que proyectarla sobre la esfera de radio 1. Una superficie cerrada que rodea al origen lo ve entero: \(\oint d\Omega = 4\pi\). Es \(d\Omega=\sin\theta\,d\theta\,d\phi\) en esféricas.</p>
+
+<!-- ===================================================== -->
+<h2 id="q1">1 · Ley de Gauss a partir de la ley de Coulomb <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Demuestre, a partir de la Ley de Coulomb, la ley de Gauss (en versión integral y diferencial).</div>
+
+<div class="box pre">Ley de Coulomb y superposición · H1 (notación) · H2 (divergencia) · H5 y H6 (delta) · H9 · H10 (ángulo sólido).</div>
+
+<h3>Punto de partida</h3>
+<p><b>Ley de Coulomb.</b> Una carga \(q\) en \(\rp\) ejerce sobre una carga de prueba \(Q\) en \(\r\) la fuerza</p>
+$$\F = \kc\,\frac{qQ}{\srm^2}\,\srh .$$
+<p>El campo eléctrico es la fuerza por unidad de carga de prueba, \(\E=\F/Q\):</p>
+$$\E(\r) = \kc\,\frac{q}{\srm^2}\,\srh .$$
+<p><b>Superposición.</b> Con muchas cargas, los campos se suman vectorialmente. Para una distribución continua con densidad \(\rho\), cada pedacito \(dq=\rho(\rp)\,d\tau'\) aporta como una carga puntual:</p>
+$$\E(\r) = \kc\int \frac{\rho(\rp)}{\srm^2}\,\srh\,d\tau' . \tag{C}$$
+<p>Esto (Coulomb + superposición) es lo único que vamos a suponer. Hay dos caminos; conviene saber los dos, y en el examen alcanza con uno bien hecho.</p>
+
+<h3>Camino A: primero la forma integral</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Flujo de una carga puntual por una esfera centrada en ella.</b> Ponemos la carga \(q\) en el origen y una esfera de radio \(r\). Sobre la esfera:</p>
+$$\E = \kc\frac{q}{r^2}\,\hat{\mathbf r}, \qquad d\mathbf a = r^2\sin\theta\,d\theta\,d\phi\;\hat{\mathbf r}.$$
+<p>Entonces \(\E\cdot d\mathbf a = \kc\,q\,\sin\theta\,d\theta\,d\phi\) (el \(r^2\) se cancela y \(\hat{\mathbf r}\cdot\hat{\mathbf r}=1\)). Integrando:</p>
+$$\oint\E\cdot\da = \kc\,q\int_0^{\pi}\sin\theta\,d\theta\int_0^{2\pi}d\phi = \kc\,q\,(2)(2\pi)=\frac{q}{\eo}.$$
+<div class="box why">El radio desaparece porque el campo cae como \(1/r^2\) y el área crece como \(r^2\). Si Coulomb fuera, por ejemplo, \(1/r^3\), el flujo dependería de \(r\) y no habría ley de Gauss.</div>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Cualquier superficie cerrada que encierre la carga.</b> Ahora \(S\) es una superficie cualquiera, con la carga adentro. En cada punto de \(S\):</p>
+$$\E\cdot d\mathbf a = \kc\,q\,\frac{\hat{\mathbf r}\cdot d\mathbf a}{r^2} = \kc\,q\;d\Omega ,$$
+<p>usando H10. Como \(S\) rodea a la carga, la «ve» entera: \(\oint d\Omega=4\pi\). Entonces \(\oint_S\E\cdot\da = \frac{q}{4\pi\eo}\,4\pi = q/\eo\), igual que con la esfera.</p>
+<div class="box why">El flujo a través de un pedacito de superficie solo depende de cuánto ángulo sólido ocupa visto desde la carga, no de su forma ni de su distancia. Griffiths lo cuenta con «líneas de campo» (pág. 67–68); el ángulo sólido es la versión rigurosa de esa idea.</div>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Carga afuera de la superficie: flujo cero.</b> Si la carga está fuera de \(S\), tomá cualquier semirrecta que salga de la carga. Si corta a \(S\), la corta un número par de veces: entra, sale, (entra, sale…). En cada entrada \(\hat{\mathbf r}\cdot d\mathbf a\lt 0\) (el campo va hacia adentro, \(d\mathbf a\) apunta hacia afuera) y en cada salida \(\hat{\mathbf r}\cdot d\mathbf a\gt 0\), y los dos pedacitos ocupan el mismo \(d\Omega\). Se cancelan de a pares:</p>
+$$\oint_S\E\cdot\da = 0 \quad\text{(carga afuera)}.$$
+<div class="box why">Todo lo que entra por un lado sale por el otro. Solo cuenta la carga encerrada.</div>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Muchas cargas: superposición.</b> El campo total es \(\E=\sum_i\E_i\). El flujo es lineal (la integral de una suma es la suma de las integrales):</p>
+$$\oint_S\E\cdot\da = \sum_i\oint_S\E_i\cdot\da = \sum_{i\ \text{adentro}}\frac{q_i}{\eo} + \sum_{i\ \text{afuera}} 0 .$$
+<p>Por lo tanto, para <b>cualquier superficie cerrada</b>:</p>
+$$\boxed{\oint_S\E\cdot\da = \frac{Q_{\text{enc}}}{\eo}} \qquad \text{(Gauss, forma integral)}$$
+<p>Para una distribución continua, \(Q_{\text{enc}}=\int_V\rho\,d\tau\), donde \(V\) es el volumen encerrado por \(S\).</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>De la forma integral a la diferencial.</b> Aplicamos el teorema de la divergencia (H2) al lado izquierdo y escribimos la carga encerrada como integral de \(\rho\):</p>
+$$\int_V(\nabla\cdot\E)\,d\tau = \oint_S\E\cdot\da = \frac{1}{\eo}\int_V\rho\,d\tau
+\quad\Longrightarrow\quad \int_V\Big(\nabla\cdot\E-\frac{\rho}{\eo}\Big)d\tau = 0 .$$
+<p>Esto vale para <b>todo</b> volumen \(V\). Por H9, el integrando es cero en cada punto:</p>
+$$\boxed{\nabla\cdot\E = \frac{\rho}{\eo}} \qquad \text{(Gauss, forma diferencial)}$$
+<div class="box why">No alcanza con que dos integrales sean iguales para decir que los integrandos lo son. Lo que lo permite es que valga para cualquier volumen (H9).</div>
+</div>
+
+<h3>Camino B: primero la forma diferencial (cálculo directo)</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Tomamos la divergencia de (C).</b> \(\nabla\) deriva respecto de \(\r\), y la integral es sobre \(\rp\). Entonces \(\nabla\) puede entrar a la integral, y \(\rho(\rp)\) es una constante para \(\nabla\):</p>
+$$\nabla\cdot\E = \kc\int \nabla\cdot\!\left(\frac{\srh}{\srm^2}\right)\rho(\rp)\,d\tau' .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Usamos H6</b>: \(\nabla\cdot(\srh/\srm^2)=4\pi\,\delta^3(\r-\rp)\).</p>
+$$\nabla\cdot\E = \kc\int 4\pi\,\delta^3(\r-\rp)\,\rho(\rp)\,d\tau' = \frac{1}{\eo}\,\rho(\r),$$
+<p>donde en el último paso la delta «elige» \(\rp=\r\) (H5). Esto es \(\nabla\cdot\E=\rho/\eo\).</p>
+<div class="box why">Toda la divergencia de \(\srh/\srm^2\) está en el punto donde está la carga. Por eso \(\nabla\cdot\E\) en un punto solo depende de la carga que hay <i>en ese punto</i>.</div>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Forma integral.</b> Integramos sobre un volumen \(V\) cualquiera y usamos H2:</p>
+$$\oint_S\E\cdot\da = \int_V\nabla\cdot\E\,d\tau = \frac{1}{\eo}\int_V\rho\,d\tau=\frac{Q_{\text{enc}}}{\eo}.$$
+</div>
+
+<div class="box key">Gauss no agrega información a Coulomb: es Coulomb reescrito. Todo depende de que el campo caiga como \(1/r^2\) (se cancela con el área \(r^2\), o equivalentemente \(\nabla\cdot(\hat{\mathbf r}/r^2)=4\pi\delta^3\)).</div>
+
+<div class="box warn">La forma diferencial pide derivadas, así que con cargas puntuales, lineales o superficiales hay que usar deltas. La integral las acepta directamente.</div>
+
+<p class="libro">Griffiths: §2.2.1 «Field Lines, Flux, and Gauss's Law», pág. 65–69 (PDF 82–86) · §2.2.2 «The Divergence of E», pág. 69–70 (PDF 86–87) · delta de Dirac y H6: §1.5, pág. 45–50 (PDF 62–67).</p>
+
+<!-- ===================================================== -->
+<h2 id="q2">2 · El campo electrostático tiene rotor cero; existencia del potencial <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Demuestre, a partir de la Ley de Coulomb, que el campo eléctrico estático tiene rotor cero. Demuestre que esto implica la existencia de un potencial eléctrico. Escriba el campo eléctrico en términos del potencial, y el potencial en términos del campo eléctrico.</div>
+
+<div class="box pre">Ley de Coulomb y superposición · H3 (Stokes) · H4 (gradiente) · H7 · H9 · coordenadas esféricas.</div>
+
+<h3>Parte 1: \(\nabla\times\E=0\)</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Integral de línea del campo de una carga puntual.</b> Carga \(q\) en el origen, \(\E=\frac{q}{4\pi\eo r^2}\hat{\mathbf r}\). Vamos del punto \(\mathbf a\) al punto \(\mathbf b\) por un camino cualquiera. En esféricas el desplazamiento es</p>
+$$d\mathbf l = dr\,\hat{\mathbf r} + r\,d\theta\,\hat{\boldsymbol\theta} + r\sin\theta\,d\phi\,\hat{\boldsymbol\phi}.$$
+<p>Como \(\E\) solo tiene componente \(\hat{\mathbf r}\), en \(\E\cdot d\mathbf l\) sobrevive solo \(dr\):</p>
+$$\E\cdot d\mathbf l = \kc\frac{q}{r^2}\,dr
+\quad\Longrightarrow\quad
+\int_{\mathbf a}^{\mathbf b}\E\cdot\dl = \kc\,q\int_{r_a}^{r_b}\frac{dr}{r^2} = \kc\,q\left(\frac{1}{r_a}-\frac{1}{r_b}\right).$$
+<div class="box why">El resultado solo depende de las distancias \(r_a\) y \(r_b\) al origen, no del camino. Los movimientos «de costado» (en \(\theta\) o \(\phi\)) son perpendiculares al campo y no suman nada.</div>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Camino cerrado.</b> Si el camino vuelve al punto de partida, \(r_a=r_b\), así que</p>
+$$\oint\E\cdot\dl = 0 .$$
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>La carga no tiene por qué estar en el origen.</b> El origen fue una elección nuestra: si la carga está en \(\rp\), ponemos el origen ahí y repetimos todo. La circulación de una carga puntual en cualquier lugar es cero.</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Superposición.</b> Para muchas cargas, \(\E=\sum_i\E_i\), y</p>
+$$\oint\E\cdot\dl = \sum_i\oint\E_i\cdot\dl = 0 .$$
+<p>Lo mismo vale para una distribución continua (la integral sobre las fuentes es una «suma»). Entonces, para <b>cualquier</b> distribución estática y <b>cualquier</b> camino cerrado, \(\oint\E\cdot d\mathbf l=0\).</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Stokes.</b> Para cualquier superficie \(S\) con borde \(\partial S\) (H3):</p>
+$$\int_S(\nabla\times\E)\cdot\da = \oint_{\partial S}\E\cdot\dl = 0 .$$
+<p>Como vale para cualquier superficie, por H9 (con un disquito perpendicular a \(\nabla\times\E\)):</p>
+$$\boxed{\nabla\times\E = 0}$$
+</div>
+
+<details><summary>Otra forma, más corta (cálculo directo)</summary>
+<p>Por H7, \(\srh/\srm^2 = -\nabla(1/\srm)\). Metiéndolo en (C), y como \(\nabla\) no actúa sobre \(\rp\), sale de la integral:</p>
+$$\E(\r) = -\nabla\left[\kc\int\frac{\rho(\rp)}{\srm}\,d\tau'\right].$$
+<p>Entonces \(\E\) es un gradiente, y el rotor de un gradiente es siempre cero: \(\nabla\times\E=0\). Esta forma, además, ya te da el potencial (lo usamos en la pregunta 3).</p>
+</details>
+
+<h3>Parte 2: existencia del potencial</h3>
+
+<div class="step"><span class="n">6</span>
+<p><b>Rotor cero ⇒ circulación cero.</b> Si \(\nabla\times\E=0\), por Stokes (H3), \(\oint\E\cdot d\mathbf l=0\) para cualquier camino cerrado. (Si venís de la parte 1, esto ya lo tenías del paso 4.)</p>
+</div>
+
+<div class="step"><span class="n">7</span>
+<p><b>Circulación cero ⇒ independencia del camino.</b> Tomá dos caminos (i) y (ii) de \(\mathbf a\) a \(\mathbf b\). Ir por (i) y volver por (ii) al revés es un camino cerrado:</p>
+$$0 = \oint\E\cdot\dl = \int_{(i)}\E\cdot\dl - \int_{(ii)}\E\cdot\dl
+\quad\Longrightarrow\quad \int_{(i)}\E\cdot\dl = \int_{(ii)}\E\cdot\dl .$$
+<div class="box why">Recorrer un camino al revés le cambia el signo a la integral de línea.</div>
+</div>
+
+<div class="step"><span class="n">8</span>
+<p><b>Definición del potencial.</b> Elegimos un punto de referencia fijo \(\mathcal O\) y definimos</p>
+$$\boxed{V(\r) \equiv -\int_{\mathcal O}^{\r}\E\cdot\dl}$$
+<p>Esto es una función bien definida de \(\r\) <b>justamente</b> por el paso 7: no hace falta decir por qué camino integramos. Si la integral dependiera del camino, esta «definición» no definiría nada.</p>
+</div>
+
+<div class="step"><span class="n">9</span>
+<p><b>Diferencia de potencial.</b> Usando que podemos ir de \(\mathcal O\) a \(\mathbf b\) pasando por \(\mathbf a\):</p>
+$$V(\mathbf b)-V(\mathbf a) = -\int_{\mathcal O}^{\mathbf b}\E\cdot\dl + \int_{\mathcal O}^{\mathbf a}\E\cdot\dl = -\int_{\mathbf a}^{\mathbf b}\E\cdot\dl .$$
+</div>
+
+<div class="step"><span class="n">10</span>
+<p><b>El campo como gradiente.</b> Por el teorema fundamental del gradiente (H4), \(V(\mathbf b)-V(\mathbf a)=\int_{\mathbf a}^{\mathbf b}\nabla V\cdot d\mathbf l\). Igualando con el paso 9:</p>
+$$\int_{\mathbf a}^{\mathbf b}(\nabla V + \E)\cdot\dl = 0 \quad\text{para todo } \mathbf a,\ \mathbf b \text{ y todo camino}.$$
+<p>Tomando un segmentito recto en cualquier dirección \(\hat{\mathbf n}\), sale \((\nabla V+\E)\cdot\hat{\mathbf n}=0\) para toda \(\hat{\mathbf n}\); un vector perpendicular a todas las direcciones es el vector cero:</p>
+$$\boxed{\E = -\nabla V}$$
+</div>
+
+<h3>Las dos fórmulas pedidas</h3>
+$$\E = -\nabla V \qquad\qquad V(\r) = -\int_{\mathcal O}^{\r}\E\cdot\dl$$
+
+<div class="box why">El signo menos es una convención: hace que el potencial de una carga positiva sea positivo y que el campo apunte «cuesta abajo», de potencial alto a bajo.</div>
+
+<div class="box warn">Cambiar el punto de referencia \(\mathcal O\) le suma una constante a \(V\) en todos lados. Eso no cambia \(\E\), porque el gradiente de una constante es cero. Solo las diferencias de potencial tienen sentido físico.</div>
+
+<div class="box key">Campo con rotor cero ⇔ circulación cero ⇔ integral de línea independiente del camino ⇔ el campo es un gradiente. Un vector (3 funciones) se reduce a un escalar (1 función) porque \(\nabla\times\E=0\) relaciona las tres componentes entre sí.</div>
+
+<p class="libro">Griffiths: §2.2.4 «The Curl of E», pág. 76–77 (PDF 93–94) · §2.3.1 «Introduction to Potential», pág. 77–78 (PDF 94–95) · §2.3.2, pág. 79 (PDF 96) · el camino directo es el Problema 2.19.</p>
+
+<!-- ===================================================== -->
+<h2 id="q3">3 · Ecuación de Poisson y su solución para una carga localizada <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Escriba la ecuación de Poisson y su solución para una distribución de carga localizada.</div>
+
+<div class="box pre">Gauss diferencial (pregunta 1) · \(\E=-\nabla V\) (pregunta 2) · H5, H7, H8.</div>
+
+<h3>Ecuación de Poisson</h3>
+
+<div class="step"><span class="n">1</span>
+<p>Partimos de las dos ecuaciones del campo electrostático: \(\nabla\cdot\E=\rho/\eo\) y \(\nabla\times\E=0\). La segunda ya la «usamos» al escribir \(\E=-\nabla V\). Metemos esto en la primera:</p>
+$$\nabla\cdot\E = \nabla\cdot(-\nabla V) = -\nabla^2 V = \frac{\rho}{\eo} .$$
+$$\boxed{\nabla^2 V = -\frac{\rho}{\eo}} \qquad\text{(Poisson)}$$
+<p>Donde no hay carga (\(\rho=0\)) queda \(\nabla^2V=0\): la <b>ecuación de Laplace</b>.</p>
+<div class="box why">La divergencia de un gradiente es el laplaciano: \(\nabla\cdot\nabla V=\nabla^2V\).</div>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>¿Y la ecuación del rotor?</b> \(\nabla\times\E=\nabla\times(-\nabla V)\) es <b>siempre</b> cero (el rotor de un gradiente es cero), así que no impone ninguna condición sobre \(V\). Por eso, para el escalar \(V\) alcanza con una sola ecuación, mientras que para el vector \(\E\) necesitábamos dos.</p>
+</div>
+
+<h3>Solución para una distribución localizada</h3>
+
+<div class="step"><span class="n">3</span>
+<p><b>Potencial de una carga puntual.</b> Carga \(q\) en el origen; tomamos la referencia en el infinito (\(\mathcal O=\infty\)) e integramos radialmente:</p>
+$$V(r) = -\int_{\infty}^{r}\kc\frac{q}{r'^2}\,dr' = -\kc\,q\left[-\frac{1}{r'}\right]_{\infty}^{r} = \kc\frac{q}{r}.$$
+<div class="box why">Con la referencia en el infinito, el límite inferior da \(1/\infty=0\) y desaparece. Por eso se elige así.</div>
+<p>Si la carga está en \(\rp\), cambiamos \(r\) por la distancia a la carga: \(V(\r)=\frac{1}{4\pi\eo}\frac{q}{\srm}\).</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Superposición.</b> \(V\) se obtiene de \(\E\) con una integral, que es lineal: el potencial de varias cargas es la suma de los potenciales. Para una distribución continua, \(dq=\rho(\rp)\,d\tau'\):</p>
+$$\boxed{V(\r) = \kc\int\frac{\rho(\rp)}{\srm}\,d\tau'} \qquad \srm=|\r-\rp| .$$
+<p>(Es lo mismo que sale en el «camino directo» de la pregunta 2.)</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Verificación: cumple Poisson.</b> Aplicamos \(\nabla^2\), que actúa sobre \(\r\) y entra a la integral; usamos H8:</p>
+$$\nabla^2V = \kc\int\rho(\rp)\,\nabla^2\!\left(\frac{1}{\srm}\right)d\tau' = \kc\int\rho(\rp)\,\big(-4\pi\,\delta^3(\r-\rp)\big)\,d\tau' = -\frac{\rho(\r)}{\eo}. \;\checkmark$$
+</div>
+
+<div class="box warn"><b>¿Por qué «localizada»?</b> Usamos la referencia en el infinito (\(V\to0\) lejos). Eso solo funciona si la carga está en una región acotada (o cae lo bastante rápido): si no, la integral diverge. Ejemplo: un hilo infinito cargado. Ahí hay que elegir otra referencia.</div>
+
+<div class="box key">Poisson es Gauss escrito con \(V\). Su solución con \(V\to0\) en el infinito es «sumar \(\frac{1}{4\pi\eo}\frac{dq}{\srm}\) de todas las cargas», y funciona porque \(\nabla^2(1/\srm)=-4\pi\delta^3\).</div>
+
+<p class="libro">Griffiths: §2.3.3 «Poisson's Equation and Laplace's Equation», pág. 83 (PDF 100) · §2.3.4 «The Potential of a Localized Charge Distribution», pág. 83–84 (PDF 100–101) · verificación: Problema 2.29.</p>
+
+<!-- ===================================================== -->
+<h2 id="q4">4 · Condiciones de borde electrostáticas con carga superficial <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Explique las condiciones de borde que satisfacen los campos electrostáticos sobre una superficie con densidad de carga superficial.</div>
+
+<div class="box pre">Gauss integral (pregunta 1) · \(\oint\E\cdot d\mathbf l=0\) (pregunta 2) · \(\E=-\nabla V\).</div>
+
+<h3>Planteo</h3>
+<p>Tenemos una superficie con densidad de carga \(\sigma\). Llamamos «abajo» y «arriba» a los dos lados, y \(\hat{\mathbf n}\) al vector normal unitario que va de abajo hacia arriba. Queremos comparar el campo justo arriba (\(\E_{\text{arriba}}\)) con el justo abajo (\(\E_{\text{abajo}}\)). Separamos \(\E\) en componente <b>normal</b> \(E^\perp=\E\cdot\hat{\mathbf n}\) y componente <b>tangencial</b> \(\E^\parallel\).</p>
+
+<div class="step"><span class="n">1</span>
+<p><b>Componente normal: cajita de Gauss («pillbox»).</b> Armamos una cajita chata que atraviesa la superficie: tapas de área \(A\) paralelas a la superficie, una apenas arriba y otra apenas abajo, y altura \(\epsilon\). Elegimos \(A\) chica, para que \(\sigma\) y \(\E\) sean constantes sobre cada tapa.</p>
+<ul>
+  <li><b>Carga encerrada:</b> \(Q_{\text{enc}}=\sigma A\).</li>
+  <li><b>Tapa de arriba:</b> su normal hacia afuera es \(+\hat{\mathbf n}\); flujo \(=E^\perp_{\text{arriba}}A\).</li>
+  <li><b>Tapa de abajo:</b> su normal hacia afuera es \(-\hat{\mathbf n}\); flujo \(=-E^\perp_{\text{abajo}}A\).</li>
+  <li><b>Costados:</b> su área es proporcional a \(\epsilon\); como \(\E\) es finito, su flujo \(\to0\) cuando \(\epsilon\to0\).</li>
+</ul>
+<p>Gauss (\(\oint\E\cdot d\mathbf a=Q_{\text{enc}}/\eo\)) da \(E^\perp_{\text{arriba}}A - E^\perp_{\text{abajo}}A = \sigma A/\eo\):</p>
+$$\boxed{E^\perp_{\text{arriba}} - E^\perp_{\text{abajo}} = \frac{\sigma}{\eo}}$$
+<div class="box why">Achicamos la altura a cero para que la cajita mida <i>solo</i> lo que pasa justo en la superficie. Ahí la única carga encerrada es la superficial.</div>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Componente tangencial: lazo rectangular.</b> Armamos un rectángulo que atraviesa la superficie: dos lados de largo \(\ell\) paralelos a la superficie (uno arriba, otro abajo), en una dirección tangente \(\hat{\mathbf t}\), y dos lados cortos de altura \(\epsilon\).</p>
+<ul>
+  <li><b>Lados cortos:</b> su largo es \(\epsilon\to0\) y \(\E\) es finito, así que aportan \(\to0\).</li>
+  <li><b>Lado de arriba</b> (recorrido en \(+\hat{\mathbf t}\)): \(\E_{\text{arriba}}\cdot\hat{\mathbf t}\,\ell\).</li>
+  <li><b>Lado de abajo</b> (recorrido en \(-\hat{\mathbf t}\), para cerrar el lazo): \(-\E_{\text{abajo}}\cdot\hat{\mathbf t}\,\ell\).</li>
+</ul>
+<p>Como \(\oint\E\cdot d\mathbf l=0\) (pregunta 2): \((\E_{\text{arriba}}-\E_{\text{abajo}})\cdot\hat{\mathbf t}=0\). Vale para cualquier dirección tangente \(\hat{\mathbf t}\), así que</p>
+$$\boxed{\E^\parallel_{\text{arriba}} = \E^\parallel_{\text{abajo}}}$$
+<div class="box why">La carga superficial no aparece acá: la ecuación \(\oint\E\cdot d\mathbf l=0\) no tiene fuentes. Por eso la parte tangencial es siempre continua.</div>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Las dos juntas, en una fórmula vectorial:</b></p>
+$$\boxed{\E_{\text{arriba}} - \E_{\text{abajo}} = \frac{\sigma}{\eo}\,\hat{\mathbf n}}$$
+<p>El campo «salta» \(\sigma/\eo\) solo en la dirección normal. Si \(\sigma=0\), \(\E\) es continuo del todo.</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>El potencial es continuo.</b> Tomamos un camino de un punto justo abajo a uno justo arriba, de largo \(\epsilon\):</p>
+$$V_{\text{arriba}}-V_{\text{abajo}} = -\int_{\text{abajo}}^{\text{arriba}}\E\cdot\dl \xrightarrow{\ \epsilon\to0\ } 0 .$$
+$$\boxed{V_{\text{arriba}} = V_{\text{abajo}}}$$
+<div class="box why">\(\E\) salta pero no se hace infinito. La integral de algo finito sobre un camino de largo cero es cero.</div>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>La derivada normal de \(V\) salta.</b> Como \(\E=-\nabla V\), el paso 3 se escribe \(\nabla V_{\text{arriba}}-\nabla V_{\text{abajo}}=-\frac{\sigma}{\eo}\hat{\mathbf n}\). Multiplicando por \(\hat{\mathbf n}\), con \(\frac{\partial V}{\partial n}\equiv\nabla V\cdot\hat{\mathbf n}\):</p>
+$$\boxed{\frac{\partial V_{\text{arriba}}}{\partial n} - \frac{\partial V_{\text{abajo}}}{\partial n} = -\frac{\sigma}{\eo}}$$
+</div>
+
+<div class="box warn">No importa cuál lado llamás «arriba»: si los cambiás, \(\hat{\mathbf n}\) cambia de signo y la fórmula sigue valiendo. Lo que sí importa es que \(\hat{\mathbf n}\) apunte <b>de abajo hacia arriba</b>.</div>
+
+<div class="box key">Gauss (cajita) controla la parte normal y da el salto \(\sigma/\eo\). Rotor cero (lazo) controla la parte tangencial y da continuidad. \(V\) es continuo; lo que salta es su derivada normal.</div>
+
+<details><summary>Para entenderlo mejor (no hace falta en el examen)</summary>
+<p>Muy cerca de la superficie, el pedacito local de carga «parece» un plano infinito, que produce \(\pm\frac{\sigma}{2\eo}\hat{\mathbf n}\) (más arriba, menos abajo). Todo el salto \(\sigma/\eo\) viene de ese pedacito local; el resto de las cargas producen un campo continuo ahí. (Griffiths, nota 6, pág. 89.)</p>
+</details>
+
+<p class="libro">Griffiths: §2.3.5 «Summary; Electrostatic Boundary Conditions», pág. 87–90 (PDF 104–107), ecuaciones 2.31–2.36.</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 5 a 8 (energía electrostática y conductores). <a href="#indice">↑ volver al índice</a></p>
+
+</main>
+</body>
+</html>
