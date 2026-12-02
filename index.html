@@ -162,9 +162,9 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><a href="#q41">Forma diferencial de la ley de Faraday.</a><span class="tag ok">lista</span></li>
   <li><a href="#q42">Inductancia mutua; fórmula de Neumann.</a><span class="tag ok">lista</span></li>
   <li><a href="#q43">Autoinductancia y fuerza contraelectromotriz.</a><span class="tag ok">lista</span></li>
-  <li class="todo">Trabajo para crear una corriente: \(W=\tfrac12LI^2\).<span class="tag no">pendiente</span></li>
-  <li class="todo">Energía magnética: \(W=\tfrac{1}{2\mu_0}\int B^2\,d\tau\).<span class="tag no">pendiente</span></li>
-  <li class="todo">Incompatibilidad con la continuidad; corrección de Maxwell a Ampère.<span class="tag no">pendiente</span></li>
+  <li><a href="#q44">Trabajo para crear una corriente: \(W=\tfrac12LI^2\).</a><span class="tag ok">lista</span></li>
+  <li><a href="#q45">Energía magnética: \(W=\tfrac{1}{2\mu_0}\int B^2\,d\tau\).</a><span class="tag ok">lista</span></li>
+  <li><a href="#q46">Incompatibilidad con la continuidad; corrección de Maxwell a Ampère.</a><span class="tag ok">lista</span></li>
 </ol>
 <p><a href="#herramientas">→ Herramientas matemáticas</a></p>
 </nav>
@@ -2677,7 +2677,212 @@ $$L=\frac{\mu_0N^2h}{2\pi}\ln\frac ba .$$
 
 <p class="libro">Griffiths: §7.2.3, pág. 313–315 (PDF 330–332), ec. 7.25–7.28, Ejemplos 7.11 (toroide) y 7.12 (RL).</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 44 a 46 (energía ½LI², energía B²/2μ₀, corrección de Maxwell a Ampère). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q44">44 · Trabajo para establecer una corriente: \(W=\tfrac12LI^2\) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Muestre que el trabajo necesario para crear una corriente en un circuito, sin tener en cuenta fuerzas resistivas, es \(W=\tfrac12LI^2\).</div>
+
+<div class="box pre">Autoinductancia y fuerza contraelectromotriz \(\mathcal E=-L\,dI/dt\) (pregunta 43) · fem como trabajo por unidad de carga (pregunta 37).</div>
+
+<div class="step"><span class="n">1</span>
+<p><b>De qué trabajo hablamos.</b> Para hacer circular corriente hay que pagar dos cosas:</p>
+<ul>
+  <li>el calor en las resistencias (efecto Joule), que se pierde y depende de cuánto tiempo circule la corriente. <b>Este lo excluimos</b> (el enunciado dice «sin fuerzas resistivas»);</li>
+  <li>el trabajo <b>contra la fuerza contraelectromotriz</b> mientras la corriente sube de 0 a \(I\). Este es fijo y <b>recuperable</b>: se devuelve al apagar la corriente. Es el que calculamos.</li>
+</ul>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Trabajo por unidad de carga en una vuelta.</b> Mientras la corriente cambia, la fem autoinducida es \(\mathcal E=-L\,\frac{dI}{dt}\). La fem es el trabajo que esa fuerza hace sobre una unidad de carga en una vuelta; nosotros tenemos que hacer el trabajo <b>opuesto</b>, \(-\mathcal E\), para vencerla.</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Potencia.</b> Por cualquier punto del circuito pasa una carga \(I\,dt\) en un tiempo \(dt\); cada unidad de carga, al dar la vuelta, nos cuesta \(-\mathcal E\). Entonces el trabajo por unidad de tiempo es</p>
+$$\frac{dW}{dt}=-\mathcal E\,I = L\,I\,\frac{dI}{dt}.$$
+<div class="box why">«Trabajo por carga × carga por tiempo = trabajo por tiempo». Es la misma cuenta que \(P=VI\) para una pila.</div>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Integramos desde corriente 0 hasta \(I\).</b> Como \(\frac{dI}{dt}dt=dI\), podemos cambiar la variable de integración de \(t\) a \(I\):</p>
+$$W=\int_0^{t_f}L\,I\frac{dI}{dt}\,dt=\int_0^{I}L\,I'\,dI' = L\frac{I'^2}{2}\Big|_0^{I}$$
+$$\boxed{W=\tfrac12 L I^2}$$
+<p>(\(L\) sale de la integral porque depende solo de la geometría, que no cambia.)</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Observaciones.</b></p>
+<ul>
+  <li>El resultado <b>no depende de cómo ni de cuán rápido</b> se subió la corriente, solo de \(L\) y de la corriente final: es una energía almacenada (una función de estado), como \(\tfrac12CV^2\) en un capacitor.</li>
+  <li>Analogía mecánica: con \(L\leftrightarrow m\) e \(I\leftrightarrow v\), queda \(\tfrac12mv^2\).</li>
+</ul>
+</div>
+
+<details><summary>Otra forma de verlo: balance de energía en un circuito RL</summary>
+<p>Con una pila \(\mathcal E_0\): \(\mathcal E_0=IR+L\frac{dI}{dt}\). Multiplicando por \(I\), la potencia que entrega la pila es \(\mathcal E_0I=I^2R+LI\frac{dI}{dt}\). El primer término es calor (perdido); el segundo es \(\frac{d}{dt}\big(\tfrac12LI^2\big)\): lo que queda guardado.</p>
+</details>
+
+<div class="box key">Contra la fem \(-L\dot I\) hay que hacer potencia \(LI\dot I\); integrando de 0 a \(I\), \(W=\tfrac12LI^2\). No depende del camino; es energía recuperable.</div>
+
+<p class="libro">Griffiths: §7.2.4 «Energy in Magnetic Fields», pág. 317 (PDF 334), ec. 7.29.</p>
+
+<!-- ===================================================== -->
+<h2 id="q45">45 · Energía magnética \(W=\frac{1}{2\mu_0}\int B^2\,d\tau\) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">A partir del resultado anterior, muestre que la energía de una distribución de corrientes estacionarias localizada puede escribirse como \(W=\frac{1}{2\mu_0}\int B^2\,d\tau\), donde la integral es sobre todo el espacio.</div>
+
+<div class="box pre">\(W=\tfrac12LI^2\) (pregunta 44) · \(\Phi=LI\) (pregunta 43) · \(\B=\nabla\times\mathbf A\) y Stokes · Ampère \(\nabla\times\B=\mu_0\mathbf J\) (pregunta 25) · regla del producto \(\nabla\cdot(\mathbf A\times\B)=\B\cdot(\nabla\times\mathbf A)-\mathbf A\cdot(\nabla\times\B)\) · teorema de la divergencia · el término monopolar de \(\mathbf A\) es cero (pregunta 29).</div>
+
+<h3>Parte 1: de \(\tfrac12LI^2\) a \(\tfrac12\int\mathbf A\cdot\mathbf J\,d\tau\)</h3>
+<div class="step"><span class="n">1</span>
+<p><b>Reescribimos \(LI\) como un flujo.</b> Por definición de autoinductancia, \(LI=\Phi\), el flujo a través del circuito. Con el potencial vector y Stokes (\(S\) es cualquier superficie con borde en el circuito \(\mathcal P\)):</p>
+$$LI=\Phi=\int_S\B\cdot\da=\int_S(\nabla\times\mathbf A)\cdot\da=\oint_{\mathcal P}\mathbf A\cdot\dl .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Sustituimos en \(W\).</b> \(W=\tfrac12LI^2=\tfrac12 I\,(LI)\):</p>
+$$W=\tfrac12 I\oint\mathbf A\cdot\dl=\tfrac12\oint\mathbf A\cdot(I\,\dl).$$
+<p>Metimos \(I\) dentro de la integral porque es la misma en todo el circuito (corriente estacionaria). \(I\,\dl\) es el «elemento de corriente».</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Generalizamos a corrientes de volumen.</b> El elemento de corriente de una distribución volumétrica es \(\mathbf J\,d\tau\) (pregunta 21: \(I\,\dl\to\mathbf K\,da\to\mathbf J\,d\tau\)). Entonces</p>
+$$W=\tfrac12\int_{\mathcal V}\mathbf A\cdot\mathbf J\,d\tau ,$$
+<p>integrando sobre el volumen \(\mathcal V\) que ocupa la corriente.</p>
+<details><summary>¿Por qué vale la generalización?</summary>
+<p>Una distribución \(\mathbf J\) se puede pensar como muchos tubitos de corriente cerrados (las líneas de \(\mathbf J\) se cierran porque \(\nabla\cdot\mathbf J=0\)). Para varios circuitos, la energía es \(W=\tfrac12\sum_iI_i\Phi_i\), con \(\Phi_i\) el flujo <b>total</b> por el circuito \(i\) (propio más el de los otros, por las inductancias mutuas). Cada \(\Phi_i=\oint_i\mathbf A\cdot\dl\), con \(\mathbf A\) el potencial de <b>toda</b> la distribución. Sumando sobre tubitos, \(\sum_iI_i\oint_i\mathbf A\cdot\dl\to\int\mathbf A\cdot\mathbf J\,d\tau\).</p>
+</details>
+</div>
+
+<h3>Parte 2: de \(\mathbf A\cdot\mathbf J\) a \(B^2\)</h3>
+<div class="step"><span class="n">4</span>
+<p><b>Eliminamos \(\mathbf J\) con Ampère.</b> Para corrientes estacionarias, \(\mathbf J=\frac1{\mu_0}\nabla\times\B\):</p>
+$$W=\frac1{2\mu_0}\int\mathbf A\cdot(\nabla\times\B)\,d\tau .$$
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>«Integración por partes»: pasamos la derivada de \(\B\) a \(\mathbf A\).</b> La regla del producto para la divergencia de un producto vectorial dice</p>
+$$\nabla\cdot(\mathbf A\times\B)=\B\cdot(\nabla\times\mathbf A)-\mathbf A\cdot(\nabla\times\B).$$
+<p>Despejamos y usamos \(\nabla\times\mathbf A=\B\):</p>
+$$\mathbf A\cdot(\nabla\times\B)=\B\cdot\B-\nabla\cdot(\mathbf A\times\B)=B^2-\nabla\cdot(\mathbf A\times\B).$$
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Sustituimos y aplicamos el teorema de la divergencia</b> al segundo término (\(\mathcal S\) es la superficie que encierra \(\mathcal V\)):</p>
+$$W=\frac1{2\mu_0}\Big[\int_{\mathcal V}B^2\,d\tau-\oint_{\mathcal S}(\mathbf A\times\B)\cdot\da\Big].$$
+</div>
+
+<div class="step"><span class="n">7</span>
+<p><b>Agrandamos el volumen.</b> La integral original \(\int\mathbf A\cdot\mathbf J\,d\tau\) da lo mismo sobre cualquier volumen que <b>contenga</b> toda la corriente, porque afuera \(\mathbf J=0\). Así que en el paso 6 podemos tomar \(\mathcal V\) tan grande como queramos: una esfera de radio \(R\to\infty\). Al agrandarla, la integral de volumen crece (\(B^2\ge0\)) y la de superficie se achica, y la suma queda constante.</p>
+</div>
+
+<div class="step"><span class="n">8</span>
+<p><b>El término de superficie se anula.</b> La distribución es <b>localizada</b>. Lejos, el término monopolar de \(\mathbf A\) es cero, así que el término dominante es el dipolar:</p>
+<ul>
+  <li>\(A\sim1/R^2\);</li>
+  <li>\(B\sim1/R^3\) (campo de dipolo);</li>
+  <li>área de la esfera \(\sim R^2\).</li>
+</ul>
+$$\Big|\oint(\mathbf A\times\B)\cdot\da\Big|\lesssim\frac1{R^2}\cdot\frac1{R^3}\cdot R^2=\frac1{R^3}\xrightarrow{R\to\infty}0 .$$
+</div>
+
+<div class="step"><span class="n">9</span>
+<p><b>Resultado.</b> Integrando sobre todo el espacio:</p>
+$$\boxed{W=\frac1{2\mu_0}\int_{\text{todo el espacio}}B^2\,d\tau}$$
+<p>Por eso se dice que la energía está «guardada en el campo magnético», con densidad \(\frac{B^2}{2\mu_0}\). (Con la fórmula \(\tfrac12\int\mathbf A\cdot\mathbf J\) uno diría que está en las corrientes. Es una cuestión de contabilidad: lo que importa es el total.)</p>
+</div>
+
+<div class="box why"><b>¿Cómo puede costar energía crear \(\B\) si la fuerza magnética no trabaja?</b> Para crear \(\B\) hay que hacerlo <b>cambiar</b> desde cero, y un \(\B\) que cambia induce un \(\E\) (Faraday). Al principio y al final \(\E=0\), pero mientras el campo crece hay un \(\E\) inducido, y el trabajo se hace contra él. Por eso esta energía no se pudo calcular en magnetostática.</div>
+
+<div class="box warn">Paralelo con electrostática (pregunta 6): \(W_e=\tfrac12\int\rho V\,d\tau=\frac{\eo}2\int E^2\,d\tau\) y \(W_m=\tfrac12\int\mathbf A\cdot\mathbf J\,d\tau=\frac1{2\mu_0}\int B^2\,d\tau\). La demostración es la misma, con \(V\to\mathbf A\), \(\rho\to\mathbf J\), Gauss \(\to\) Ampère y la regla del producto correspondiente.</div>
+
+<div class="box key">\(LI=\oint\mathbf A\cdot d\mathbf l\) ⇒ \(W=\tfrac12\int\mathbf A\cdot\mathbf J\,d\tau\). Ampère ⇒ \(\mathbf A\cdot(\nabla\times\B)\). Por la regla del producto, eso es \(B^2-\nabla\cdot(\mathbf A\times\B)\); con el teorema de la divergencia sobre todo el espacio, la superficie se anula ⇒ \(W=\frac1{2\mu_0}\int B^2\,d\tau\).</div>
+
+<p class="libro">Griffiths: §7.2.4, pág. 317–319 (PDF 334–336), ec. 7.30–7.34. El libro solo dice que \(A\) y \(B\) decrecen lejos; acá se agregan las potencias de \(R\) para justificar que la superficie se anula.</p>
+
+<!-- ===================================================== -->
+<h2 id="q46">46 · Incompatibilidad con la continuidad y corrección de Maxwell a la ley de Ampère <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Muestre que las ecuaciones de electrostática y magnetostática son incompatibles con la ecuación de continuidad que relaciona la corriente con la densidad de carga. Muestre cómo se puede corregir la Ley de Ampère para subsanar esta incompatibilidad.</div>
+
+<div class="box pre">Gauss \(\nabla\cdot\E=\rho/\eo\) (pregunta 1) · continuidad \(\nabla\cdot\mathbf J=-\partial\rho/\partial t\) (pregunta 23) · Ampère \(\nabla\times\B=\mu_0\mathbf J\) (pregunta 25) · la divergencia de un rotor es cero · Faraday (pregunta 41).</div>
+
+<h3>La incompatibilidad</h3>
+<div class="step"><span class="n">1</span>
+<p><b>Las ecuaciones que tenemos:</b></p>
+$$\text{(i) } \nabla\cdot\E=\frac{\rho}{\eo},\qquad \text{(ii) } \nabla\cdot\B=0,\qquad \text{(iii) } \nabla\times\E=-\frac{\partial\B}{\partial t},\qquad \text{(iv) } \nabla\times\B=\mu_0\mathbf J .$$
+<p>(En estática, (iii) es \(\nabla\times\E=0\). Le ponemos la versión de Faraday para ver que esa ecuación no es la del problema.)</p>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Prueba: tomar divergencia de los rotores.</b> La identidad \(\nabla\cdot(\nabla\times\mathbf F)=0\) vale para <b>cualquier</b> campo. Entonces la divergencia del lado derecho de una ecuación de rotor tiene que ser cero.</p>
+<ul>
+  <li><b>(iii):</b> \(\nabla\cdot(\nabla\times\E)=-\frac{\partial}{\partial t}(\nabla\cdot\B)=0\) por (ii). ✓ Todo bien.</li>
+  <li><b>(iv):</b> \(\nabla\cdot(\nabla\times\B)=\mu_0\,\nabla\cdot\mathbf J\). El lado izquierdo es cero, así que (iv) <b>obliga</b> a que \(\nabla\cdot\mathbf J=0\) siempre.</li>
+</ul>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Choque con la continuidad.</b> La conservación de la carga dice</p>
+$$\nabla\cdot\mathbf J=-\frac{\partial\rho}{\partial t},$$
+<p>que <b>no es cero</b> cuando la densidad de carga cambia en el tiempo (por ejemplo, mientras se carga un capacitor). La ley de Ampère solo es compatible con la conservación de la carga si \(\partial\rho/\partial t=0\), es decir, para corrientes <b>estacionarias</b>. Fuera de la magnetostática es incorrecta. No es raro: la derivamos de Biot–Savart, que solo vale para corrientes estacionarias.</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Lo mismo en forma integral: el capacitor que se carga.</b> Una corriente \(I\) carga un capacitor. Tomamos una curva amperiana alrededor del cable. \(I_{\text{enc}}\) es la corriente que atraviesa <b>una superficie con borde en la curva</b>:</p>
+<ul>
+  <li>con un disco plano que corta el cable: \(I_{\text{enc}}=I\);</li>
+  <li>con una superficie tipo «globo» que pasa entre las placas sin tocar el cable: \(I_{\text{enc}}=0\).</li>
+</ul>
+<p>Misma curva, dos respuestas: \(\oint\B\cdot\dl=\mu_0I_{\text{enc}}\) está mal definida. El problema aparece justo porque se está acumulando carga (en las placas).</p>
+</div>
+
+<h3>La corrección de Maxwell</h3>
+<div class="step"><span class="n">5</span>
+<p><b>Reescribimos el término que molesta.</b> Con continuidad y luego Gauss (i):</p>
+$$\nabla\cdot\mathbf J=-\frac{\partial\rho}{\partial t}=-\frac{\partial}{\partial t}\big(\eo\nabla\cdot\E\big)=-\nabla\cdot\Big(\eo\frac{\partial\E}{\partial t}\Big).$$
+<p>(Intercambiamos \(\partial_t\) con \(\nabla\cdot\) porque son derivadas respecto de variables independientes.) Pasando todo a un lado:</p>
+$$\nabla\cdot\Big(\mathbf J+\eo\frac{\partial\E}{\partial t}\Big)=0 .$$
+<p>¡La combinación \(\mathbf J+\eo\,\partial_t\E\) tiene siempre divergencia cero!</p>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Cambiamos \(\mathbf J\) por esa combinación en Ampère:</b></p>
+$$\boxed{\nabla\times\B=\mu_0\mathbf J+\mu_0\eo\frac{\partial\E}{\partial t}}$$
+<p>Esta es la <b>ley de Ampère–Maxwell</b>. Al término \(\mathbf J_d\equiv\eo\,\partial\E/\partial t\) Maxwell lo llamó <b>corriente de desplazamiento</b> (el nombre engaña: no es una corriente de cargas, solo se suma a \(\mathbf J\)).</p>
+</div>
+
+<div class="step"><span class="n">7</span>
+<p><b>Verificamos que se arregló.</b> Tomando divergencia:</p>
+$$0=\nabla\cdot(\nabla\times\B)=\mu_0\Big(\nabla\cdot\mathbf J+\eo\frac{\partial}{\partial t}\nabla\cdot\E\Big)=\mu_0\Big(\nabla\cdot\mathbf J+\frac{\partial\rho}{\partial t}\Big),$$
+<p>que es cero <b>exactamente</b> por la ecuación de continuidad. ✓ Ahora las cuatro ecuaciones son compatibles con la conservación de la carga (de hecho, la implican).</p>
+</div>
+
+<div class="step"><span class="n">8</span>
+<p><b>Verificación con el capacitor.</b> En forma integral:</p>
+$$\oint\B\cdot\dl=\mu_0I_{\text{enc}}+\mu_0\eo\int_S\frac{\partial\E}{\partial t}\cdot\da .$$
+<p>Entre placas muy juntas de área \(A\) y carga \(Q\), \(E=\frac{\sigma}{\eo}=\frac{Q}{\eo A}\), así que \(\frac{\partial E}{\partial t}=\frac{1}{\eo A}\frac{dQ}{dt}=\frac{I}{\eo A}\).</p>
+<ul>
+  <li><b>Disco plano:</b> \(I_{\text{enc}}=I\), \(\E=0\) ahí ⇒ \(\mu_0I\).</li>
+  <li><b>Globo entre las placas:</b> \(I_{\text{enc}}=0\), pero \(\mu_0\eo\cdot\frac{I}{\eo A}\cdot A=\mu_0I\).</li>
+</ul>
+<p>Las dos superficies dan lo mismo: en una lo aporta la corriente real y en la otra la de desplazamiento.</p>
+</div>
+
+<div class="step"><span class="n">9</span>
+<p><b>Comentarios.</b></p>
+<ul>
+  <li>En magnetostática (\(\E\) constante) la corrección no cambia nada: vuelve \(\nabla\times\B=\mu_0\mathbf J\).</li>
+  <li>Simetría con Faraday: así como un \(\B\) variable induce un \(\E\), <b>un \(\E\) variable induce un \(\B\)</b>.</li>
+  <li>En experimentos comunes el término es difícil de ver frente a \(\mathbf J\), pero es esencial para las ondas electromagnéticas. La confirmación experimental fue con Hertz (1888).</li>
+  <li>El argumento de la continuidad muestra que la corrección es <b>necesaria</b> y que es la más simple, no que sea la única posible. Lo decide el experimento.</li>
+</ul>
+</div>
+
+<div class="box key">\(\nabla\cdot(\nabla\times\B)=0\) obliga a \(\nabla\cdot\mathbf J=0\), pero la continuidad da \(-\partial_t\rho\neq0\). Con Gauss, \(\nabla\cdot\mathbf J=-\nabla\cdot(\eo\partial_t\E)\) ⇒ Ampère–Maxwell \(\nabla\times\B=\mu_0\mathbf J+\mu_0\eo\partial_t\E\). Capacitor: las dos superficies dan \(\mu_0I\).</div>
+
+<p class="libro">Griffiths: §7.3.1–7.3.2, pág. 321–324 (PDF 338–341), ec. 7.35–7.38 y Fig. 7.42 (capacitor).</p>
+
+<p class="sub" style="margin-top:60px">Fin: las 46 preguntas están hechas. <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
