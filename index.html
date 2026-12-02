@@ -102,9 +102,9 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><a href="#q2">A partir de Coulomb, \(\nabla\times\E=0\); existencia del potencial; \(\E\) en términos de \(V\) y \(V\) en términos de \(\E\).</a><span class="tag ok">lista</span></li>
   <li><a href="#q3">Ecuación de Poisson y su solución para una distribución localizada.</a><span class="tag ok">lista</span></li>
   <li><a href="#q4">Condiciones de borde de los campos electrostáticos sobre una superficie con carga \(\sigma\).</a><span class="tag ok">lista</span></li>
-  <li class="todo">Trabajo para armar un conjunto de cargas: \(W=\tfrac12\sum_i q_iV(\r_i)\).<span class="tag no">pendiente</span></li>
-  <li class="todo">Energía de una distribución continua: \(W=\tfrac{\eo}{2}\int E^2\,d\tau\).<span class="tag no">pendiente</span></li>
-  <li class="todo">Conductor: \(\E=0\) adentro y \(\E\) normal a la superficie.<span class="tag no">pendiente</span></li>
+  <li><a href="#q5">Trabajo para armar un conjunto de cargas: \(W=\tfrac12\sum_i q_iV(\r_i)\).</a><span class="tag ok">lista</span></li>
+  <li><a href="#q6">Energía de una distribución continua: \(W=\tfrac{\eo}{2}\int E^2\,d\tau\).</a><span class="tag ok">lista</span></li>
+  <li><a href="#q7">Conductor: \(\E=0\) adentro y \(\E\) normal a la superficie.</a><span class="tag ok">lista</span></li>
   <li class="todo">Fuerza por unidad de área sobre un conductor: \(P=\tfrac{\eo}{2}E^2\).<span class="tag no">pendiente</span></li>
   <li class="todo">Capacitor y capacitancia; \(W=\tfrac12 CV^2\).<span class="tag no">pendiente</span></li>
 </ol>
@@ -500,7 +500,178 @@ $$\boxed{\frac{\partial V_{\text{arriba}}}{\partial n} - \frac{\partial V_{\text
 
 <p class="libro">Griffiths: §2.3.5 «Summary; Electrostatic Boundary Conditions», pág. 87–90 (PDF 104–107), ecuaciones 2.31–2.36.</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 5 a 8 (energía electrostática y conductores). <a href="#indice">↑ volver al índice</a></p>
+<!-- ===================================================== -->
+<h2 id="q5">5 · Trabajo para armar un conjunto de cargas: \(W=\tfrac12\sum q_iV(\r_i)\) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Muestre que el trabajo necesario para colocar un conjunto de cargas en posiciones dadas está dado por \(W=\tfrac12\sum_{i=1}^{n}q_iV(\r_i)\).</div>
+
+<div class="box pre">Potencial de una carga puntual \(V=\frac{1}{4\pi\eo}\frac{q}{\srm}\) (pregunta 3) · definición \(V(\mathbf b)-V(\mathbf a)=-\int_{\mathbf a}^{\mathbf b}\E\cdot\dl\) (pregunta 2) · superposición.</div>
+
+<h3>Paso previo: trabajo para traer <i>una</i> carga</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Fuerza que hay que hacer.</b> Queremos mover una carga \(Q\) de \(\mathbf a\) a \(\mathbf b\) en presencia de cargas fijas que producen \(\E\). El campo empuja a \(Q\) con \(Q\E\). Para moverla <b>sin acelerarla</b> (cuasiestáticamente) hay que hacer la fuerza opuesta, \(\F=-Q\E\).</p>
+$$W = \int_{\mathbf a}^{\mathbf b}\F\cdot\dl = -Q\int_{\mathbf a}^{\mathbf b}\E\cdot\dl = Q\,[V(\mathbf b)-V(\mathbf a)].$$
+<div class="box why">Si hiciéramos más fuerza, parte del trabajo se iría en energía cinética. Nos interesa el trabajo <i>mínimo</i>, el que queda guardado en la configuración.</div>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Desde el infinito.</b> Si \(Q\) viene desde muy lejos (\(\mathbf a\to\infty\)) y la referencia del potencial está en el infinito (\(V(\infty)=0\)):</p>
+$$W = Q\,V(\r).$$
+<p>Por eso decimos que el potencial es «energía por unidad de carga».</p>
+</div>
+
+<h3>Armando el sistema carga por carga</h3>
+
+<div class="step"><span class="n">3</span>
+<p><b>La primera carga es gratis.</b> Traemos \(q_1\) desde el infinito. Todavía no hay ninguna otra carga, así que no hay campo contra el cual luchar: \(W_1=0\).</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>La segunda carga</b> siente solo el potencial de \(q_1\). Con \(\srm_{ij}\) = distancia entre \(q_i\) y \(q_j\):</p>
+$$W_2 = q_2\,V_1(\r_2) = \kc\frac{q_1q_2}{\srm_{12}} .$$
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>La tercera</b> siente el potencial de \(q_1\) y \(q_2\) (superposición):</p>
+$$W_3 = q_3\,[V_1(\r_3)+V_2(\r_3)] = \kc\,q_3\left(\frac{q_1}{\srm_{13}}+\frac{q_2}{\srm_{23}}\right).$$
+<p>Y así sucesivamente: cada carga nueva interactúa con <b>todas las que ya están</b>.</p>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Total.</b> Sumando, aparece cada par \((i,j)\) exactamente una vez:</p>
+$$W = \kc\sum_{i=1}^{n}\sum_{j>i}\frac{q_iq_j}{\srm_{ij}} .$$
+<div class="box why">La condición \(j&gt;i\) es para no contar dos veces el mismo par: el par (1,2) aparece cuando entra \(q_2\), y nunca más.</div>
+</div>
+
+<div class="step"><span class="n">7</span>
+<p><b>Truco: contar cada par dos veces y dividir por 2.</b> Si sumamos sobre <i>todos</i> los \(i\) y \(j\) con \(j\neq i\), cada par aparece dos veces (como \((i,j)\) y como \((j,i)\)), así que</p>
+$$W = \frac12\,\kc\sum_{i=1}^{n}\sum_{j\neq i}\frac{q_iq_j}{\srm_{ij}} .$$
+<p>Sigue siendo obligatorio excluir \(j=i\): una carga no interactúa consigo misma (y además \(\srm_{ii}=0\) daría infinito).</p>
+</div>
+
+<div class="step"><span class="n">8</span>
+<p><b>Sacamos \(q_i\) afuera de la suma en \(j\):</b></p>
+$$W = \frac12\sum_{i=1}^{n} q_i\underbrace{\left(\kc\sum_{j\neq i}\frac{q_j}{\srm_{ij}}\right)}_{V(\r_i)} .$$
+<p>Lo que está entre paréntesis es el potencial en la posición de \(q_i\) producido por <b>todas las demás</b> cargas (no solo las que estaban cuando trajimos \(q_i\)). Entonces:</p>
+$$\boxed{W = \frac12\sum_{i=1}^{n} q_i\,V(\r_i)}$$
+</div>
+
+<div class="box warn">\(V(\r_i)\) es el potencial de las <b>otras</b> cargas, sin incluir a \(q_i\). Si incluyeras a \(q_i\), su propio potencial en su propia posición es infinito.</div>
+
+<div class="box why">El \(\tfrac12\) no es un detalle: aparece porque en \(\sum q_iV(\r_i)\) cada interacción \(q_iq_j/\srm_{ij}\) se cuenta dos veces (una desde \(q_i\) y otra desde \(q_j\)).</div>
+
+<div class="box key">Sumar «carga por carga» da cada par una vez; reescribirlo contando cada par dos veces (y dividiendo por 2) hace aparecer el potencial de las demás cargas. Además se ve que el resultado no depende del orden en que armaste el sistema.</div>
+
+<p class="libro">Griffiths: §2.4.1 «The Work Done to Move a Charge», pág. 90–91 (PDF 107–108), ec. 2.38–2.39 · §2.4.2 «The Energy of a Point Charge Distribution», pág. 91–93 (PDF 108–110), ec. 2.40–2.42.</p>
+
+<!-- ===================================================== -->
+<h2 id="q6">6 · Energía de una distribución continua: \(W=\tfrac{\eo}{2}\int E^2\,d\tau\) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">A partir del resultado anterior, muestre que la energía de una distribución continua de carga localizada puede escribirse como \(W=\frac{\eo}{2}\int E^2\,d\tau\), donde la integral es sobre todo el espacio.</div>
+
+<div class="box pre">Pregunta 5 · Gauss diferencial \(\nabla\cdot\E=\rho/\eo\) (pregunta 1) · \(\E=-\nabla V\) (pregunta 2) · H2 (divergencia) · regla del producto \(\nabla\cdot(f\mathbf A)=f\,\nabla\cdot\mathbf A+\mathbf A\cdot\nabla f\).</div>
+
+<div class="step"><span class="n">1</span>
+<p><b>Pasar de la suma a una integral.</b> Para una distribución continua, cada pedacito \(dq=\rho\,d\tau\) juega el papel de \(q_i\), y la suma se vuelve integral:</p>
+$$W = \frac12\int\rho\,V\,d\tau .$$
+<p>Se integra en cualquier volumen que contenga toda la carga (afuera \(\rho=0\) y no suma nada).</p>
+<div class="box why">En el caso continuo da lo mismo usar el potencial «de las demás cargas» o el potencial total: la carga que hay exactamente en un punto es infinitesimal, así que su aporte al potencial ahí es cero.</div>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Eliminar \(\rho\) con Gauss.</b> Como \(\rho=\eo\nabla\cdot\E\):</p>
+$$W = \frac{\eo}{2}\int_V(\nabla\cdot\E)\,V\,d\tau .$$
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Integración por partes.</b> La regla del producto con \(f=V\) y \(\mathbf A=\E\) dice</p>
+$$\nabla\cdot(V\E) = V\,(\nabla\cdot\E) + \E\cdot\nabla V
+\quad\Longrightarrow\quad
+V\,(\nabla\cdot\E) = \nabla\cdot(V\E) - \E\cdot\nabla V .$$
+<p>Integramos sobre \(V\) (el volumen; perdón por la letra) y al primer término le aplicamos el teorema de la divergencia (H2):</p>
+$$\int_V(\nabla\cdot\E)\,V\,d\tau = \oint_S V\,\E\cdot\da \;-\; \int_V\E\cdot\nabla V\,d\tau .$$
+<div class="box why">Es la versión 3D de \(\int f g' = [fg]-\int f'g\): pasamos la derivada de \(\E\) a \(V\) a cambio de un término de borde.</div>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Usar \(\nabla V=-\E\).</b> Entonces \(-\E\cdot\nabla V = \E\cdot\E = E^2\), y</p>
+$$W = \frac{\eo}{2}\left(\int_V E^2\,d\tau + \oint_S V\,\E\cdot\da\right).$$
+<p>Esto vale para <b>cualquier</b> volumen que encierre toda la carga.</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Agrandar el volumen hasta todo el espacio.</b> Tomamos una esfera de radio \(R\) y hacemos \(R\to\infty\). Como la carga es <b>localizada</b>, lejos de ella:</p>
+<ul>
+  <li>\(V\sim 1/R\) y \(E\sim 1/R^2\), así que \(V\,E\sim 1/R^3\);</li>
+  <li>el área de la esfera crece como \(R^2\).</li>
+</ul>
+<p>El término de superficie va como \(\frac{1}{R^3}\cdot R^2=\frac1R\to0\). Queda</p>
+$$\boxed{W = \frac{\eo}{2}\int_{\text{todo el espacio}} E^2\,d\tau}$$
+<div class="box why">Al agrandar el volumen, \(\int E^2\) crece (se agrega integrando positivo) y el término de superficie decrece justo lo necesario para que la suma no cambie. En el límite, todo queda en la integral de volumen.</div>
+</div>
+
+<div class="box warn">Acá «localizada» se usa de verdad: sin ella, \(V\) y \(E\) no caen lo bastante rápido y el término de superficie no se anula.</div>
+
+<div class="box warn"><b>¿Contradicción?</b> \(\tfrac{\eo}{2}\int E^2\) es siempre positiva, pero \(\tfrac12\sum q_iV(\r_i)\) puede ser negativa (dos cargas opuestas). No hay contradicción: la fórmula con \(E^2\) incluye además la energía (infinita) de «fabricar» cada carga puntual, que la de la pregunta 5 deja afuera. El salto está en el paso 1, donde pasamos de «potencial de las demás» a «potencial total».</div>
+
+<div class="box key">\(W=\tfrac12\int\rho V\) → cambiar \(\rho\) por \(\eo\nabla\cdot\E\) → integrar por partes → el término de borde muere en el infinito porque la carga es localizada. Se puede pensar que la energía está guardada en el campo, con densidad \(\tfrac{\eo}{2}E^2\).</div>
+
+<p class="libro">Griffiths: §2.4.3 «The Energy of a Continuous Charge Distribution», pág. 93–94 (PDF 110–111), ec. 2.43–2.45 · §2.4.4 «Comments on Electrostatic Energy», pág. 95–96 (PDF 112–113) · integración por partes: ec. 1.59.</p>
+
+<!-- ===================================================== -->
+<h2 id="q7">7 · Conductores: \(\E=0\) adentro y \(\E\) normal a la superficie <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Defina conductor. Muestre que no pueden haber campos electrostáticos en su interior. Muestre que sobre la superficie del conductor, los campos electrostáticos deben ser normales a la misma.</div>
+
+<div class="box pre">Fuerza sobre una carga \(\F=q\E\) · Gauss diferencial (pregunta 1) · condiciones de borde (pregunta 4).</div>
+
+<h3>Definición</h3>
+<p>Un <b>conductor</b> (ideal) es un material con una cantidad ilimitada de cargas <b>libres</b>: cargas que se mueven por todo el material ante cualquier fuerza, por chica que sea. (En un aislante, en cambio, cada electrón está atado a su átomo.) Ejemplo: en un metal, uno o más electrones por átomo se mueven libremente.</p>
+
+<h3>\(\E=0\) en el interior</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Argumento de equilibrio.</b> «Electrostática» significa que nada se mueve. Si en algún punto del interior hubiera \(\E\neq0\), las cargas libres de ahí sentirían una fuerza \(q\E\neq0\) y se moverían: ya no sería una situación estática. Por lo tanto, en equilibrio,</p>
+$$\boxed{\E=0 \quad\text{dentro del conductor}}$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Cómo se llega al equilibrio (por qué es posible).</b> Si ponemos el conductor en un campo externo \(\E_0\), las cargas libres se mueven: las positivas hacia un lado, las negativas hacia el otro, y se acumulan en los bordes. Esas cargas inducidas producen su propio campo \(\E_1\), que <b>apunta en contra</b> de \(\E_0\) en el interior. Las cargas siguen moviéndose mientras quede campo adentro, y se detienen recién cuando \(\E_0+\E_1=0\) en el interior. El proceso es prácticamente instantáneo.</p>
+<div class="box why">El paso 1 solo dice «si hay equilibrio, \(\E=0\)». El paso 2 muestra que el equilibrio existe: el material se arregla solo hasta anular el campo interior.</div>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Consecuencias</b> (no las piden, pero conviene decirlas):</p>
+<ul>
+  <li><b>\(\rho=0\) adentro:</b> por Gauss, \(\rho=\eo\nabla\cdot\E=\eo\nabla\cdot0=0\). Hay cargas, pero tantas positivas como negativas.</li>
+  <li><b>La carga neta está en la superficie:</b> es el único lugar que queda.</li>
+  <li><b>El conductor es equipotencial:</b> para dos puntos \(\mathbf a,\mathbf b\) del conductor, \(V(\mathbf b)-V(\mathbf a)=-\int_{\mathbf a}^{\mathbf b}\E\cdot\dl=0\), porque se puede ir por adentro, donde \(\E=0\).</li>
+</ul>
+</div>
+
+<h3>\(\E\) es normal a la superficie (justo afuera)</h3>
+
+<div class="step"><span class="n">4</span>
+<p><b>Argumento físico.</b> Las cargas de la superficie se pueden mover <b>a lo largo</b> de la superficie (no pueden salir del conductor). Si justo afuera hubiera una componente tangencial \(\E^\parallel\neq0\), empujaría las cargas de la superficie de costado y se moverían: no habría equilibrio. Las cargas se reacomodan hasta anular \(\E^\parallel\). La componente normal, en cambio, puede quedar: empuja a las cargas hacia afuera, pero no pueden salir del material.</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Argumento con condiciones de borde</b> (más formal, usando la pregunta 4). La componente tangencial de \(\E\) es continua al cruzar cualquier superficie:</p>
+$$\E^\parallel_{\text{afuera}} = \E^\parallel_{\text{adentro}} = 0 ,$$
+<p>porque adentro \(\E=0\). Así que justo afuera \(\E\) solo tiene componente normal:</p>
+$$\boxed{\E_{\text{afuera}} = E^\perp\,\hat{\mathbf n}}$$
+<p>Y la condición sobre la componente normal da cuánto vale: \(E^\perp_{\text{afuera}}-0=\sigma/\eo\), o sea \(\E_{\text{afuera}}=\frac{\sigma}{\eo}\hat{\mathbf n}\), con \(\hat{\mathbf n}\) normal hacia afuera.</p>
+<div class="box why">Es otra forma de ver lo mismo: como la superficie del conductor es equipotencial, \(\E=-\nabla V\) tiene que ser perpendicular a ella (el gradiente es perpendicular a las superficies de \(V\) constante).</div>
+</div>
+
+<div class="box warn">\(\E=0\) es <b>solo adentro</b>. Afuera el campo en general no es cero: ahí \(\E_0\) y \(\E_1\) no se cancelan.</div>
+
+<div class="box key">Cargas libres + equilibrio ⇒ no puede haber fuerza sobre ellas ⇒ \(\E=0\) adentro y \(\E^\parallel=0\) en la superficie. Lo único que sobrevive es \(\E\) normal, de valor \(\sigma/\eo\).</div>
+
+<p class="libro">Griffiths: §2.5.1 «Basic Properties», pág. 96–98 (PDF 113–115), propiedades (i)–(v) · condiciones de borde: §2.3.5, pág. 88–89 (PDF 105–106) · campo justo afuera: §2.5.3, ec. 2.48.</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 8 a 10 (fuerza sobre un conductor, capacitores, valor medio de Laplace). <a href="#indice">â†‘ volver al Ã­ndice</a></p>
 
 </main>
 </body>
