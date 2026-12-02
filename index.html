@@ -138,9 +138,9 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><a href="#q26">A partir de Biot-Savart, \(\nabla\cdot\B=0\).</a><span class="tag ok">lista</span></li>
   <li><a href="#q27">Potencial vector; ambigüedad (gauge); ecuación de Poisson para \(\mathbf A\).</a><span class="tag ok">lista</span></li>
   <li><a href="#q28">Condiciones de borde magnetostáticas con corriente superficial.</a><span class="tag ok">lista</span></li>
-  <li class="todo">Expansión multipolar de \(\mathbf A\) de una espira; monopolo nulo; término dipolar.<span class="tag no">pendiente</span></li>
-  <li class="todo">Campo magnético del dipolo a partir de \(\mathbf A\).<span class="tag no">pendiente</span></li>
-  <li class="todo">Torque sobre un dipolo magnético; cuándo hay fuerza neta.<span class="tag no">pendiente</span></li>
+  <li><a href="#q29">Expansión multipolar de \(\mathbf A\) de una espira; monopolo nulo; término dipolar.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q30">Campo magnético del dipolo a partir de \(\mathbf A\).</a><span class="tag ok">lista</span></li>
+  <li><a href="#q31">Torque sobre un dipolo magnético; cuándo hay fuerza neta.</a><span class="tag ok">lista</span></li>
 </ol>
 <h3>Campos magnéticos en la materia</h3>
 <ol start="32">
@@ -1833,7 +1833,168 @@ $$\mathbf A_{\text{arriba}} = \mathbf A_{\text{abajo}}, \qquad \frac{\partial\ma
 
 <p class="libro">Griffiths: §5.4.2 «Summary; Magnetostatic Boundary Conditions», pág. 240–242 (PDF 257–259), ec. 5.72–5.76 · plano infinito: Ejemplo 5.8.</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 29 a 31 (multipolos magnéticos, campo del dipolo magnético, torque y fuerza sobre un dipolo magnético). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q29">29 · Expansión multipolar del potencial vector de una espira <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Discuta la expansión multipolar del potencial vector magnético producido por una corriente en una espira. Muestre que el término monopolar es cero, y escriba una expresión para el término dipolar.</div>
+
+<div class="box pre">\(\mathbf A=\frac{\mu_0}{4\pi}\int\frac{\mathbf I}{\srm}dl'\) (pregunta 27) · desarrollo de \(1/\srm\) en Legendre (pregunta 14) · Stokes (H3).</div>
+
+<div class="step"><span class="n">1</span>
+<p><b>Potencial de la espira.</b> Una espira cerrada con corriente \(I\) (la misma en toda la espira, porque es estacionaria):</p>
+$$\mathbf A(\r) = \frac{\mu_0 I}{4\pi}\oint\frac{d\mathbf l'}{\srm} .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Desarrollar \(1/\srm\)</b> como en la pregunta 14, con \(\alpha\) el ángulo entre \(\r\) y \(\rp\):</p>
+$$\frac1\srm = \frac1r\sum_{n=0}^{\infty}\left(\frac{r'}{r}\right)^nP_n(\cos\alpha)
+\;\Longrightarrow\;
+\mathbf A(\r) = \frac{\mu_0I}{4\pi}\left[\frac1r\oint d\mathbf l' + \frac{1}{r^2}\oint r'\cos\alpha\,d\mathbf l' + \frac{1}{r^3}\oint(r')^2P_2(\cos\alpha)\,d\mathbf l'+\cdots\right].$$
+<p>Igual que en electrostática: el término en \(1/r\) es el <b>monopolo</b>, el de \(1/r^2\) el <b>dipolo</b>, el de \(1/r^3\) el cuadrupolo, etc.</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>El monopolo es cero.</b> \(\oint d\mathbf l'\) es la suma de todos los desplazamientos alrededor de un camino <b>cerrado</b>: volvés al punto de partida, así que el desplazamiento total es nulo:</p>
+$$\oint d\mathbf l' = 0 \quad\Longrightarrow\quad \boxed{\mathbf A_{\text{mon}}=0}$$
+<div class="box why">Refleja que no hay monopolos magnéticos (\(\nabla\cdot\B=0\), sobre lo que se apoya toda la teoría de \(\mathbf A\)). Por eso, salvo casos raros, el término dominante lejos es el dipolar.</div>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Término dipolar.</b> Con \(r'\cos\alpha=\hat{\mathbf r}\cdot\rp\):</p>
+$$\mathbf A_{\text{dip}} = \frac{\mu_0I}{4\pi r^2}\oint(\hat{\mathbf r}\cdot\rp)\,d\mathbf l' .$$
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Una identidad (consecuencia de Stokes).</b> Para un vector constante \(\mathbf c\):</p>
+$$\oint(\mathbf c\cdot\rp)\,d\mathbf l' = -\,\mathbf c\times\int_S d\mathbf a' ,$$
+<p>con \(S\) cualquier superficie que tenga la espira como borde.</p>
+<details><summary>Demostración de la identidad</summary>
+<p>Aplicamos Stokes a \(T\mathbf k\), con \(\mathbf k\) un vector constante cualquiera y \(T\) una función escalar: \(\nabla\times(T\mathbf k)=\nabla T\times\mathbf k\). Entonces</p>
+$$\mathbf k\cdot\oint T\,d\mathbf l = \int(\nabla T\times\mathbf k)\cdot d\mathbf a = \mathbf k\cdot\int d\mathbf a\times\nabla T .$$
+<p>Como vale para todo \(\mathbf k\): \(\oint T\,d\mathbf l=\int d\mathbf a\times\nabla T\). Con \(T=\mathbf c\cdot\rp\), \(\nabla'T=\mathbf c\), y queda \(\oint(\mathbf c\cdot\rp)d\mathbf l'=\int d\mathbf a'\times\mathbf c=-\mathbf c\times\int d\mathbf a'\).</p>
+</details>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Resultado.</b> Con \(\mathbf c=\hat{\mathbf r}\):</p>
+$$\mathbf A_{\text{dip}} = \frac{\mu_0I}{4\pi r^2}\left(-\hat{\mathbf r}\times\int d\mathbf a'\right) = \frac{\mu_0}{4\pi}\frac{\left(I\int d\mathbf a'\right)\times\hat{\mathbf r}}{r^2} .$$
+<p>Definimos el <b>momento dipolar magnético</b></p>
+$$\boxed{\mathbf m \equiv I\int d\mathbf a = I\,\mathbf a}
+\qquad\Longrightarrow\qquad
+\boxed{\mathbf A_{\text{dip}}(\r) = \frac{\mu_0}{4\pi}\frac{\mathbf m\times\hat{\mathbf r}}{r^2}}$$
+<p>\(\mathbf a\) es el «área vectorial» de la espira. Si la espira es plana, es su área común, con dirección dada por la regla de la mano derecha (dedos en el sentido de la corriente, pulgar = \(\mathbf a\)).</p>
+</div>
+
+<div class="box why">\(\mathbf m\) <b>no depende del origen</b> (a diferencia de \(\mathbf p\), que solo es independiente si \(Q=0\)). Tiene sentido: el «monopolo» magnético siempre es cero.</div>
+
+<div class="box key">\(\mathbf A=\frac{\mu_0I}{4\pi}\oint\frac{d\mathbf l'}{\srm}\) y se desarrolla \(1/\srm\). Monopolo: \(\oint d\mathbf l'=0\) (camino cerrado). Dipolo: \(\oint(\hat{\mathbf r}\cdot\rp)d\mathbf l'=-\hat{\mathbf r}\times\mathbf a\) ⇒ \(\mathbf A_{\text{dip}}=\frac{\mu_0}{4\pi}\frac{\mathbf m\times\hat{\mathbf r}}{r^2}\), \(\mathbf m=I\mathbf a\).</div>
+
+<p class="libro">Griffiths: §5.4.3 «Multipole Expansion of the Vector Potential», pág. 242–245 (PDF 259–262), ec. 5.77–5.84 · identidad: ec. 1.108 · área vectorial: Problema 1.61.</p>
+
+<!-- ===================================================== -->
+<h2 id="q30">30 · Campo magnético del dipolo a partir de \(\mathbf A\) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">A partir del potencial vector dipolar, obtenga el campo magnético dipolar.</div>
+
+<div class="box pre">\(\mathbf A_{\text{dip}}=\frac{\mu_0}{4\pi}\frac{\mathbf m\times\hat{\mathbf r}}{r^2}\) (pregunta 29) · \(\B=\nabla\times\mathbf A\) · rotor en esféricas · pregunta 15 (misma forma final).</div>
+
+<p><b>Rotor en esféricas</b> para un campo que solo tiene componente \(A_\phi(r,\theta)\):</p>
+$$\nabla\times\mathbf A = \frac{1}{r\sin\theta}\frac{\partial}{\partial\theta}\big(\sin\theta\,A_\phi\big)\,\hat{\mathbf r} \;-\; \frac1r\frac{\partial}{\partial r}\big(r\,A_\phi\big)\,\hat{\boldsymbol\theta} .$$
+
+<div class="step"><span class="n">1</span>
+<p><b>Elegir ejes.</b> Dipolo puro en el origen, \(\mathbf m=m\hat{\mathbf z}\). Como \(\hat{\mathbf z}\times\hat{\mathbf r}=\sin\theta\,\hat{\boldsymbol\phi}\):</p>
+$$\mathbf A_{\text{dip}} = \frac{\mu_0}{4\pi}\frac{m\sin\theta}{r^2}\,\hat{\boldsymbol\phi} .$$
+<div class="box why">\(\hat{\mathbf z}\times\hat{\mathbf r}\): \(\hat{\mathbf z}=\cos\theta\,\hat{\mathbf r}-\sin\theta\,\hat{\boldsymbol\theta}\), y \(\hat{\boldsymbol\theta}\times\hat{\mathbf r}=-\hat{\boldsymbol\phi}\), así que \(\hat{\mathbf z}\times\hat{\mathbf r}=-\sin\theta\,(\hat{\boldsymbol\theta}\times\hat{\mathbf r})=\sin\theta\,\hat{\boldsymbol\phi}\).</div>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Componente radial.</b> \(\sin\theta\,A_\phi=\frac{\mu_0m}{4\pi r^2}\sin^2\theta\), y \(\frac{\partial}{\partial\theta}\sin^2\theta=2\sin\theta\cos\theta\):</p>
+$$B_r = \frac{1}{r\sin\theta}\cdot\frac{\mu_0m}{4\pi r^2}\,2\sin\theta\cos\theta = \frac{\mu_0m}{4\pi r^3}\,2\cos\theta .$$
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Componente \(\theta\).</b> \(rA_\phi=\frac{\mu_0m\sin\theta}{4\pi}\cdot\frac1r\), y \(\frac{\partial}{\partial r}\frac1r=-\frac{1}{r^2}\):</p>
+$$B_\theta = -\frac1r\cdot\frac{\mu_0m\sin\theta}{4\pi}\left(-\frac{1}{r^2}\right) = \frac{\mu_0m}{4\pi r^3}\sin\theta .$$
+<p>Y \(B_\phi=0\).</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Resultado:</b></p>
+$$\boxed{\B_{\text{dip}}(r,\theta) = \frac{\mu_0m}{4\pi r^3}\left(2\cos\theta\,\hat{\mathbf r}+\sin\theta\,\hat{\boldsymbol\theta}\right) = \frac{\mu_0}{4\pi r^3}\left[3(\mathbf m\cdot\hat{\mathbf r})\hat{\mathbf r}-\mathbf m\right]}$$
+<p>(La forma sin coordenadas se verifica igual que en la pregunta 15, cambiando \(\mathbf p\to\mathbf m\).)</p>
+</div>
+
+<div class="box why">Es <b>idéntico en forma</b> al campo del dipolo eléctrico (pregunta 15) con \(\mathbf p\to\mathbf m\) y \(\frac{1}{\eo}\to\mu_0\). Lejos, un imán (dipolo magnético) y un dipolo eléctrico tienen el mismo dibujo de líneas de campo.</div>
+
+<div class="box warn">Cerca, los dipolos <b>físicos</b> son distintos: entre las cargas de un dipolo eléctrico el campo apunta de \(+\) a \(-\) (opuesto a \(\mathbf p\)); adentro de una espira el campo magnético apunta en el mismo sentido que \(\mathbf m\). Las líneas de \(\B\) se cierran, las de \(\E\) no.</div>
+
+<div class="box key">\(\mathbf m=m\hat{\mathbf z}\) ⇒ \(\mathbf A=\frac{\mu_0m\sin\theta}{4\pi r^2}\hat{\boldsymbol\phi}\) ⇒ rotor en esféricas ⇒ \(\B=\frac{\mu_0m}{4\pi r^3}(2\cos\theta\,\hat{\mathbf r}+\sin\theta\,\hat{\boldsymbol\theta})\), igual que el dipolo eléctrico.</div>
+
+<p class="libro">Griffiths: §5.4.3, pág. 245–246 (PDF 262–263), ec. 5.85–5.86 · forma sin coordenadas: Problema 5.33 (ec. 5.87) · comparación con el dipolo eléctrico: Fig. 5.55.</p>
+
+<!-- ===================================================== -->
+<h2 id="q31">31 · Torque sobre un dipolo magnético; cuándo hay fuerza neta <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Deduzca el torque magnético sobre un dipolo magnético. Discuta cuándo puede ocurrir una fuerza distinta de cero sobre un dipolo magnético, dé un ejemplo cualitativo.</div>
+
+<div class="box pre">Fuerza sobre un cable \(\F=I\int d\mathbf l\times\B\) (pregunta 22) · \(\mathbf m=I\mathbf a\) (pregunta 29) · torque \(\mathbf N=\r\times\F\).</div>
+
+<h3>Torque en un campo uniforme</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Montaje.</b> Espira rectangular de lados \(a\) y \(b\), centrada en el origen, con corriente \(I\). \(\B=B\hat{\mathbf z}\) uniforme. La espira está inclinada: su normal es \(\hat{\mathbf n}=\sin\theta\,\hat{\mathbf y}+\cos\theta\,\hat{\mathbf z}\) (ángulo \(\theta\) con \(\B\)), así que \(\mathbf m=Iab\,\hat{\mathbf n}\). Los dos lados de largo \(b\) son paralelos a \(\hat{\mathbf x}\) y están en \(\pm\frac a2\hat{\mathbf u}\), con \(\hat{\mathbf u}=\cos\theta\,\hat{\mathbf y}-\sin\theta\,\hat{\mathbf z}\) (en el plano de la espira, perpendicular a \(\hat{\mathbf x}\)).</p>
+<div class="box why">Alcanza con un rectángulo: cualquier espira se arma con rectangulitos, y los lados interiores se cancelan (cada uno lo recorren dos rectángulos en sentidos opuestos).</div>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Lados inclinados</b> (paralelos a \(\hat{\mathbf u}\), en \(x=\pm b/2\)): sus fuerzas, \(\pm Ia\,\hat{\mathbf u}\times\B\), son iguales y opuestas, y ambas apuntan según \(\hat{\mathbf x}\), sobre la misma recta que une los dos lados. Estiran la espira pero no la hacen girar: torque cero.</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Lados «horizontales»</b> (paralelos a \(\hat{\mathbf x}\)). Por la regla de la mano derecha alrededor de \(\hat{\mathbf n}\), la corriente va en \(-\hat{\mathbf x}\) en el lado de \(+\frac a2\hat{\mathbf u}\) y en \(+\hat{\mathbf x}\) en el de \(-\frac a2\hat{\mathbf u}\). Las fuerzas (\(\F=I\,\mathbf l\times\B\)):</p>
+$$\F_+ = Ib(-\hat{\mathbf x})\times B\hat{\mathbf z} = IbB\,\hat{\mathbf y}, \qquad \F_- = -IbB\,\hat{\mathbf y}.$$
+<p>Iguales y opuestas (fuerza neta cero), pero aplicadas en puntos distintos: forman un par.</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Torque.</b></p>
+$$\mathbf N = \frac a2\hat{\mathbf u}\times IbB\hat{\mathbf y} + \left(-\frac a2\hat{\mathbf u}\right)\times(-IbB\hat{\mathbf y}) = IabB\,(\hat{\mathbf u}\times\hat{\mathbf y}) = IabB\sin\theta\,\hat{\mathbf x},$$
+<p>usando \(\hat{\mathbf u}\times\hat{\mathbf y}=-\sin\theta\,(\hat{\mathbf z}\times\hat{\mathbf y})=\sin\theta\,\hat{\mathbf x}\). Por otro lado, \(\mathbf m\times\B=IabB\,(\sin\theta\,\hat{\mathbf y}\times\hat{\mathbf z})=IabB\sin\theta\,\hat{\mathbf x}\). Son iguales:</p>
+$$\boxed{\mathbf N = \mathbf m\times\B}$$
+<p>Es exacto para cualquier distribución localizada en un campo uniforme; en un campo no uniforme, es exacto (respecto del centro) para un dipolo puro.</p>
+</div>
+
+<div class="box why">Misma forma que \(\mathbf N=\mathbf p\times\E\) (pregunta 16): el torque tiende a alinear \(\mathbf m\) con \(\B\). Es lo que explica el paramagnetismo (pregunta 33) y por qué una brújula apunta al norte.</div>
+
+<h3>Fuerza neta</h3>
+
+<div class="step"><span class="n">5</span>
+<p><b>Campo uniforme: fuerza cero.</b> Si \(\B\) es constante, sale de la integral:</p>
+$$\F = I\oint d\mathbf l\times\B = I\left(\oint d\mathbf l\right)\times\B = 0 ,$$
+<p>porque \(\oint d\mathbf l=0\) en un camino cerrado.</p>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Solo hay fuerza si \(\B\) no es uniforme.</b> Para un dipolo chico, la fuerza es</p>
+$$\boxed{\F = \nabla(\mathbf m\cdot\B)}$$
+<p>que es cero si \(\B\) no cambia en el espacio. El dipolo es empujado hacia donde \(\mathbf m\cdot\B\) crece: si está alineado con el campo, hacia la región de <b>campo más intenso</b>.</p>
+<details><summary>Deducción de \(\F=\nabla(\mathbf m\cdot\B)\) (opcional)</summary>
+<p>Espira chica en el origen. A primer orden, \(B_k(\rp)\approx B_k(0)+\rp\cdot\nabla B_k\). El término constante da fuerza cero (paso 5). Para el otro, con la identidad de la pregunta 29 (\(\oint(\mathbf c\cdot\rp)d\mathbf l'=-\mathbf c\times\mathbf a\), con \(\mathbf c=\nabla B_k\) constante a este orden):</p>
+$$F_i = I\,\epsilon_{ijk}\oint dl'_j\,(\rp\cdot\nabla B_k) = -I\,\epsilon_{ijk}(\nabla B_k\times\mathbf a)_j = -I\,\epsilon_{ijk}\epsilon_{jlq}\,\partial_lB_k\,a_q .$$
+<p>Con \(\epsilon_{ijk}\epsilon_{jlq}=\delta_{kl}\delta_{iq}-\delta_{kq}\delta_{il}\): \(F_i=-I\,a_i(\nabla\cdot\B)+I\,\partial_i(\mathbf a\cdot\B)=\partial_i(\mathbf m\cdot\B)\), porque \(\nabla\cdot\B=0\). (Griffiths, Problema 6.4.)</p>
+</details>
+</div>
+
+<div class="step"><span class="n">7</span>
+<p><b>Ejemplo cualitativo</b> (Griffiths, Fig. 6.3–6.4). Una espira circular colgada justo arriba del extremo de un solenoide corto. Ahí el campo «se abre» (fringing): además de la componente vertical, tiene una componente <b>radial</b> \(B_s\). La fuerza \(I\,d\mathbf l\times\B\) de esa componente radial apunta en la misma dirección vertical en todos los puntos de la espira (por simetría, las componentes horizontales se cancelan), así que hay una fuerza neta vertical: \(F=2\pi IRB\cos\theta\), con \(\theta\) el ángulo que forma \(\B\) con la vertical en la espira. Según el sentido de la corriente, la espira es atraída hacia el solenoide o repelida.</p>
+<p>Otro ejemplo cotidiano: un imán atrae un clavo de hierro. El clavo se magnetiza alineado con el campo y el campo del imán es más intenso cerca de él, así que la fuerza \(\nabla(\mathbf m\cdot\B)\) apunta hacia el imán.</p>
+</div>
+
+<div class="box key">Campo uniforme: \(\oint d\mathbf l=0\) ⇒ \(\F=0\), pero las fuerzas forman un par ⇒ \(\mathbf N=\mathbf m\times\B\). Hay fuerza neta solo si \(\B\) varía en el espacio: \(\F=\nabla(\mathbf m\cdot\B)\) (ej.: espira en el borde de un solenoide, imán y clavo).</div>
+
+<p class="libro">Griffiths: §6.1.2 «Torques and Forces on Magnetic Dipoles», pág. 255–258 (PDF 272–275), ec. 6.1–6.3 · forma arbitraria: Problema 6.2 · fuerza: Problema 6.4.</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 32 a 34 (magnetización y corrientes ligadas, para y diamagnetismo, campo H). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
