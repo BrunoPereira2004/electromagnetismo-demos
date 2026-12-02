@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso con tarjetas — Electromagnetismo 2026</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1f2328; --muted: #6b7280; --line: #e5e2da;
+    --accent: #1d4ed8; --accent-bg: #eef2ff; --why: #065f46; --why-bg: #ecfdf5;
+    --warn: #92400e; --warn-bg: #fffbeb; --key-bg: #f5f3ff; --key: #5b21b6;
+    --red: #dc2626; --amber: #d97706; --green: #16a34a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 Georgia, "Times New Roman", serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 18px 140px; }
+  h1 { font-size: 1.6em; line-height: 1.2; margin: 6px 0 4px; }
+  h2 { font-size: 1.3em; margin: 6px 0 10px; line-height: 1.3; }
+  h3 { font-size: 1.08em; margin: 24px 0 8px; font-family: system-ui, sans-serif; }
+  h4 { font-size: 1em; margin: 20px 0 6px; font-family: system-ui, sans-serif; color: var(--accent); }
+  a { color: var(--accent); }
+  .ui, button, select, input, label { font-family: system-ui, sans-serif; }
+  .sub { color: var(--muted); font-family: system-ui, sans-serif; font-size: .92em; }
+  .hidden { display: none !important; }
+
+  /* Botones */
+  button { font-size: 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--fg);
+           padding: 11px 16px; cursor: pointer; touch-action: manipulation; }
+  button:hover { border-color: #c7c2b6; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button.big { width: 100%; padding: 15px; font-size: 17px; }
+  button.link { background: none; border: none; color: var(--accent); padding: 6px 0; }
+  button:disabled { opacity: .45; cursor: default; }
+
+  /* Inicio */
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; text-align: center; font-family: system-ui, sans-serif; }
+  .stat b { display: block; font-size: 1.5em; line-height: 1.2; }
+  .stat span { font-size: .78em; color: var(--muted); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .row > * { flex: 1 1 auto; }
+  select, input[type=number] { font-size: 16px; padding: 9px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; margin-top: 10px; }
+  .grid button { padding: 9px 0; font-weight: 600; font-size: 15px; }
+  .c-new { background: #f3f4f6; color: #6b7280; }
+  .c-0 { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  .c-1 { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .c-2 { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .c-3 { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .grid button.due { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .legend { font: 13px system-ui, sans-serif; color: var(--muted); margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; border: 1px solid #ccc; }
+  .settings label { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 15px; }
+  .countdown { font-family: system-ui, sans-serif; font-weight: 600; color: var(--key); }
+
+  /* Sesión */
+  .topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+            display: flex; align-items: center; gap: 10px; padding: 8px 0; font: 14px system-ui, sans-serif; }
+  .topbar .prog { flex: 1; height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+  .topbar .prog > div { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+  .chip { display: inline-block; font: 12.5px system-ui, sans-serif; padding: 2px 9px; border-radius: 10px; background: var(--accent-bg); color: var(--accent); margin-right: 6px; }
+  .chip.st { background: #f3f4f6; color: #4b5563; }
+  .box { border-radius: 8px; padding: 12px 16px; margin: 14px 0; }
+  .enunciado { background: var(--accent-bg); border-left: 4px solid var(--accent); }
+  .punteo { background: #fff; border: 1px dashed #c7c2b6; border-radius: 10px; padding: 10px 16px 6px; margin: 14px 0; }
+  .punteo h3 { margin: 4px 0 6px; font-size: .95em; color: var(--muted); }
+  .punteo ol { margin: 0 0 6px; padding-left: 24px; }
+  .punteo li { margin: 5px 0; }
+  .hint { font: 14px system-ui, sans-serif; color: var(--muted); text-align: center; margin: 10px 0; }
+  .sol { border-top: 3px solid var(--accent); margin-top: 22px; padding-top: 6px; }
+  .sol-title { font: 600 14px system-ui, sans-serif; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+  .why { background: var(--why-bg); border-left: 4px solid #10b981; color: #0f3d2e; }
+  .why::before { content: "¿Por qué? "; font-weight: bold; color: var(--why); font-family: system-ui, sans-serif; }
+  .warn { background: var(--warn-bg); border-left: 4px solid #f59e0b; }
+  .warn::before { content: "Ojo: "; font-weight: bold; color: var(--warn); font-family: system-ui, sans-serif; }
+  .key { background: var(--key-bg); border-left: 4px solid #8b5cf6; }
+  .key::before { content: "Idea clave: "; font-weight: bold; color: var(--key); font-family: system-ui, sans-serif; }
+  .libro { font-family: system-ui, sans-serif; font-size: .9em; color: var(--muted); }
+  .step { position: relative; padding-left: 46px; margin: 18px 0; }
+  .step > .n { position: absolute; left: 0; top: 2px; width: 32px; height: 32px; border-radius: 50%;
+               background: var(--accent); color: #fff; font: bold 15px/32px system-ui, sans-serif; text-align: center; }
+  .pre { background: #fff; border: 1px solid var(--line); }
+  .pre::before { content: "Lo que necesitás antes: "; font-weight: bold; font-family: system-ui, sans-serif; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  details { margin: 10px 0; }
+  summary { cursor: pointer; font-family: system-ui, sans-serif; color: var(--accent); }
+  table { border-collapse: collapse; margin: 12px 0; font-size: .95em; display: block; overflow-x: auto; }
+  th, td { border: 1px solid #d1d5db; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; }
+
+  .rate { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: rgba(251,250,247,.97);
+          border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .rate .inner { max-width: 860px; margin: 0 auto; }
+  .rate .q { font: 13px system-ui, sans-serif; color: var(--muted); text-align: center; margin-bottom: 6px; }
+  .rate .btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .rate button { padding: 10px 4px; font-weight: 600; line-height: 1.25; }
+  .rate button small { display: block; font-weight: 400; font-size: 12px; opacity: .85; }
+  .r0 { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+  .r1 { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+  .r2 { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .showbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: rgba(251,250,247,.97);
+             border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .showbar .inner { max-width: 860px; margin: 0 auto; }
+  .kbd { font: 12px ui-monospace, monospace; border: 1px solid #ccc; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; color: var(--muted); }
+  @media (max-width: 520px) { body { font-size: 16px; } .stats { grid-template-columns: repeat(2, 1fr); } .desk { display: none; } }
+  .err { background: #fee2e2; border-left: 4px solid var(--red); }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ================= INICIO ================= -->
+<section id="home">
+  <p class="sub"><a href="index.html">&larr; Volver a las demostraciones</a></p>
+  <h1>Repaso con tarjetas</h1>
+  <p class="sub">46 tarjetas, una por pregunta del listado. <span class="countdown" id="countdown"></span></p>
+
+  <div class="panel ui" style="font-size:15px">
+    <b>Cómo funciona:</b>
+    <ol style="margin:6px 0 0; padding-left:22px">
+      <li>Leé el enunciado y el punteo de pasos.</li>
+      <li>Escribí la demostración completa en una hoja.</li>
+      <li>Tocá <b>Ver solución</b> y compará paso por paso.</li>
+      <li>Calificate con honestidad: <b>No me salió</b> vuelve en esta misma sesión, <b>A medias</b> vuelve mañana y <b>Me salió</b> vuelve en cada vez más días.</li>
+    </ol>
+  </div>
+
+  <div id="loadmsg" class="box ui">Cargando las demostraciones…</div>
+
+  <div id="homeBody" class="hidden">
+    <div class="stats">
+      <div class="stat"><b id="stDue">0</b><span>para hoy</span></div>
+      <div class="stat"><b id="stNew">0</b><span>sin ver</span></div>
+      <div class="stat"><b id="stLearn">0</b><span>en práctica</span></div>
+      <div class="stat"><b id="stOk">0</b><span>dominadas</span></div>
+    </div>
+
+    <button class="primary big" id="btnToday">Empezar el repaso de hoy</button>
+    <p class="sub" id="todayInfo" style="text-align:center;margin:6px 0 0"></p>
+
+    <div class="panel">
+      <h3 style="margin-top:0">Repasar por tema</h3>
+      <div class="row">
+        <select id="selTopic"></select>
+        <button id="btnTopic" style="flex:0 0 auto">Empezar</button>
+      </div>
+      <label class="ui" style="font-size:14px;display:flex;gap:8px;align-items:center;margin-top:8px">
+        <input type="checkbox" id="chkShuffle" checked> Mezclar el orden
+      </label>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0">Elegir una pregunta</h3>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span><i class="c-new"></i>sin ver</span>
+        <span><i class="c-0"></i>no salió</span>
+        <span><i class="c-1"></i>a medias</span>
+        <span><i class="c-2"></i>salió</span>
+        <span><i class="c-3"></i>dominada (3+ seguidas)</span>
+        <span><i style="outline:2px solid var(--accent)"></i>toca hoy</span>
+      </div>
+    </div>
+
+    <div class="panel settings">
+      <h3 style="margin-top:0">Ajustes</h3>
+      <label>Preguntas nuevas por día: <input type="number" id="inNew" min="0" max="46" style="width:80px"></label>
+      <label><input type="checkbox" id="chkHide"> Modo difícil: ocultar el punteo (se puede mostrar con un botón)</label>
+      <p class="sub" style="margin:10px 0 6px">El progreso queda guardado en este navegador, así que el celular y la compu llevan registros separados. Para pasarlo de uno a otro, exportalo en uno e importalo en el otro.</p>
+      <div class="row">
+        <button id="btnExport">Exportar progreso</button>
+        <button id="btnImport">Importar progreso</button>
+        <button id="btnReset" style="color:var(--red)">Borrar progreso</button>
+      </div>
+      <input type="file" id="fileImport" accept="application/json,.json" class="hidden">
+    </div>
+  </div>
+</section>
+
+<!-- ================= SESIÓN ================= -->
+<section id="session" class="hidden">
+  <div class="topbar">
+    <button class="link" id="btnExit">&larr; Salir</button>
+    <div class="prog"><div id="progBar"></div></div>
+    <span id="progTxt"></span>
+  </div>
+
+  <div id="card">
+    <div style="margin-top:14px">
+      <span class="chip" id="cTopic"></span><span class="chip st" id="cState"></span>
+    </div>
+    <h2 id="cTitle"></h2>
+    <div class="box enunciado" id="cEnun"></div>
+
+    <div class="punteo" id="cPunteoBox">
+      <h3>Punteo: los pasos a desarrollar</h3>
+      <ol id="cPunteo"></ol>
+    </div>
+    <button class="link hidden" id="btnShowPunteo">Mostrar punteo</button>
+
+    <div id="cSolWrap" class="sol hidden">
+      <div class="sol-title">Solución completa</div>
+      <div id="cSol"></div>
+      <p class="sub"><a id="cLink" target="_blank" rel="noopener">Abrir esta pregunta en la página de demostraciones &nearr;</a></p>
+    </div>
+  </div>
+
+  <div id="done" class="hidden">
+    <h2 style="margin-top:28px">¡Sesión terminada!</h2>
+    <div class="panel ui" id="doneTxt"></div>
+    <button class="primary big" id="btnBack">Volver al inicio</button>
+  </div>
+</section>
+
+</main>
+
+<div class="showbar hidden" id="showBar"><div class="inner">
+  <p class="hint" style="margin:0 0 6px">Escribila en la hoja y después compará.<span class="desk"> &nbsp;<span class="kbd">Espacio</span></span></p>
+  <button class="primary big" id="btnShow">Ver solución</button>
+</div></div>
+
+<div class="rate hidden" id="rateBar"><div class="inner">
+  <div class="q">¿Cómo te salió? <span class="desk"><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span></span></div>
+  <div class="btns">
+    <button class="r0" data-r="0">No me salió<small id="lab0">otra vez hoy</small></button>
+    <button class="r1" data-r="1">A medias<small id="lab1">mañana</small></button>
+    <button class="r2" data-r="2">Me salió<small id="lab2"></small></button>
+  </div>
+</div></div>
+
+<!-- ============ PUNTEOS (uno por pregunta) ============ -->
+<template id="punteos">
+<ol data-q="1">
+  <li>Flujo de una carga puntual a través de una esfera centrada en ella.</li>
+  <li>Cualquier superficie cerrada que encierre la carga: argumento de ángulo sólido (o de líneas de campo).</li>
+  <li>Carga fuera de la superficie: por qué el flujo es cero.</li>
+  <li>Muchas cargas y distribuciones continuas: superposición ⇒ forma integral.</li>
+  <li>De la integral a la diferencial: teorema de la divergencia y «vale para todo volumen».</li>
+  <li>(Camino alternativo) Divergencia directa de Coulomb usando \(\nabla\cdot(\srh/\srm^2)=4\pi\delta^3(\sr)\).</li>
+</ol>
+<ol data-q="2">
+  <li>Integral de línea del campo de una carga puntual: solo contribuye \(dr\).</li>
+  <li>Camino cerrado ⇒ circulación cero; carga fuera del origen y superposición.</li>
+  <li>Stokes ⇒ \(\nabla\times\E=0\).</li>
+  <li>Circulación cero ⇒ la integral no depende del camino.</li>
+  <li>Definir \(V\) con un punto de referencia; diferencia de potencial.</li>
+  <li>Teorema fundamental de los gradientes ⇒ \(\E\) en términos de \(V\).</li>
+</ol>
+<ol data-q="3">
+  <li>Juntar Gauss diferencial con \(\E=-\nabla V\) ⇒ Poisson (y Laplace si \(\rho=0\)).</li>
+  <li>Por qué la ecuación del rotor no agrega nada.</li>
+  <li>Potencial de una carga puntual (referencia en el infinito).</li>
+  <li>Superposición ⇒ integral sobre la distribución.</li>
+  <li>Verificar que cumple Poisson (laplaciano de \(1/\srm\)).</li>
+</ol>
+<ol data-q="4">
+  <li>Cajita de Gauss («pillbox») sobre la superficie ⇒ salto de la componente normal.</li>
+  <li>Lazo rectangular fino y rotor cero ⇒ componente tangencial.</li>
+  <li>Juntar las dos en una fórmula vectorial.</li>
+  <li>Continuidad del potencial.</li>
+  <li>Salto de la derivada normal de \(V\).</li>
+</ol>
+<ol data-q="5">
+  <li>Trabajo para traer una carga desde el infinito contra el campo de las demás.</li>
+  <li>Armar el sistema carga por carga: la primera es gratis, después la segunda, la tercera…</li>
+  <li>Total como suma sobre pares.</li>
+  <li>Truco: contar cada par dos veces y dividir por 2.</li>
+  <li>Sacar \(q_i\) de la suma en \(j\) y reconocer el potencial en \(\r_i\).</li>
+</ol>
+<ol data-q="6">
+  <li>Pasar de la suma a una integral con \(\rho\).</li>
+  <li>Eliminar \(\rho\) con Gauss.</li>
+  <li>Integración por partes (regla del producto y teorema de la divergencia).</li>
+  <li>Usar \(\nabla V=-\E\).</li>
+  <li>Agrandar el volumen a todo el espacio: por qué se anula el término de superficie.</li>
+</ol>
+<ol data-q="7">
+  <li>Definición de conductor (ideal).</li>
+  <li>\(\E=0\) adentro: argumento de equilibrio.</li>
+  <li>Cómo se llega al equilibrio: cargas inducidas.</li>
+  <li>Consecuencias: \(\rho=0\) adentro, carga en la superficie, equipotencial.</li>
+  <li>\(\E\) normal justo afuera: argumento físico y con condiciones de borde.</li>
+</ol>
+<ol data-q="8">
+  <li>El problema: \(\E\) es discontinuo en la superficie; ¿qué campo actúa?</li>
+  <li>Separar el campo en el del parche y el del resto.</li>
+  <li>El parche no se empuja a sí mismo; campo del parche a cada lado.</li>
+  <li>El resto es continuo ⇒ la fuerza usa el promedio de arriba y abajo.</li>
+  <li>Caso del conductor y expresión en términos de \(E\).</li>
+</ol>
+<ol data-q="9">
+  <li>Definir capacitor.</li>
+  <li>Por qué \(V\) es proporcional a \(Q\).</li>
+  <li>Definir la capacitancia (solo geometría).</li>
+  <li>Cargarlo de a poco: trabajo para pasar \(dq\).</li>
+  <li>Integrar y usar \(Q=CV\).</li>
+</ol>
+<ol data-q="10">
+  <li>Enunciado del teorema del valor medio para Laplace.</li>
+  <li>(Griffiths) Alcanza con una carga afuera de la esfera: superposición.</li>
+  <li>Elegir ejes y promediar el potencial de esa carga sobre la esfera.</li>
+  <li>(Alternativa) Promedio como función de \(R\): derivar, teorema de la divergencia, \(R\to0\).</li>
+  <li>Consecuencia: no hay máximos ni mínimos locales; los extremos están en el borde.</li>
+</ol>
+<ol data-q="11">
+  <li>Primer teorema: suponer dos soluciones con el mismo \(V\) en el borde.</li>
+  <li>Mirar la diferencia: qué ecuación cumple y cuánto vale en el borde.</li>
+  <li>Usar «extremos en el borde» (pregunta 10). Corolario con carga.</li>
+  <li>Segundo teorema (conductores con carga total dada): dos campos posibles y su diferencia.</li>
+  <li>Truco: regla del producto para \(\nabla\cdot(V_3\E_3)\) e integrar.</li>
+  <li>Por qué cada término de borde es cero ⇒ conclusión.</li>
+</ol>
+<ol data-q="12">
+  <li>Proponer una solución producto.</li>
+  <li>Separar: cada término tiene que ser constante.</li>
+  <li>Elegir el signo de las constantes según el borde.</li>
+  <li>Aplicar las condiciones homogéneas ⇒ valores permitidos.</li>
+  <li>Superponer las soluciones.</li>
+  <li>Última condición con el «truco de Fourier».</li>
+  <li>Cómo queda en 3D.</li>
+</ol>
+<ol data-q="13">
+  <li>Laplace en esféricas con simetría azimutal.</li>
+  <li>Producto \(R(r)\Theta(\theta)\) y separación.</li>
+  <li>Ecuación radial y su solución.</li>
+  <li>Ecuación angular: polinomios de Legendre.</li>
+  <li>Solución general.</li>
+  <li>Cómo se usan las condiciones de borde.</li>
+</ol>
+<ol data-q="14">
+  <li>Qué es la expansión multipolar.</li>
+  <li>Ley del coseno para \(\srm\).</li>
+  <li>Desarrollo binomial ⇒ serie de Legendre de \(1/\srm\).</li>
+  <li>Reemplazar en la integral del potencial.</li>
+  <li>Término monopolar.</li>
+  <li>Término dipolar: definición de \(\mathbf p\).</li>
+</ol>
+<ol data-q="15">
+  <li>Elegir ejes con \(\mathbf p\) en \(\hat{\mathbf z}\) y escribir \(V\).</li>
+  <li>Calcular las componentes de \(-\nabla V\) en esféricas.</li>
+  <li>Juntar el resultado en esféricas.</li>
+  <li>Escribirlo en forma independiente de las coordenadas.</li>
+</ol>
+<ol data-q="16">
+  <li>Campo uniforme: fuerza neta.</li>
+  <li>Torque respecto del centro del dipolo.</li>
+  <li>Hacia dónde gira y qué equilibrios hay.</li>
+  <li>Campo no uniforme: Taylor a primer orden ⇒ fuerza.</li>
+  <li>Torque en campo no uniforme.</li>
+</ol>
+<ol data-q="17">
+  <li>Definir la polarización \(\mathbf P\).</li>
+  <li>Sumar los potenciales de los dipolitos.</li>
+  <li>Truco: escribir \(\srh/\srm^2\) como gradiente respecto de la fuente.</li>
+  <li>Integración por partes y teorema de la divergencia.</li>
+  <li>Leer las cargas ligadas de volumen y de superficie.</li>
+  <li>Interpretación física.</li>
+</ol>
+<ol data-q="18">
+  <li>Separar la carga en ligada y libre.</li>
+  <li>Gauss con el campo total ⇒ definir \(\mathbf D\).</li>
+  <li>Por qué \(\mathbf D\) no es «como \(\E\)» (su rotor).</li>
+  <li>Componente normal: cajita.</li>
+  <li>Componente tangencial: lazo.</li>
+  <li>Comparar con las condiciones de \(\E\).</li>
+</ol>
+<ol data-q="19">
+  <li>Definir dieléctrico lineal y susceptibilidad.</li>
+  <li>Permitividad: escribir \(\mathbf D\) en términos de \(\E\).</li>
+  <li>Constante dieléctrica.</li>
+</ol>
+<ol data-q="20">
+  <li>Planteo: traer la carga libre de a poco con el dieléctrico presente.</li>
+  <li>Trabajo para un incremento de carga libre.</li>
+  <li>Usar \(\nabla\cdot\mathbf D=\rho_f\).</li>
+  <li>Integración por partes.</li>
+  <li>Usar que el medio es lineal.</li>
+  <li>Sumar todos los incrementos.</li>
+</ol>
+<ol data-q="21">
+  <li>Corriente en un cable: definición y relación con la carga que se mueve.</li>
+  <li>Densidad superficial \(\mathbf K\): definición con una cinta perpendicular.</li>
+  <li>Densidad volumétrica \(\mathbf J\): definición con un tubito.</li>
+  <li>De densidad a corriente total (integrales).</li>
+  <li>Equivalencia de los elementos de corriente en las fórmulas.</li>
+</ol>
+<ol data-q="22">
+  <li>Punto de partida: fuerza de Lorentz sobre una carga.</li>
+  <li>Cable (corriente lineal).</li>
+  <li>Corriente superficial.</li>
+  <li>Corriente volumétrica.</li>
+</ol>
+<ol data-q="23">
+  <li>Escribir la ecuación de continuidad.</li>
+  <li>Conservación local: qué significa.</li>
+  <li>Lo que sale por el borde y teorema de la divergencia ⇒ continuidad.</li>
+  <li>Al revés: integrar la ecuación ⇒ conservación (local y global).</li>
+</ol>
+<ol data-q="24">
+  <li>Definir corriente estacionaria.</li>
+  <li>Condiciones que debe cumplir (incluida la divergencia de \(\mathbf J\)).</li>
+  <li>Biot–Savart para corriente lineal.</li>
+  <li>Versiones superficial y volumétrica.</li>
+</ol>
+<ol data-q="25">
+  <li>Tomar el rotor de Biot–Savart (¿respecto de qué variable?).</li>
+  <li>Desarrollar con la regla del producto.</li>
+  <li>Primer término: aparece una delta.</li>
+  <li>Segundo término: mostrar que integra a cero.</li>
+  <li>Forma diferencial.</li>
+  <li>Forma integral con Stokes.</li>
+</ol>
+<ol data-q="26">
+  <li>Tomar la divergencia de Biot–Savart.</li>
+  <li>Regla del producto.</li>
+  <li>Por qué los dos términos son cero.</li>
+</ol>
+<ol data-q="27">
+  <li>El teorema: divergencia nula ⇒ existe \(\mathbf A\).</li>
+  <li>Demostración (constructiva).</li>
+  <li>Ambigüedad: qué se le puede sumar a \(\mathbf A\) sin cambiar \(\B\).</li>
+  <li>Aprovecharla: gauge de Coulomb y cómo se logra.</li>
+  <li>Ampère en términos de \(\mathbf A\) ⇒ ecuación de Poisson.</li>
+  <li>Su solución.</li>
+</ol>
+<ol data-q="28">
+  <li>Componente normal: cajita.</li>
+  <li>Componente tangencial perpendicular a \(\mathbf K\): lazo.</li>
+  <li>Componente tangencial paralela a \(\mathbf K\).</li>
+  <li>Todo junto en una fórmula vectorial.</li>
+  <li>Condiciones para el potencial vector.</li>
+</ol>
+<ol data-q="29">
+  <li>Potencial vector de la espira.</li>
+  <li>Desarrollar \(1/\srm\) (como en el caso eléctrico).</li>
+  <li>Por qué el monopolo es cero.</li>
+  <li>Término dipolar.</li>
+  <li>Una identidad (consecuencia de Stokes).</li>
+  <li>Resultado y definición de \(\mathbf m\).</li>
+</ol>
+<ol data-q="30">
+  <li>Elegir ejes con \(\mathbf m\) en \(\hat{\mathbf z}\) y escribir \(\mathbf A\).</li>
+  <li>Rotor en esféricas: componente radial.</li>
+  <li>Componente \(\theta\).</li>
+  <li>Resultado y comparación con el dipolo eléctrico.</li>
+</ol>
+<ol data-q="31">
+  <li>Montaje: espira rectangular inclinada en \(\B\) uniforme.</li>
+  <li>Fuerzas sobre los lados inclinados.</li>
+  <li>Fuerzas sobre los lados «horizontales».</li>
+  <li>Torque.</li>
+  <li>Campo uniforme: fuerza neta.</li>
+  <li>Cuándo hay fuerza y un ejemplo cualitativo.</li>
+</ol>
+<ol data-q="32">
+  <li>Definir la magnetización \(\mathbf M\).</li>
+  <li>Sumar los potenciales vectores de los dipolitos.</li>
+  <li>Integración por partes.</li>
+  <li>Pasar el último término a la superficie.</li>
+  <li>Leer las corrientes ligadas de volumen y de superficie.</li>
+  <li>Interpretación física.</li>
+</ol>
+<ol data-q="33">
+  <li>Definiciones de para- y diamagnetismo.</li>
+  <li>Paramagnetismo: cada electrón es un dipolo; torque.</li>
+  <li>¿Por qué no todo es paramagnético?</li>
+  <li>La temperatura compite.</li>
+  <li>Diamagnetismo: modelo clásico de la órbita con \(\B\) perpendicular.</li>
+  <li>El cambio siempre es opuesto a \(\B\). ¿Cuál efecto gana?</li>
+</ol>
+<ol data-q="34">
+  <li>Separar la corriente en ligada y libre.</li>
+  <li>Ampère con la corriente total ⇒ definir \(\mathbf H\).</li>
+  <li>Forma integral.</li>
+  <li>Medios lineales: susceptibilidad magnética.</li>
+  <li>Permeabilidad.</li>
+  <li>Para vs. dia.</li>
+</ol>
+<ol data-q="35">
+  <li>Qué lo distingue de para y dia.</li>
+  <li>Mecanismo: interacción entre vecinos.</li>
+  <li>Dominios.</li>
+  <li>Cómo se magnetiza: fronteras que se mueven, saturación.</li>
+  <li>Histéresis e imanes permanentes.</li>
+  <li>Temperatura de Curie.</li>
+</ol>
+<ol data-q="36">
+  <li>Conductividad y resistividad.</li>
+  <li>Ley de Ohm (¿por qué no es \(\E=0\)?).</li>
+  <li>Divergencia: estacionario y \(\sigma\) uniforme.</li>
+  <li>Rotor.</li>
+  <li>Conclusión: Laplace; condiciones de borde típicas.</li>
+</ol>
+<ol data-q="37">
+  <li>Las dos fuerzas que empujan las cargas en un circuito.</li>
+  <li>Definición de fem.</li>
+  <li>Las cargas se acomodan solas (acumulación en codos).</li>
+  <li>En régimen estacionario la carga ya no cambia ⇒ ¿qué tipo de campo es \(\E\)?</li>
+  <li>⇒ circulación de \(\E\).</li>
+  <li>Cómo se reparte: adentro y afuera de la fuente.</li>
+</ol>
+<ol data-q="38">
+  <li>Qué es la fem de movimiento.</li>
+  <li>Geometría de la espira.</li>
+  <li>Fuerza sobre las cargas del lado que está en el campo.</li>
+  <li>Calcular la fem en un instante, lado por lado.</li>
+  <li>Flujo a través de la espira (orientación).</li>
+  <li>Derivar en el tiempo y comparar.</li>
+</ol>
+<ol data-q="39">
+  <li>La paradoja: ¿quién paga el calor de la resistencia?</li>
+  <li>La velocidad real de una carga.</li>
+  <li>Fuerza magnética con la velocidad total: componentes y trabajo.</li>
+  <li>Quién hace el trabajo y cuánto por unidad de carga.</li>
+  <li>Por qué no hay contradicción.</li>
+  <li>Balance de potencia.</li>
+</ol>
+<ol data-q="40">
+  <li>Los tres experimentos de Faraday.</li>
+  <li>Experimento 1: qué mecanismo es.</li>
+  <li>Experimento 2: por qué hace falta un campo eléctrico.</li>
+  <li>Enunciado de la ley de Faraday integral.</li>
+  <li>Qué dice: \(\E\) no conservativo, ley de Lenz.</li>
+  <li>Experimento 3 y regla universal del flujo: dos mecanismos.</li>
+</ol>
+<ol data-q="41">
+  <li>Punto de partida: forma integral con superficie fija.</li>
+  <li>Meter la derivada dentro de la integral.</li>
+  <li>Stokes en el lado izquierdo.</li>
+  <li>Juntar todo en un miembro.</li>
+  <li>Si la integral es cero para toda superficie, el integrando es cero.</li>
+  <li>Chequeos de consistencia.</li>
+</ol>
+<ol data-q="42">
+  <li>Dos espiras quietas: flujo de \(\B_1\) por la espira 2.</li>
+  <li>Por qué es proporcional a \(I_1\) ⇒ definir \(M_{21}\).</li>
+  <li>Escribir el flujo con el potencial vector (Stokes).</li>
+  <li>Potencial vector de la espira 1.</li>
+  <li>Sustituir ⇒ fórmula de Neumann.</li>
+  <li>Consecuencias (geometría, simetría, fem inducida).</li>
+</ol>
+<ol data-q="43">
+  <li>Una espira también se induce a sí misma.</li>
+  <li>Definir la autoinductancia.</li>
+  <li>Fem autoinducida.</li>
+  <li>Fuerza contraelectromotriz: signo y ley de Lenz.</li>
+  <li>Analogía con la masa.</li>
+  <li>Ejemplos (cortar un circuito, circuito RL).</li>
+</ol>
+<ol data-q="44">
+  <li>Qué trabajo calculamos (y cuál excluimos).</li>
+  <li>Trabajo por unidad de carga en una vuelta.</li>
+  <li>Potencia.</li>
+  <li>Integrar desde corriente 0 hasta \(I\).</li>
+  <li>Observaciones.</li>
+</ol>
+<ol data-q="45">
+  <li>Reescribir \(LI\) como un flujo y pasarlo a \(\oint\mathbf A\cdot\dl\).</li>
+  <li>Sustituir en \(W\).</li>
+  <li>Generalizar a corrientes de volumen.</li>
+  <li>Eliminar \(\mathbf J\) con Ampère.</li>
+  <li>«Integración por partes»: regla del producto.</li>
+  <li>Teorema de la divergencia.</li>
+  <li>Agrandar el volumen y ver por qué la superficie se anula.</li>
+</ol>
+<ol data-q="46">
+  <li>Escribir las ecuaciones y tomar la divergencia de los rotores.</li>
+  <li>Qué pasa con Faraday y qué pasa con Ampère.</li>
+  <li>Choque con la ecuación de continuidad.</li>
+  <li>Lo mismo en forma integral: el capacitor que se carga.</li>
+  <li>Reescribir el término que molesta usando Gauss.</li>
+  <li>Corregir Ampère: corriente de desplazamiento.</li>
+  <li>Verificar (divergencia y capacitor).</li>
+</ol>
+</template>
+
+<script>
+(function () {
+  "use strict";
+  var EXAM = new Date(2026, 11, 15);               // 15 de diciembre de 2026
+  var KEY = "em2026-repaso-v1";
+  var INTERVALS = [1, 2, 4, 7, 10];                // días tras «Me salió», según racha
+  var KATEX_OPTS = {
+    delimiters: [{left: "$$", right: "$$", display: true}, {left: "\\(", right: "\\)", display: false}],
+    macros: {
+      "\\sr": "\\boldsymbol{\\mathscr{R}}", "\\srh": "\\hat{\\boldsymbol{\\mathscr{R}}}", "\\srm": "\\mathscr{R}",
+      "\\E": "\\mathbf{E}", "\\B": "\\mathbf{B}", "\\F": "\\mathbf{F}", "\\r": "\\mathbf{r}", "\\rp": "\\mathbf{r}'",
+      "\\da": "\\,d\\mathbf{a}", "\\dl": "\\,d\\mathbf{l}", "\\eo": "\\varepsilon_0", "\\kc": "\\dfrac{1}{4\\pi\\varepsilon_0}"
+    },
+    throwOnError: false
+  };
+  function $(id) { return document.getElementById(id); }
+  function math(el) { if (window.renderMathInElement) renderMathInElement(el, KATEX_OPTS); }
+
+  /* ---------- Fechas (locales) ---------- */
+  function dstr(d) { var m = d.getMonth() + 1, x = d.getDate(); return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (x < 10 ? "0" : "") + x; }
+  function today() { return dstr(new Date()); }
+  function addDays(n) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return dstr(d); }
+  function daysTxt(n) { return n === 1 ? "mañana" : "en " + n + " días"; }
+
+  /* ---------- Estado guardado ---------- */
+  var S;
+  function load() {
+    try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+    S.cards = S.cards || {}; S.newPerDay = (typeof S.newPerDay === "number") ? S.newPerDay : 6;
+    S.hidePunteo = !!S.hidePunteo;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function st(q) { return S.cards[q]; }
+  function level(q) {               // para colores
+    var c = st(q); if (!c) return "new";
+    if (c.last === 0) return 0; if (c.last === 1) return 1; return c.streak >= 3 ? 3 : 2;
+  }
+  function isDue(q) { var c = st(q); return !!c && c.due <= today(); }
+  function newToday() { var n = 0, t = today(); for (var k in S.cards) if (S.cards[k].first === t) n++; return n; }
+  function nextInterval(q) { var c = st(q); var s = c ? c.streak : 0; return INTERVALS[Math.min(s, INTERVALS.length - 1)]; }
+
+  /* ---------- Datos de las tarjetas (leídos de la página de demostraciones) ---------- */
+  var CARDS = [];  // {q, title, topic, enun, solNodes}
+  function buildCards(doc) {
+    var topicOf = {}, topics = [], cur = null;
+    var nav = doc.querySelector("nav.toc");
+    if (nav) nav.querySelectorAll("h3, a[href^='#q']").forEach(function (el) {
+      if (el.tagName === "H3") { var t = el.textContent.trim(); if (t !== "Índice") { cur = t; topics.push(t); } }
+      else if (cur) topicOf[el.getAttribute("href").slice(1)] = cur;
+    });
+    doc.querySelectorAll("h2[id^='q']").forEach(function (h) {
+      if (!/^q\d+$/.test(h.id)) return;
+      var q = +h.id.slice(1), h2 = h.cloneNode(true);
+      h2.querySelectorAll(".top").forEach(function (a) { a.remove(); });
+      var enun = "", sol = [];
+      for (var n = h.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) {
+        if (n.classList.contains("enunciado")) { enun = n.innerHTML; continue; }
+        if (n.tagName === "P" && n.classList.contains("sub")) continue;   // marcadores de fin de bloque
+        sol.push(n.outerHTML);
+      }
+      CARDS.push({ q: q, title: h2.innerHTML.trim(), topic: topicOf[h.id] || "", enun: enun, sol: sol.join("\n") });
+    });
+    CARDS.sort(function (a, b) { return a.q - b.q; });
+    return topics;
+  }
+  function card(q) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].q === q) return CARDS[i]; return null; }
+
+  /* ---------- Inicio ---------- */
+  function renderHome() {
+    var due = 0, nw = 0, learn = 0, ok = 0;
+    CARDS.forEach(function (c) {
+      var L = level(c.q);
+      if (L === "new") nw++; else if (L === 3) ok++; else learn++;
+      if (isDue(c.q)) due++;
+    });
+    var newAvail = Math.max(0, Math.min(nw, S.newPerDay - newToday()));
+    $("stDue").textContent = due + newAvail; $("stNew").textContent = nw; $("stLearn").textContent = learn; $("stOk").textContent = ok;
+    $("btnToday").disabled = (due + newAvail) === 0;
+    $("todayInfo").textContent = (due + newAvail) === 0
+      ? "Por hoy no queda nada pendiente. Podés repasar por tema o elegir una pregunta."
+      : due + " para repasar + " + newAvail + " nuevas";
+    var g = $("grid"); g.innerHTML = "";
+    CARDS.forEach(function (c) {
+      var b = document.createElement("button"), L = level(c.q);
+      b.textContent = c.q; b.className = "c-" + L + (isDue(c.q) ? " due" : "");
+      var s = st(c.q);
+      b.title = "Pregunta " + c.q + (s ? " · próxima: " + s.due : " · sin ver");
+      b.onclick = function () { startSession([c.q], "Pregunta " + c.q); };
+      g.appendChild(b);
+    });
+    $("inNew").value = S.newPerDay; $("chkHide").checked = S.hidePunteo;
+    var left = Math.ceil((EXAM - new Date(new Date().toDateString())) / 864e5);
+    $("countdown").textContent = left > 1 ? "Faltan " + left + " días para el examen." : left === 1 ? "¡El examen es mañana!" : left === 0 ? "¡Hoy es el examen! Éxitos." : "";
+  }
+  function setupTopics(topics) {
+    var sel = $("selTopic");
+    sel.innerHTML = '<option value="*">Todas las preguntas (46)</option>';
+    topics.forEach(function (t) {
+      var n = CARDS.filter(function (c) { return c.topic === t; }).length;
+      if (!n) return;
+      var o = document.createElement("option"); o.value = t; o.textContent = t + " (" + n + ")"; sel.appendChild(o);
+    });
+  }
+
+  /* ---------- Sesión ---------- */
+  var queue = [], total = 0, doneCount = 0, curQ = null, revealed = false, tally = [0, 0, 0], sessionName = "";
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function startSession(list, name) {
+    if (!list.length) return;
+    queue = list.slice(); total = list.length; doneCount = 0; tally = [0, 0, 0]; sessionName = name;
+    $("home").classList.add("hidden"); $("session").classList.remove("hidden");
+    $("done").classList.add("hidden"); $("card").classList.remove("hidden");
+    showCard();
+  }
+  function todayList() {
+    var due = CARDS.filter(function (c) { return isDue(c.q); })
+                   .sort(function (a, b) { return st(a.q).due < st(b.q).due ? -1 : st(a.q).due > st(b.q).due ? 1 : a.q - b.q; })
+                   .map(function (c) { return c.q; });
+    var nw = CARDS.filter(function (c) { return !st(c.q); }).map(function (c) { return c.q; })
+                  .slice(0, Math.max(0, S.newPerDay - newToday()));
+    return due.concat(nw);
+  }
+  function stateTxt(q) {
+    var c = st(q); if (!c) return "nueva";
+    var L = level(q);
+    return L === 0 ? "la última vez no salió" : L === 1 ? "la última vez: a medias" : L === 3 ? "dominada" : "la última vez salió";
+  }
+  function showCard() {
+    if (!queue.length) return finish();
+    curQ = queue[0]; revealed = false;
+    var c = card(curQ);
+    $("cTopic").textContent = c.topic; $("cState").textContent = stateTxt(curQ);
+    $("cTitle").innerHTML = c.title; $("cEnun").innerHTML = c.enun;
+    var tpl = $("punteos").content.querySelector('ol[data-q="' + curQ + '"]');
+    $("cPunteo").innerHTML = tpl ? tpl.innerHTML : "<li>(sin punteo)</li>";
+    $("cPunteoBox").classList.toggle("hidden", S.hidePunteo);
+    $("btnShowPunteo").classList.toggle("hidden", !S.hidePunteo);
+    $("cSol").innerHTML = ""; $("cSolWrap").classList.add("hidden");
+    $("cLink").href = "index.html#q" + curQ;
+    math($("card"));
+    $("showBar").classList.remove("hidden"); $("rateBar").classList.add("hidden");
+    var p = total ? Math.round(100 * doneCount / total) : 0;
+    $("progBar").style.width = p + "%"; $("progTxt").textContent = doneCount + " / " + total;
+    window.scrollTo(0, 0);
+  }
+  function reveal() {
+    if (revealed || curQ === null) return;
+    revealed = true;
+    var c = card(curQ), sol = $("cSol");
+    sol.innerHTML = c.sol;
+    sol.querySelectorAll("a[href^='#']").forEach(function (a) {
+      var h = a.getAttribute("href"); if (h === "#indice") { a.remove(); return; }
+      a.setAttribute("href", "index.html" + h); a.target = "_blank"; a.rel = "noopener";
+    });
+    math(sol);
+    $("cSolWrap").classList.remove("hidden"); $("cPunteoBox").classList.remove("hidden"); $("btnShowPunteo").classList.add("hidden");
+    $("showBar").classList.add("hidden"); $("rateBar").classList.remove("hidden");
+    var s = st(curQ), n = nextInterval(curQ);
+    $("lab2").textContent = daysTxt(n);
+    $("lab0").textContent = "otra vez hoy";
+    $("lab1").textContent = "mañana";
+    $("cSolWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function rate(r) {
+    if (!revealed) return;
+    var q = curQ, c = st(q) || { streak: 0, reps: 0, first: today() };
+    c.reps++; c.last = r; c.lastDate = today();
+    if (r === 0) { c.streak = 0; c.due = today(); }
+    else if (r === 1) { c.streak = 0; c.due = addDays(1); }
+    else { c.due = addDays(nextInterval(q)); c.streak++; }
+    S.cards[q] = c; save();
+    tally[r]++;
+    queue.shift();
+    if (r === 0) { queue.splice(Math.min(3, queue.length), 0, q); }   // vuelve dentro de unas tarjetas
+    else doneCount++;
+    if (r === 0) total = Math.max(total, doneCount + queue.length);
+    showCard();
+  }
+  function finish() {
+    curQ = null;
+    $("card").classList.add("hidden"); $("showBar").classList.add("hidden"); $("rateBar").classList.add("hidden");
+    $("done").classList.remove("hidden");
+    $("progBar").style.width = "100%"; $("progTxt").textContent = doneCount + " / " + total;
+    $("doneTxt").innerHTML = "<b>" + sessionName + "</b><br>Calificaciones: " + tally[2] + " «me salió», " + tally[1] +
+      " «a medias» y " + tally[0] + " «no me salió» (esas se repitieron hasta que salieron).";
+    window.scrollTo(0, 0);
+  }
+  function exitSession() {
+    curQ = null; queue = [];
+    $("session").classList.add("hidden"); $("showBar").classList.add("hidden"); $("rateBar").classList.add("hidden");
+    $("home").classList.remove("hidden"); renderHome(); window.scrollTo(0, 0);
+  }
+
+  /* ---------- Eventos ---------- */
+  function wire(topics) {
+    $("btnToday").onclick = function () { startSession(todayList(), "Repaso de hoy"); };
+    $("btnTopic").onclick = function () {
+      var t = $("selTopic").value;
+      var l = CARDS.filter(function (c) { return t === "*" || c.topic === t; }).map(function (c) { return c.q; });
+      if ($("chkShuffle").checked) shuffle(l);
+      startSession(l, t === "*" ? "Todas las preguntas" : t);
+    };
+    $("btnShow").onclick = reveal;
+    $("btnShowPunteo").onclick = function () { $("cPunteoBox").classList.remove("hidden"); this.classList.add("hidden"); };
+    document.querySelectorAll("#rateBar button").forEach(function (b) { b.onclick = function () { rate(+b.dataset.r); }; });
+    $("btnExit").onclick = exitSession; $("btnBack").onclick = exitSession;
+    $("inNew").onchange = function () { var v = Math.max(0, Math.min(46, parseInt(this.value, 10) || 0)); S.newPerDay = v; save(); renderHome(); };
+    $("chkHide").onchange = function () { S.hidePunteo = this.checked; save(); };
+    $("btnReset").onclick = function () {
+      if (confirm("¿Borrar todo el progreso de repaso guardado en este navegador? No se puede deshacer.")) { S.cards = {}; save(); renderHome(); }
+    };
+    $("btnExport").onclick = function () {
+      var blob = new Blob([JSON.stringify(S, null, 1)], { type: "application/json" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "repaso-electromagnetismo-" + today() + ".json";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    };
+    $("btnImport").onclick = function () { $("fileImport").click(); };
+    $("fileImport").onchange = function () {
+      var f = this.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var d = JSON.parse(rd.result); if (!d || typeof d.cards !== "object") throw 0;
+          if (!confirm("¿Reemplazar el progreso de este navegador por el del archivo?")) return;
+          localStorage.setItem(KEY, JSON.stringify(d)); load(); renderHome(); alert("Progreso importado.");
+        } catch (e) { alert("Ese archivo no es un progreso válido."); }
+      };
+      rd.readAsText(f); this.value = "";
+    };
+    document.addEventListener("keydown", function (e) {
+      if ($("session").classList.contains("hidden") || e.target.tagName === "INPUT") return;
+      if (!revealed && (e.key === " " || e.key === "Enter")) { e.preventDefault(); reveal(); }
+      else if (revealed && (e.key === "1" || e.key === "2" || e.key === "3")) { e.preventDefault(); rate(+e.key - 1); }
+      else if (e.key === "Escape") exitSession();
+    });
+  }
+
+  /* ---------- Arranque ---------- */
+  function boot() {
+    load();
+    fetch("index.html", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var topics = buildCards(doc);
+        if (!CARDS.length) throw new Error("sin preguntas");
+        setupTopics(topics); wire(topics); renderHome();
+        $("loadmsg").classList.add("hidden"); $("homeBody").classList.remove("hidden");
+      })
+      .catch(function (e) {
+        var m = $("loadmsg"); m.className = "box ui err";
+        m.innerHTML = "No pude cargar las demostraciones (" + e.message + "). Esta página necesita abrirse desde el sitio web, no como archivo suelto. Probá recargar.";
+      });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+</body>
+</html>
