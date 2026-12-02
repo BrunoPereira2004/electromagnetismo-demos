@@ -144,9 +144,9 @@ document.addEventListener("DOMContentLoaded", function () {
 </ol>
 <h3>Campos magnéticos en la materia</h3>
 <ol start="32">
-  <li class="todo">Magnetización; corrientes ligadas de volumen y de superficie.<span class="tag no">pendiente</span></li>
-  <li class="todo">Paramagnetismo y diamagnetismo: mecanismos microscópicos.<span class="tag no">pendiente</span></li>
-  <li class="todo">Campo \(\mathbf H\); susceptibilidad y permeabilidad.<span class="tag no">pendiente</span></li>
+  <li><a href="#q32">Magnetización; corrientes ligadas de volumen y de superficie.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q33">Paramagnetismo y diamagnetismo: mecanismos microscópicos.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q34">Campo \(\mathbf H\); susceptibilidad y permeabilidad.</a><span class="tag ok">lista</span></li>
   <li class="todo">Ferromagnetismo (cualitativo).<span class="tag no">pendiente</span></li>
 </ol>
 <h3>Electrodinámica</h3>
@@ -1994,7 +1994,164 @@ $$F_i = I\,\epsilon_{ijk}\oint dl'_j\,(\rp\cdot\nabla B_k) = -I\,\epsilon_{ijk}(
 
 <p class="libro">Griffiths: §6.1.2 «Torques and Forces on Magnetic Dipoles», pág. 255–258 (PDF 272–275), ec. 6.1–6.3 · forma arbitraria: Problema 6.2 · fuerza: Problema 6.4.</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 32 a 34 (magnetización y corrientes ligadas, para y diamagnetismo, campo H). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q32">32 · Magnetización; corrientes ligadas de volumen y de superficie <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Defina magnetización. Muestre que el potencial vector de un material magnetizado puede escribirse como el potencial de una distribución de corriente «ligada» (volumétrica y superficial).</div>
+
+<div class="box pre">\(\mathbf A_{\text{dip}}=\frac{\mu_0}{4\pi}\frac{\mathbf m\times\srh}{\srm^2}\) (pregunta 29) · \(\nabla'(1/\srm)=\srh/\srm^2\) (pregunta 17, paso 2) · regla del producto \(\nabla\times(f\mathbf v)=f\,\nabla\times\mathbf v-\mathbf v\times\nabla f\) · pregunta 17 (es la misma cuenta, versión magnética).</div>
+
+<h3>Definición</h3>
+<p>En un campo magnético, la materia se llena de dipolitos magnéticos (corrientes atómicas) con una alineación neta. Se describe con la <b>magnetización</b>:</p>
+$$\mathbf M \equiv \text{momento dipolar magnético por unidad de volumen}.$$
+<p>Es el análogo de \(\mathbf P\). No importa cómo se produjo (paramagnetismo, diamagnetismo o ferromagnetismo): la damos como dato y calculamos el campo que produce.</p>
+
+<div class="step"><span class="n">1</span>
+<p><b>Sumar los dipolitos.</b> Cada \(d\tau'\) tiene \(\mathbf m=\mathbf M\,d\tau'\). Usando el potencial de un dipolo (con \(\srh\) del dipolo al punto campo):</p>
+$$\mathbf A(\r) = \frac{\mu_0}{4\pi}\int\frac{\mathbf M(\rp)\times\srh}{\srm^2}\,d\tau' = \frac{\mu_0}{4\pi}\int\mathbf M\times\nabla'\!\left(\frac1\srm\right)d\tau' ,$$
+<p>usando \(\nabla'(1/\srm)=\srh/\srm^2\) (derivada respecto de la fuente, pregunta 17).</p>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Integración por partes.</b> Con la regla del producto (\(f=1/\srm\), \(\mathbf v=\mathbf M\)): \(\nabla'\times\frac{\mathbf M}{\srm}=\frac1\srm\nabla'\times\mathbf M-\mathbf M\times\nabla'\frac1\srm\). Despejando:</p>
+$$\mathbf M\times\nabla'\!\left(\frac1\srm\right) = \frac1\srm\,\nabla'\times\mathbf M - \nabla'\times\!\left(\frac{\mathbf M}{\srm}\right).$$
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Pasar el último término a la superficie.</b> Hay una versión del teorema de la divergencia para rotores:</p>
+$$\int_{\mathcal V}(\nabla\times\mathbf v)\,d\tau = -\oint_S\mathbf v\times\da .$$
+<details><summary>Por qué vale</summary>
+<p>Multiplicamos por un vector constante \(\mathbf c\): \(\mathbf c\cdot(\nabla\times\mathbf v)=\nabla\cdot(\mathbf v\times\mathbf c)\). Por H2, \(\mathbf c\cdot\int\nabla\times\mathbf v\,d\tau=\oint(\mathbf v\times\mathbf c)\cdot\da=\mathbf c\cdot\oint\da\times\mathbf v=-\mathbf c\cdot\oint\mathbf v\times\da\). Como vale para todo \(\mathbf c\), vale la igualdad. (Griffiths, Prob. 1.60b.)</p>
+</details>
+<p>Con \(\mathbf v=\mathbf M/\srm\):</p>
+$$\mathbf A(\r) = \frac{\mu_0}{4\pi}\int_{\mathcal V}\frac{\nabla'\times\mathbf M}{\srm}\,d\tau' + \frac{\mu_0}{4\pi}\oint_S\frac{\mathbf M\times\hat{\mathbf n}}{\srm}\,da' .$$
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Leer el resultado.</b> Comparando con \(\mathbf A=\frac{\mu_0}{4\pi}\int\frac{\mathbf J}{\srm}d\tau'\) y \(\frac{\mu_0}{4\pi}\int\frac{\mathbf K}{\srm}da'\) (pregunta 27), definimos las <b>corrientes ligadas</b></p>
+$$\boxed{\mathbf J_b \equiv \nabla\times\mathbf M, \qquad \mathbf K_b \equiv \mathbf M\times\hat{\mathbf n}}$$
+$$\boxed{\mathbf A(\r) = \frac{\mu_0}{4\pi}\int_{\mathcal V}\frac{\mathbf J_b(\rp)}{\srm}\,d\tau' + \frac{\mu_0}{4\pi}\oint_S\frac{\mathbf K_b(\rp)}{\srm}\,da'}$$
+<p>En vez de sumar dipolitos, calculamos \(\mathbf J_b\) y \(\mathbf K_b\) y resolvemos un problema de magnetostática común.</p>
+</div>
+
+<h3>Interpretación física</h3>
+<ul>
+  <li><b>\(\mathbf K_b\):</b> en un material uniformemente magnetizado, cada dipolito es una espirita de corriente. Adentro, las corrientes de espiras vecinas van en sentidos opuestos y se cancelan; en el borde no hay vecino, y queda una corriente que rodea la superficie: \(\mathbf M\times\hat{\mathbf n}\).</li>
+  <li><b>\(\mathbf J_b\):</b> si \(\mathbf M\) no es uniforme, las cancelaciones internas no son completas y queda corriente en el volumen: \(\nabla\times\mathbf M\).</li>
+  <li>Ninguna carga viaja lejos: son corrientes atómicas que se suman. Cumplen \(\nabla\cdot\mathbf J_b=\nabla\cdot(\nabla\times\mathbf M)=0\), como debe ser para una corriente estacionaria.</li>
+</ul>
+
+<div class="box why">Paralelo con el caso eléctrico: \(\rho_b=-\nabla\cdot\mathbf P\), \(\sigma_b=\mathbf P\cdot\hat{\mathbf n}\) ↔ \(\mathbf J_b=\nabla\times\mathbf M\), \(\mathbf K_b=\mathbf M\times\hat{\mathbf n}\). Divergencia y producto escalar pasan a rotor y producto vectorial.</div>
+
+<div class="box key">Potencial de dipolitos \(\mathbf M\,d\tau'\) ⇒ \(\srh/\srm^2=\nabla'(1/\srm)\) ⇒ por partes ⇒ volumen con \(\nabla\times\mathbf M\) + superficie con \(\mathbf M\times\hat{\mathbf n}\).</div>
+
+<p class="libro">Griffiths: §6.1.4 «Magnetization», pág. 262 (PDF 279), ec. 6.9 · §6.2.1 «Bound Currents», pág. 263–264 (PDF 280–281), ec. 6.10–6.15 · §6.2.2 «Physical Interpretation of Bound Currents», pág. 266–268.</p>
+
+<!-- ===================================================== -->
+<h2 id="q33">33 · Paramagnetismo y diamagnetismo: mecanismos microscópicos <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Explique qué es un material paramagnético y diamagnético. Explique cualitativamente los mecanismos microscópicos que pueden favorecer uno u otro tipo de comportamiento.</div>
+
+<div class="box pre">Torque \(\mathbf N=\mathbf m\times\B\) y fuerza \(\nabla(\mathbf m\cdot\B)\) (pregunta 31) · dipolo de una espira \(\mathbf m=I\mathbf a\) (pregunta 29) · fuerza de Lorentz.</div>
+
+<h3>Definiciones</h3>
+<ul>
+  <li><b>Paramagnético:</b> en un campo \(\B\) adquiere una magnetización <b>paralela</b> a \(\B\). Es atraído hacia donde el campo es más intenso.</li>
+  <li><b>Diamagnético:</b> adquiere una magnetización <b>antiparalela</b> a \(\B\). Es repelido de donde el campo es más intenso.</li>
+  <li>En los dos casos la magnetización desaparece al sacar el campo, y es muy débil (unas \(10^4\)–\(10^5\) veces menor que en el hierro).</li>
+</ul>
+
+<h3>Paramagnetismo: alineación de dipolos permanentes</h3>
+<div class="step"><span class="n">1</span>
+<p><b>Cada electrón es un dipolo magnético</b> por su spin (imaginalo como una esferita cargada girando). En un campo siente un torque \(\mathbf m\times\B\) que tiende a <b>alinearlo con \(\B\)</b> (pregunta 31). Si los dipolos se alinean, \(\mathbf M\parallel\B\): paramagnetismo.</p>
+</div>
+<div class="step"><span class="n">2</span>
+<p><b>¿Por qué no todo es paramagnético?</b> Por el principio de exclusión de Pauli, dentro de un átomo los electrones se aparean con spines opuestos, y el torque sobre el par se cancela. Por eso el paramagnetismo aparece sobre todo en átomos o moléculas con un <b>número impar de electrones</b> (o con electrones desapareados), donde sobra uno que sí siente el torque.</p>
+</div>
+<div class="step"><span class="n">3</span>
+<p><b>La temperatura compite.</b> Las colisiones térmicas desordenan los dipolos, así que la alineación nunca es completa. A mayor temperatura, menor magnetización (para un campo dado). Los dipolos orbitales también sienten el torque, pero es mucho más difícil inclinar una órbita entera que un spin, así que ese aporte es chico.</p>
+</div>
+
+<h3>Diamagnetismo: cambio de la velocidad orbital</h3>
+<div class="step"><span class="n">4</span>
+<p><b>Modelo clásico.</b> Un electrón en órbita circular de radio \(R\) y velocidad \(v\) es una espira con corriente \(I=\frac{e}{T}=\frac{ev}{2\pi R}\) y momento \(\mathbf m=-\frac12evR\,\hat{\mathbf z}\) (el signo menos por la carga negativa). Sin campo, la fuerza centrípeta es la atracción eléctrica del núcleo:</p>
+$$\kc\frac{e^2}{R^2} = m_e\frac{v^2}{R} .$$
+</div>
+<div class="step"><span class="n">5</span>
+<p><b>Con campo \(\B\) perpendicular a la órbita</b> aparece la fuerza \(-e(\mathbf v\times\B)\). En la orientación en que apunta hacia el centro, se suma a la eléctrica y el electrón, con el mismo \(R\), tiene que ir más rápido (\(\bar v\)):</p>
+$$\kc\frac{e^2}{R^2} + e\bar vB = m_e\frac{\bar v^2}{R}
+\;\Longrightarrow\;
+e\bar vB = \frac{m_e}{R}(\bar v^2-v^2) = \frac{m_e}{R}(\bar v+v)(\bar v-v) .$$
+<p>Si el cambio \(\Delta v=\bar v-v\) es chico, \(\bar v+v\approx2v\) y \(\bar v\approx v\):</p>
+$$\Delta v = \frac{eRB}{2m_e}, \qquad \Delta\mathbf m = -\frac12e\,(\Delta v)\,R\,\hat{\mathbf z} = -\frac{e^2R^2}{4m_e}\,\B .$$
+</div>
+<div class="step"><span class="n">6</span>
+<p><b>El cambio siempre es opuesto a \(\B\).</b> Si el electrón gira al revés, su \(\mathbf m\) apunta al revés, pero la fuerza magnética apunta hacia afuera y el electrón se <b>frena</b>: otra vez \(\Delta\mathbf m\) es antiparalelo a \(\B\). Sin campo, los momentos orbitales se cancelan por orientación aleatoria; con campo, cada átomo gana un «extra» opuesto a \(\B\): <b>diamagnetismo</b>.</p>
+<div class="box why">La fuerza magnética no hace trabajo: quien acelera al electrón es el campo eléctrico inducido mientras \(\B\) se enciende (ley de Faraday, capítulo 7).</div>
+</div>
+<div class="step"><span class="n">7</span>
+<p><b>¿Cuál gana?</b> El diamagnetismo afecta a <b>todos</b> los átomos, pero es más débil que el paramagnetismo. Se observa sobre todo en átomos con número par de electrones (todos apareados), donde no hay paramagnetismo que lo tape. Ejemplos: diamagnéticos: cobre, agua, bismuto, oro; paramagnéticos: aluminio, sodio, oxígeno.</p>
+</div>
+
+<div class="box warn">El modelo clásico es solo cualitativo: el diamagnetismo es un fenómeno cuántico, y la suposición de radio fijo no se justifica en este nivel. Lo importante es el hecho experimental: en un diamagnético el momento inducido es opuesto al campo.</div>
+
+<div class="box key">Para: spines (dipolos permanentes, sobre todo electrones desapareados) se alinean con \(\B\) por el torque \(\mathbf m\times\B\); la agitación térmica se opone. Dia: \(\B\) cambia la velocidad orbital y el momento orbital cambia siempre en contra de \(\B\); es universal pero débil.</div>
+
+<p class="libro">Griffiths: §6.1.1, pág. 255 (PDF 272) · §6.1.2, pág. 257 (PDF 274), paramagnetismo · §6.1.3 «Effect of a Magnetic Field on Atomic Orbits», pág. 260–262 (PDF 277–279), ec. 6.4–6.8 · comportamiento en campo no uniforme: pág. 262–263 · tabla 6.1, pág. 275.</p>
+
+<!-- ===================================================== -->
+<h2 id="q34">34 · Campo \(\mathbf H\); susceptibilidad y permeabilidad <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Defina el campo H. Para el caso de medios lineales, defina susceptibilidad magnética y permeabilidad. Discuta qué caso corresponde a un material para o diamagnético.</div>
+
+<div class="box pre">Corrientes ligadas \(\mathbf J_b=\nabla\times\mathbf M\) (pregunta 32) · Ampère \(\nabla\times\B=\mu_0\mathbf J\) (pregunta 25) · pregunta 18 (el caso eléctrico, \(\mathbf D\)).</div>
+
+<h3>Definición de \(\mathbf H\)</h3>
+<div class="step"><span class="n">1</span>
+<p><b>Separar la corriente.</b> La corriente total es la ligada (por la magnetización) más la <b>libre</b> (la que circula porque alguien conectó una batería: transporte real de carga):</p>
+$$\mathbf J = \mathbf J_f + \mathbf J_b = \mathbf J_f + \nabla\times\mathbf M .$$
+</div>
+<div class="step"><span class="n">2</span>
+<p><b>Ampère con la corriente total:</b> \(\frac{1}{\mu_0}\nabla\times\B=\mathbf J_f+\nabla\times\mathbf M\). Juntando los rotores:</p>
+$$\nabla\times\left(\frac{1}{\mu_0}\B-\mathbf M\right) = \mathbf J_f .$$
+<p>Definimos</p>
+$$\boxed{\mathbf H \equiv \frac{1}{\mu_0}\B - \mathbf M}
+\qquad\Longrightarrow\qquad
+\boxed{\nabla\times\mathbf H = \mathbf J_f}, \qquad \boxed{\oint\mathbf H\cdot\dl = I_{f,\text{enc}}}$$
+<p>(la forma integral sale con Stokes). Es el análogo de \(\mathbf D\): permite escribir Ampère solo con la corriente <b>libre</b>, que es la que controlamos.</p>
+</div>
+<div class="box warn">\(\mathbf H\) no es «como \(\B\)»: \(\nabla\cdot\mathbf H=-\nabla\cdot\mathbf M\), que en general no es cero. Solo con simetría se saca \(\mathbf H\) directamente de \(I_{f,\text{enc}}\).</div>
+
+<h3>Medios lineales</h3>
+<div class="step"><span class="n">3</span>
+<p><b>Susceptibilidad magnética.</b> En para- y diamagnéticos, si el campo no es muy intenso, la magnetización es proporcional al campo. Por costumbre se escribe con \(\mathbf H\) (no con \(\B\)):</p>
+$$\boxed{\mathbf M = \chi_m\,\mathbf H}$$
+<p>\(\chi_m\) es la <b>susceptibilidad magnética</b>, adimensional. Los materiales que cumplen esto son <b>medios lineales</b>.</p>
+</div>
+<div class="step"><span class="n">4</span>
+<p><b>Permeabilidad.</b> Entonces \(\B=\mu_0(\mathbf H+\mathbf M)=\mu_0(1+\chi_m)\mathbf H\equiv\mu\mathbf H\):</p>
+$$\boxed{\mu \equiv \mu_0(1+\chi_m)}, \qquad \mu_r \equiv \frac{\mu}{\mu_0} = 1+\chi_m .$$
+<p>En el vacío \(\chi_m=0\) y \(\mu=\mu_0\) (por eso «permeabilidad del vacío»).</p>
+</div>
+
+<h3>Para vs. dia</h3>
+<div class="step"><span class="n">5</span>
+<ul>
+  <li><b>Paramagnético: \(\chi_m&gt;0\)</b>, \(\mu&gt;\mu_0\). \(\mathbf M\) apunta en el mismo sentido que \(\mathbf H\) (y que \(\B\)): refuerza el campo.</li>
+  <li><b>Diamagnético: \(\chi_m&lt;0\)</b>, \(\mu&lt;\mu_0\). \(\mathbf M\) apunta en contra: debilita el campo.</li>
+  <li>En ambos casos \(|\chi_m|\) es muy chico, típicamente \(\sim10^{-5}\) (ej.: cobre \(-9{,}7\times10^{-6}\), aluminio \(2{,}1\times10^{-5}\)). Por eso \(\mu\approx\mu_0\) y en general se ignora la magnetización de cables de cobre.</li>
+</ul>
+</div>
+
+<details><summary>Ejemplo: solenoide relleno</summary>
+<p>Solenoide infinito con \(n\) vueltas por unidad de largo y corriente \(I\), relleno de un material lineal. Por simetría, Ampère con corriente libre da \(\mathbf H=nI\hat{\mathbf z}\) adentro. Entonces \(\B=\mu_0(1+\chi_m)nI\hat{\mathbf z}\): un paramagnético aumenta un poquito el campo, un diamagnético lo disminuye. (Griffiths, Ejemplo 6.3.)</p>
+</details>
+
+<div class="box key">\(\mathbf H=\B/\mu_0-\mathbf M\) absorbe la corriente ligada: \(\nabla\times\mathbf H=\mathbf J_f\). Lineal: \(\mathbf M=\chi_m\mathbf H\), \(\B=\mu\mathbf H\), \(\mu=\mu_0(1+\chi_m)\). Para: \(\chi_m&gt;0\); dia: \(\chi_m&lt;0\).</div>
+
+<p class="libro">Griffiths: §6.3.1 «Ampère's Law in Magnetized Materials», pág. 269 (PDF 286), ec. 6.17–6.20 · §6.3.2 «A Deceptive Parallel» · §6.4.1 «Magnetic Susceptibility and Permeability», pág. 274–275 (PDF 291–292), ec. 6.29–6.32, tabla 6.1, Ejemplo 6.3.</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 35 a 37 (ferromagnetismo, ley de Ohm y conductores en régimen estacionario, fuerza electromotriz). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
