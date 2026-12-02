@@ -117,9 +117,9 @@ document.addEventListener("DOMContentLoaded", function () {
 </ol>
 <h3>Multipolos y dipolos</h3>
 <ol start="14">
-  <li class="todo">Expansión multipolar; primeros dos términos.<span class="tag no">pendiente</span></li>
-  <li class="todo">Campo eléctrico del dipolo a partir de su potencial.<span class="tag no">pendiente</span></li>
-  <li class="todo">Fuerza y torque sobre un dipolo eléctrico.<span class="tag no">pendiente</span></li>
+  <li><a href="#q14">Expansión multipolar; primeros dos términos.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q15">Campo eléctrico del dipolo a partir de su potencial.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q16">Fuerza y torque sobre un dipolo eléctrico.</a><span class="tag ok">lista</span></li>
 </ol>
 <h3>Campos eléctricos en la materia</h3>
 <ol start="17">
@@ -1069,7 +1069,171 @@ $$A_l = \frac{2l+1}{2R^l}\int_0^{\pi}V_0(\theta)\,P_l(\cos\theta)\sin\theta\,d\t
 
 <p class="libro">Griffiths: §3.3.2 «Spherical Coordinates», pág. 137–146 (PDF 154–163), ec. 3.53–3.65 (solución general: 3.65) · Legendre: tabla 3.1 y Rodrigues (ec. 3.62) · Ejemplos 3.6–3.9.</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 14 a 16 (expansión multipolar, campo del dipolo, fuerza y torque sobre un dipolo). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q14">14 · Expansión multipolar; los dos primeros términos <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Explique qué es la expansión multipolar del potencial electrostático producido por una distribución de carga localizada. Deduzca los primeros dos términos.</div>
+
+<div class="box pre">Solución de Poisson \(V=\frac{1}{4\pi\eo}\int\frac{\rho(\rp)}{\srm}d\tau'\) (pregunta 3) · ley del coseno · desarrollo binomial \((1+\varepsilon)^{-1/2}\approx1-\tfrac12\varepsilon\) para \(\varepsilon\) chico · Legendre (pregunta 13).</div>
+
+<h3>Qué es</h3>
+<p>Lejos de una distribución de carga localizada, el potencial se puede escribir como una serie en potencias de \(1/r\):</p>
+$$V = \underbrace{\frac{\cdots}{r}}_{\text{monopolo}} + \underbrace{\frac{\cdots}{r^2}}_{\text{dipolo}} + \underbrace{\frac{\cdots}{r^3}}_{\text{cuadrupolo}} + \cdots$$
+<p>Cada término cae más rápido que el anterior. A gran distancia domina el primero que no sea cero: si la carga total es cero, domina el dipolo; si el dipolo también es cero, el cuadrupolo; etc. Es una forma de aproximar \(V\) lejos, y de saber qué información de la distribución «se ve» desde lejos.</p>
+
+<h3>Deducción</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Punto de partida.</b> Origen dentro de la distribución (o cerca). Punto campo \(\r\), punto fuente \(\rp\), y \(\alpha\) el ángulo entre \(\r\) y \(\rp\). El potencial exacto es</p>
+$$V(\r) = \kc\int\frac{\rho(\rp)}{\srm}\,d\tau' .$$
+<p>Todo el problema es desarrollar \(1/\srm\) cuando \(r\gg r'\) (punto campo lejos de toda la carga).</p>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Ley del coseno.</b> \(\srm\) es el lado opuesto al ángulo \(\alpha\) en el triángulo de lados \(r\) y \(r'\):</p>
+$$\srm^2 = r^2 + r'^2 - 2rr'\cos\alpha = r^2\left[1+\varepsilon\right], \qquad \varepsilon \equiv \frac{r'}{r}\left(\frac{r'}{r}-2\cos\alpha\right).$$
+<p>Lejos de la carga, \(r'/r\ll1\), así que \(\varepsilon\ll1\).</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Desarrollo binomial.</b></p>
+$$\frac{1}{\srm} = \frac1r(1+\varepsilon)^{-1/2} = \frac1r\left(1-\frac12\varepsilon+\frac38\varepsilon^2-\cdots\right).$$
+<p>Nos quedamos con los términos hasta orden \(r'/r\) (primer orden):</p>
+$$-\frac12\varepsilon = -\frac12\frac{r'^2}{r^2} + \frac{r'}{r}\cos\alpha \approx \frac{r'}{r}\cos\alpha ,$$
+<p>porque \(r'^2/r^2\) es de segundo orden. (El término \(\varepsilon^2\) también es de segundo orden o más.) Entonces</p>
+$$\frac{1}{\srm} = \frac1r + \frac{r'\cos\alpha}{r^2} + \mathcal O\!\left(\frac{r'^2}{r^3}\right).$$
+<div class="box why">Los términos de segundo orden (el \(-\tfrac12 r'^2/r^2\) y parte del \(\tfrac38\varepsilon^2\)) se juntan en el término cuadrupolar, con \(P_2(\cos\alpha)=\frac{3\cos^2\alpha-1}{2}\). No los necesitamos.</div>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Reemplazar en la integral.</b> \(r\) es constante para la integral sobre \(\rp\), así que sale afuera:</p>
+$$V(\r) \approx \kc\left[\frac1r\int\rho(\rp)\,d\tau' + \frac{1}{r^2}\int r'\cos\alpha\;\rho(\rp)\,d\tau'\right].$$
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Término monopolar.</b> \(\int\rho\,d\tau'=Q\) es la carga total:</p>
+$$\boxed{V_{\text{mon}} = \kc\frac{Q}{r}}$$
+<p>De lejos, la distribución se ve como una carga puntual.</p>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Término dipolar.</b> Como \(\alpha\) es el ángulo entre \(\r\) y \(\rp\), \(r'\cos\alpha=\hat{\mathbf r}\cdot\rp\). El vector \(\hat{\mathbf r}\) no depende de \(\rp\) y sale de la integral:</p>
+$$\int r'\cos\alpha\,\rho\,d\tau' = \hat{\mathbf r}\cdot\int\rp\rho(\rp)\,d\tau' \equiv \hat{\mathbf r}\cdot\mathbf p ,$$
+<p>donde definimos el <b>momento dipolar</b></p>
+$$\boxed{\mathbf p \equiv \int\rp\,\rho(\rp)\,d\tau'} \qquad\Longrightarrow\qquad \boxed{V_{\text{dip}} = \kc\frac{\mathbf p\cdot\hat{\mathbf r}}{r^2}}$$
+<p>Para cargas puntuales, \(\mathbf p=\sum_iq_i\r_i'\). Para un par \(\pm q\) separado por \(\mathbf d\) (de \(-q\) a \(+q\)): \(\mathbf p=q\mathbf d\).</p>
+</div>
+
+<div class="step"><span class="n">7</span>
+<p><b>La serie completa</b> (para saber decirlo). Si se sigue desarrollando, los coeficientes de cada potencia de \(r'/r\) resultan ser los polinomios de Legendre:</p>
+$$\frac{1}{\srm} = \frac1r\sum_{n=0}^{\infty}\left(\frac{r'}{r}\right)^{n}P_n(\cos\alpha)
+\quad\Longrightarrow\quad
+V(\r) = \kc\sum_{n=0}^{\infty}\frac{1}{r^{n+1}}\int(r')^nP_n(\cos\alpha)\,\rho(\rp)\,d\tau' .$$
+<p>\(n=0\): monopolo (\(1/r\)); \(n=1\): dipolo (\(1/r^2\)); \(n=2\): cuadrupolo (\(1/r^3\)); etc. La serie es exacta; se usa como aproximación cortándola.</p>
+</div>
+
+<div class="box warn"><b>Dependencia del origen.</b> El monopolo no depende de dónde ponés el origen. El dipolo sí, salvo que \(Q=0\): si movés el origen en \(\mathbf a\), \(\mathbf p\to\mathbf p-Q\mathbf a\). Por eso «el» momento dipolar de un sistema neutro está bien definido.</div>
+
+<div class="box key">Desarrollar \(1/\srm\) en potencias de \(r'/r\) (ley del coseno + binomio). Orden 0: \(\frac1r\int\rho=\frac Qr\). Orden 1: \(\frac{1}{r^2}\hat{\mathbf r}\cdot\int\rp\rho=\frac{\mathbf p\cdot\hat{\mathbf r}}{r^2}\).</div>
+
+<p class="libro">Griffiths: §3.4.1 «Approximate Potentials at Large Distances», pág. 146–148 (PDF 163–165), ec. 3.91–3.96 · §3.4.2 «The Monopole and Dipole Terms», pág. 149–151 (PDF 166–168), ec. 3.97–3.99 · dipolo físico: Ejemplo 3.10 (ec. 3.90) · origen: §3.4.3. Griffiths llama \(\theta'\) a lo que acá es \(\alpha\).</p>
+
+<!-- ===================================================== -->
+<h2 id="q15">15 · Campo eléctrico del dipolo a partir de su potencial <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">A partir del potencial eléctrico dipolar, obtenga el campo eléctrico dipolar.</div>
+
+<div class="box pre">\(V_{\text{dip}}=\frac{1}{4\pi\eo}\frac{\mathbf p\cdot\hat{\mathbf r}}{r^2}\) (pregunta 14) · \(\E=-\nabla V\) (pregunta 2) · gradiente en esféricas \(\nabla V=\frac{\partial V}{\partial r}\hat{\mathbf r}+\frac1r\frac{\partial V}{\partial\theta}\hat{\boldsymbol\theta}+\frac{1}{r\sin\theta}\frac{\partial V}{\partial\phi}\hat{\boldsymbol\phi}\).</div>
+
+<div class="step"><span class="n">1</span>
+<p><b>Elegir ejes.</b> Dipolo «puro» en el origen, apuntando en \(\hat{\mathbf z}\): \(\mathbf p=p\,\hat{\mathbf z}\). Entonces \(\mathbf p\cdot\hat{\mathbf r}=p\cos\theta\) y</p>
+$$V_{\text{dip}}(r,\theta) = \frac{p\cos\theta}{4\pi\eo r^2} .$$
+<div class="box why">Siempre podemos girar los ejes para que \(\mathbf p\) quede sobre \(z\). Al final lo escribimos sin ejes.</div>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Componentes de \(\E=-\nabla V\):</b></p>
+$$E_r = -\frac{\partial V}{\partial r} = -\frac{p\cos\theta}{4\pi\eo}\cdot\left(-\frac{2}{r^3}\right) = \frac{2p\cos\theta}{4\pi\eo r^3},$$
+$$E_\theta = -\frac1r\frac{\partial V}{\partial\theta} = -\frac1r\cdot\frac{p\,(-\sin\theta)}{4\pi\eo r^2} = \frac{p\sin\theta}{4\pi\eo r^3},$$
+$$E_\phi = -\frac{1}{r\sin\theta}\frac{\partial V}{\partial\phi} = 0 .$$
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Resultado en esféricas:</b></p>
+$$\boxed{\E_{\text{dip}}(r,\theta) = \frac{p}{4\pi\eo r^3}\left(2\cos\theta\,\hat{\mathbf r} + \sin\theta\,\hat{\boldsymbol\theta}\right)}$$
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Forma sin coordenadas.</b> Descomponemos \(\hat{\mathbf z}\) en la base esférica: \(\hat{\mathbf z}=\cos\theta\,\hat{\mathbf r}-\sin\theta\,\hat{\boldsymbol\theta}\), así que \(\mathbf p=p\cos\theta\,\hat{\mathbf r}-p\sin\theta\,\hat{\boldsymbol\theta}\). Entonces</p>
+$$3(\mathbf p\cdot\hat{\mathbf r})\hat{\mathbf r}-\mathbf p = 3p\cos\theta\,\hat{\mathbf r} - p\cos\theta\,\hat{\mathbf r} + p\sin\theta\,\hat{\boldsymbol\theta} = p\left(2\cos\theta\,\hat{\mathbf r}+\sin\theta\,\hat{\boldsymbol\theta}\right),$$
+<p>que es justo el paréntesis del paso 3:</p>
+$$\boxed{\E_{\text{dip}}(\r) = \frac{1}{4\pi\eo r^3}\left[3(\mathbf p\cdot\hat{\mathbf r})\hat{\mathbf r}-\mathbf p\right]}$$
+</div>
+
+<div class="box why"><b>Comprobación rápida.</b> Sobre el eje del dipolo (\(\theta=0\)): \(\E=\frac{2p}{4\pi\eo r^3}\hat{\mathbf r}\), paralelo a \(\mathbf p\). En el plano ecuatorial (\(\theta=\pi/2\)): \(\E=\frac{p}{4\pi\eo r^3}\hat{\boldsymbol\theta}=-\frac{\mathbf p}{4\pi\eo r^3}\), antiparalelo a \(\mathbf p\) y la mitad de intenso. Coincide con el dibujo de las líneas de campo.</div>
+
+<div class="box warn">El campo del dipolo cae como \(1/r^3\) (una potencia más que el potencial, porque el gradiente agrega un \(1/r\)). Para un dipolo <b>físico</b> (\(\pm q\) separadas \(d\)) es solo una aproximación válida para \(r\gg d\); cerca de las cargas el campo es otro.</div>
+
+<div class="box key">\(V=\frac{p\cos\theta}{4\pi\eo r^2}\) ⇒ derivar en \(r\) da el factor \(2\cos\theta\), derivar en \(\theta\) da \(\sin\theta\) ⇒ \(\E=\frac{p}{4\pi\eo r^3}(2\cos\theta\,\hat{\mathbf r}+\sin\theta\,\hat{\boldsymbol\theta})=\frac{3(\mathbf p\cdot\hat{\mathbf r})\hat{\mathbf r}-\mathbf p}{4\pi\eo r^3}\).</div>
+
+<p class="libro">Griffiths: §3.4.4 «The Electric Field of a Dipole», pág. 153–154 (PDF 170–171), ec. 3.102–3.103 · forma sin coordenadas: Problema 3.33 (ec. 3.104).</p>
+
+<!-- ===================================================== -->
+<h2 id="q16">16 · Fuerza y torque sobre un dipolo eléctrico <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Deduzca la fuerza y torque electrostáticos sobre un dipolo eléctrico.</div>
+
+<div class="box pre">\(\F=q\E\) · torque \(\mathbf N=\r\times\F\) · \(\mathbf p=q\mathbf d\) (pregunta 14) · desarrollo de Taylor a primer orden: \(f(\r+\mathbf d)\approx f(\r)+\mathbf d\cdot\nabla f\).</div>
+
+<p><b>Modelo.</b> Un dipolo físico: carga \(+q\) en \(\r_+\) y \(-q\) en \(\r_-\), con \(\mathbf d=\r_+-\r_-\) y \(\mathbf p=q\mathbf d\). Al final hacemos \(d\to0\) con \(p\) fijo (dipolo «puro»).</p>
+
+<h3>Campo uniforme</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Fuerza neta nula.</b> Sobre \(+q\): \(\F_+=q\E\). Sobre \(-q\): \(\F_-=-q\E\). Como \(\E\) es el mismo en los dos lugares:</p>
+$$\F = \F_++\F_- = q\E - q\E = 0 .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Torque respecto del centro del dipolo.</b> Desde el centro, \(+q\) está en \(\mathbf d/2\) y \(-q\) en \(-\mathbf d/2\):</p>
+$$\mathbf N = \left(\frac{\mathbf d}{2}\right)\times(q\E) + \left(-\frac{\mathbf d}{2}\right)\times(-q\E) = q\,\mathbf d\times\E .$$
+$$\boxed{\mathbf N = \mathbf p\times\E}$$
+<div class="box why">Las dos fuerzas son iguales y opuestas pero <b>no están sobre la misma recta</b>: forman un par, que no traslada pero sí hace girar. Como la fuerza neta es cero, el torque es el mismo respecto de cualquier punto.</div>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Hacia dónde gira.</b> \(|\mathbf N|=pE\sin\theta\), con \(\theta\) el ángulo entre \(\mathbf p\) y \(\E\). El torque tiende a <b>alinear \(\mathbf p\) con \(\E\)</b>: se anula cuando son paralelos (equilibrio estable) o antiparalelos (inestable). Por eso las moléculas polares tienden a orientarse con el campo.</p>
+</div>
+
+<h3>Campo no uniforme</h3>
+
+<div class="step"><span class="n">4</span>
+<p><b>Ahora la fuerza no se cancela:</b></p>
+$$\F = q\E(\r_+) - q\E(\r_-) = q\,\Delta\E ,$$
+<p>donde \(\Delta\E\) es la diferencia del campo entre los dos extremos.</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Taylor a primer orden.</b> Para cada componente, como \(\r_+=\r_-+\mathbf d\) con \(\mathbf d\) chico:</p>
+$$\Delta E_x = E_x(\r_-+\mathbf d)-E_x(\r_-) \approx \mathbf d\cdot\nabla E_x ,$$
+<p>y lo mismo con \(E_y\), \(E_z\). Juntando: \(\Delta\E=(\mathbf d\cdot\nabla)\E\). Multiplicando por \(q\) y usando \(q\mathbf d=\mathbf p\):</p>
+$$\boxed{\F = (\mathbf p\cdot\nabla)\E}$$
+<div class="box why">\((\mathbf p\cdot\nabla)\E\) significa «la derivada de \(\E\) en la dirección de \(\mathbf p\), multiplicada por \(p\)»: cuánto cambia el campo de un extremo al otro del dipolo. Si \(\E\) es uniforme, todas sus derivadas son cero y volvemos a \(\F=0\).</div>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Torque en campo no uniforme.</b> Para un dipolo puro (\(d\to0\)), \(\mathbf N=\mathbf p\times\E\) sigue valiendo respecto del <b>centro del dipolo</b>. Respecto de otro punto, hay que sumar el torque de la fuerza neta: \(\mathbf N=\mathbf p\times\E+\r\times\F\).</p>
+</div>
+
+<details><summary>Con energía (otra forma de verlo)</summary>
+<p>La energía de un dipolo en un campo externo es \(U=qV(\r_+)-qV(\r_-)\approx q\,\mathbf d\cdot\nabla V=-\mathbf p\cdot\E\). Es mínima cuando \(\mathbf p\parallel\E\), y por eso el torque alinea. Para \(\mathbf p\) constante, \(\F=-\nabla U=\nabla(\mathbf p\cdot\E)\), que coincide con \((\mathbf p\cdot\nabla)\E\) porque \(\nabla\times\E=0\). Griffiths recomienda usar \((\mathbf p\cdot\nabla)\E\), porque en materiales \(\mathbf p\) puede depender de la posición y la otra forma la derivaría por error.</p>
+</details>
+
+<div class="box key">Campo uniforme: fuerzas iguales y opuestas ⇒ \(\F=0\), pero forman un par ⇒ \(\mathbf N=\mathbf p\times\E\) (alinea \(\mathbf p\) con \(\E\)). Campo no uniforme: los extremos ven campos distintos ⇒ \(\F=q\,\Delta\E=(\mathbf p\cdot\nabla)\E\).</div>
+
+<p class="libro">Griffiths: §4.1.3 «Alignment of Polar Molecules», pág. 163–165 (PDF 180–182), ec. 4.4–4.5 · energía: Problema 4.7 (ec. 4.6).</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 17 a 19 (polarización y cargas ligadas, desplazamiento D, dieléctricos lineales). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
