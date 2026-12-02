@@ -135,9 +135,9 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><a href="#q23">Ecuación de continuidad ⇔ conservación de la carga.</a><span class="tag ok">lista</span></li>
   <li><a href="#q24">Corriente estacionaria; ley de Biot-Savart.</a><span class="tag ok">lista</span></li>
   <li><a href="#q25">A partir de Biot-Savart, ley de Ampère (integral y diferencial).</a><span class="tag ok">lista</span></li>
-  <li class="todo">A partir de Biot-Savart, \(\nabla\cdot\B=0\).<span class="tag no">pendiente</span></li>
-  <li class="todo">Potencial vector; ambigüedad (gauge); ecuación de Poisson para \(\mathbf A\).<span class="tag no">pendiente</span></li>
-  <li class="todo">Condiciones de borde magnetostáticas con corriente superficial.<span class="tag no">pendiente</span></li>
+  <li><a href="#q26">A partir de Biot-Savart, \(\nabla\cdot\B=0\).</a><span class="tag ok">lista</span></li>
+  <li><a href="#q27">Potencial vector; ambigüedad (gauge); ecuación de Poisson para \(\mathbf A\).</a><span class="tag ok">lista</span></li>
+  <li><a href="#q28">Condiciones de borde magnetostáticas con corriente superficial.</a><span class="tag ok">lista</span></li>
   <li class="todo">Expansión multipolar de \(\mathbf A\) de una espira; monopolo nulo; término dipolar.<span class="tag no">pendiente</span></li>
   <li class="todo">Campo magnético del dipolo a partir de \(\mathbf A\).<span class="tag no">pendiente</span></li>
   <li class="todo">Torque sobre un dipolo magnético; cuándo hay fuerza neta.<span class="tag no">pendiente</span></li>
@@ -1684,7 +1684,156 @@ $$\boxed{\oint\B\cdot\dl = \mu_0\,I_{\text{enc}}}$$
 
 <p class="libro">Griffiths: §5.3.2 «The Divergence and Curl of B», pág. 222–224 (PDF 239–241), ec. 5.45 y 5.49–5.53 · forma integral: ec. 5.42–5.44, pág. 222, y §5.3.3 · regla del producto: «product rule 8», cap. 1.</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 26 a 28 (divergencia de B, potencial vector y gauge, condiciones de borde magnetostáticas). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q26">26 · A partir de Biot-Savart, \(\nabla\cdot\B=0\) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Demuestre, a partir de la ley de Biot-Savart, que el campo magnético tiene divergencia cero.</div>
+
+<div class="box pre">Biot-Savart volumétrica (pregunta 24) · H1, H7 · rotor de un gradiente = 0 · regla del producto \(\nabla\cdot(\mathbf A\times\mathbf C)=\mathbf C\cdot(\nabla\times\mathbf A)-\mathbf A\cdot(\nabla\times\mathbf C)\).</div>
+
+<div class="step"><span class="n">1</span>
+<p><b>Divergencia de Biot-Savart.</b> \(\nabla\) deriva respecto de \(\r\) y entra a la integral sobre \(\rp\):</p>
+$$\nabla\cdot\B = \frac{\mu_0}{4\pi}\int\nabla\cdot\left(\mathbf J(\rp)\times\frac{\srh}{\srm^2}\right)d\tau' .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Regla del producto</b> con \(\mathbf A=\mathbf J\) y \(\mathbf C=\srh/\srm^2\):</p>
+$$\nabla\cdot\left(\mathbf J\times\frac{\srh}{\srm^2}\right) = \frac{\srh}{\srm^2}\cdot(\nabla\times\mathbf J) - \mathbf J\cdot\left(\nabla\times\frac{\srh}{\srm^2}\right).$$
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Los dos términos son cero.</b></p>
+<ul>
+  <li>\(\nabla\times\mathbf J=0\): \(\mathbf J\) depende de \(\rp\), no de \(\r\), y \(\nabla\) deriva respecto de \(\r\).</li>
+  <li>\(\nabla\times(\srh/\srm^2)=0\): por H7, \(\srh/\srm^2=-\nabla(1/\srm)\), y el rotor de un gradiente es siempre cero. (Es el mismo hecho que da \(\nabla\times\E=0\) en la pregunta 2.)</li>
+</ul>
+$$\boxed{\nabla\cdot\B = 0}$$
+</div>
+
+<details><summary>Otra forma (y puente con la pregunta 27)</summary>
+<p>Por la regla del producto \(\nabla\times(f\mathbf J)=f\,\nabla\times\mathbf J-\mathbf J\times\nabla f\) con \(f=1/\srm\) y \(\nabla\times\mathbf J=0\):</p>
+$$\nabla\times\frac{\mathbf J(\rp)}{\srm} = -\mathbf J\times\nabla\frac1\srm = \mathbf J\times\frac{\srh}{\srm^2}.$$
+<p>Entonces Biot-Savart se puede escribir como \(\B=\nabla\times\left[\frac{\mu_0}{4\pi}\int\frac{\mathbf J(\rp)}{\srm}d\tau'\right]\). \(\B\) es un rotor, y la divergencia de un rotor es siempre cero.</p>
+</details>
+
+<div class="box why">Interpretación: no hay «cargas magnéticas» (monopolos). Las líneas de \(\B\) no empiezan ni terminan en ningún lado: se cierran. El flujo de \(\B\) por cualquier superficie cerrada es cero: \(\oint\B\cdot\da=0\).</div>
+
+<div class="box key">\(\nabla\cdot(\mathbf J\times\srh/\srm^2)\) tiene un término con \(\nabla\times\mathbf J\) (cero, \(\mathbf J\) no depende de \(\r\)) y otro con \(\nabla\times(\srh/\srm^2)\) (cero, es rotor de un gradiente).</div>
+
+<p class="libro">Griffiths: §5.3.2 «The Divergence and Curl of B», pág. 222–223 (PDF 239–240), ec. 5.46–5.48 (usa «product rule 6» y el Problema 1.62).</p>
+
+<!-- ===================================================== -->
+<h2 id="q27">27 · Potencial vector; ambigüedad (gauge); ecuación de Poisson para \(\mathbf A\) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Demuestre que el resultado anterior implica la existencia de un potencial vector magnético. Discuta las ambigüedades que existen en la definición de este potencial vector. Muestre que esta ambigüedad se puede aprovechar para definir un potencial vector que satisface una ecuación de Poisson. Escríbala.</div>
+
+<div class="box pre">\(\nabla\cdot\B=0\) (pregunta 26) · Ampère \(\nabla\times\B=\mu_0\mathbf J\) (pregunta 25) · Poisson y su solución (pregunta 3) · identidad \(\nabla\times(\nabla\times\mathbf A)=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A\).</div>
+
+<h3>Existencia</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>El teorema.</b> Todo campo con divergencia cero es el rotor de algún campo vectorial. Como \(\nabla\cdot\B=0\), existe \(\mathbf A\) con</p>
+$$\boxed{\B = \nabla\times\mathbf A}$$
+<p>Es el análogo de «rotor cero ⇒ es un gradiente» que nos dio \(V\) en la pregunta 2.</p>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Demostración constructiva</b> (para \(\F\) cualquiera con \(\nabla\cdot\F=0\); Griffiths, Prob. 5.30). Proponemos</p>
+$$A_x=0,\qquad A_y=\int_0^xF_z(x',y,z)\,dx',\qquad A_z=\int_0^yF_x(0,y',z)\,dy'-\int_0^xF_y(x',y,z)\,dx' .$$
+<p>Verificamos \(\nabla\times\mathbf A=\F\) componente por componente:</p>
+<ul>
+  <li>\((\nabla\times\mathbf A)_z=\partial_xA_y-\partial_yA_x=F_z\). ✓</li>
+  <li>\((\nabla\times\mathbf A)_y=\partial_zA_x-\partial_xA_z=0-(0-F_y)=F_y\) (el primer término de \(A_z\) no depende de \(x\)). ✓</li>
+  <li>\((\nabla\times\mathbf A)_x=\partial_yA_z-\partial_zA_y=F_x(0,y,z)-\int_0^x\left(\partial_yF_y+\partial_zF_z\right)dx'\). Como \(\nabla\cdot\F=0\), \(\partial_yF_y+\partial_zF_z=-\partial_xF_x\), y la integral da \(-[F_x(x,y,z)-F_x(0,y,z)]\). Queda \(F_x(x,y,z)\). ✓</li>
+</ul>
+<div class="box why">Acá es exactamente donde se usa \(\nabla\cdot\F=0\): sin eso, la componente \(x\) no cierra.</div>
+<p>Para \(\B\) de Biot-Savart hay además una fórmula directa (pregunta 26, desplegable): \(\mathbf A=\frac{\mu_0}{4\pi}\int\frac{\mathbf J}{\srm}d\tau'\).</p>
+</div>
+
+<h3>Ambigüedad (libertad de gauge)</h3>
+
+<div class="step"><span class="n">3</span>
+<p><b>\(\mathbf A\) no es único.</b> Si a \(\mathbf A\) le sumamos el gradiente de cualquier función escalar \(\lambda\),</p>
+$$\mathbf A' = \mathbf A + \nabla\lambda \quad\Longrightarrow\quad \nabla\times\mathbf A' = \nabla\times\mathbf A + \underbrace{\nabla\times\nabla\lambda}_{0} = \B .$$
+<p>Da el mismo campo. Es el análogo de sumarle una constante a \(V\) (que no cambia \(\E\)). \(\B=\nabla\times\mathbf A\) fija el rotor de \(\mathbf A\), pero no dice nada de su divergencia: la podemos elegir.</p>
+<div class="box why">Y no hay más ambigüedad que esa: si \(\nabla\times\mathbf A=\nabla\times\mathbf A'\), la diferencia tiene rotor cero, así que es un gradiente (como en la pregunta 2).</div>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Aprovecharla: gauge de Coulomb, \(\nabla\cdot\mathbf A=0\).</b> Supongamos que tenemos un \(\mathbf A_0\) con \(\nabla\cdot\mathbf A_0\neq0\). Tomamos \(\mathbf A=\mathbf A_0+\nabla\lambda\). Su divergencia es</p>
+$$\nabla\cdot\mathbf A = \nabla\cdot\mathbf A_0 + \nabla^2\lambda .$$
+<p>Queremos que sea cero, o sea \(\nabla^2\lambda=-\nabla\cdot\mathbf A_0\). Esto es una <b>ecuación de Poisson</b> para \(\lambda\) (con \(\nabla\cdot\mathbf A_0\) en el lugar de \(\rho/\eo\)), y sabemos resolverla (pregunta 3): si \(\nabla\cdot\mathbf A_0\to0\) en el infinito,</p>
+$$\lambda = \frac{1}{4\pi}\int\frac{\nabla'\cdot\mathbf A_0}{\srm}\,d\tau' .$$
+<p>Así que siempre se puede elegir \(\nabla\cdot\mathbf A=0\).</p>
+</div>
+
+<h3>Ecuación de Poisson para \(\mathbf A\)</h3>
+
+<div class="step"><span class="n">5</span>
+<p><b>Ampère en términos de \(\mathbf A\).</b> Con la identidad del rotor del rotor:</p>
+$$\nabla\times\B = \nabla\times(\nabla\times\mathbf A) = \nabla(\nabla\cdot\mathbf A) - \nabla^2\mathbf A = \mu_0\mathbf J .$$
+<p>Con \(\nabla\cdot\mathbf A=0\), el primer término se va:</p>
+$$\boxed{\nabla^2\mathbf A = -\mu_0\mathbf J}$$
+<p>Son <b>tres ecuaciones de Poisson</b>, una por componente cartesiana: \(\nabla^2A_x=-\mu_0J_x\), etc.</p>
+<div class="box warn">Solo en <b>cartesianas</b> el laplaciano de un vector se hace componente por componente. En esféricas o cilíndricas los versores dependen de la posición y \(\nabla^2A_r\neq-\mu_0J_r\).</div>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Solución.</b> Cada componente es como Poisson de electrostática con \(\rho/\eo\to\mu_0J_i\). Si \(\mathbf J\to0\) en el infinito, copiando la solución de la pregunta 3 (\(\frac{1}{4\pi\eo}\to\frac{\mu_0}{4\pi}\)):</p>
+$$\boxed{\mathbf A(\r) = \frac{\mu_0}{4\pi}\int\frac{\mathbf J(\rp)}{\srm}\,d\tau'}$$
+<p>(Coincide con la fórmula de la pregunta 26. Para corrientes estacionarias cumple \(\nabla\cdot\mathbf A=0\), como debe.) Para cables y superficies: \(\mathbf A=\frac{\mu_0}{4\pi}\int\frac{\mathbf I}{\srm}dl'\) y \(\frac{\mu_0}{4\pi}\int\frac{\mathbf K}{\srm}da'\).</p>
+</div>
+
+<div class="box key">\(\nabla\cdot\B=0\) ⇒ \(\B=\nabla\times\mathbf A\). \(\mathbf A\) está definido a menos de \(\nabla\lambda\); eligiendo \(\lambda\) (resolviendo un Poisson) se logra \(\nabla\cdot\mathbf A=0\). Entonces Ampère da \(\nabla^2\mathbf A=-\mu_0\mathbf J\), con solución \(\mathbf A=\frac{\mu_0}{4\pi}\int\frac{\mathbf J}{\srm}d\tau'\).</div>
+
+<p class="libro">Griffiths: §5.4.1 «The Vector Potential», pág. 234–236 (PDF 251–253), ec. 5.59–5.64 · teorema 2 de §1.6.2 y Problema 5.30 (construcción explícita de \(\mathbf A\)).</p>
+
+<!-- ===================================================== -->
+<h2 id="q28">28 · Condiciones de borde magnetostáticas con corriente superficial <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Explique las condiciones de borde que satisfacen los campos magnetostáticos sobre una superficie con densidad de corriente superficial.</div>
+
+<div class="box pre">\(\oint\B\cdot\da=0\) (pregunta 26) · \(\oint\B\cdot\dl=\mu_0I_{\text{enc}}\) (pregunta 25) · \(\mathbf K\) (pregunta 21) · cajita y lazo de la pregunta 4.</div>
+
+<p><b>Planteo.</b> Superficie con corriente superficial \(\mathbf K\); \(\hat{\mathbf n}\) normal de abajo hacia arriba. Para fijar ideas: \(\hat{\mathbf n}=\hat{\mathbf z}\) y \(\mathbf K=K\hat{\mathbf x}\) (siempre se pueden elegir así los ejes en un punto). Es la misma idea que en electrostática, pero ahora el que salta es el campo <b>tangencial</b>.</p>
+
+<div class="step"><span class="n">1</span>
+<p><b>Componente normal: cajita.</b> Aplicamos \(\oint\B\cdot\da=0\) a una cajita chata (tapas de área \(A\), altura \(\to0\)) que atraviesa la superficie. Los costados no aportan:</p>
+$$B^\perp_{\text{arriba}}A - B^\perp_{\text{abajo}}A = 0 \quad\Longrightarrow\quad \boxed{B^\perp_{\text{arriba}} = B^\perp_{\text{abajo}}}$$
+<div class="box why">No hay «carga magnética» que haga saltar el flujo: la componente normal de \(\B\) siempre es continua.</div>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Componente tangencial perpendicular a \(\mathbf K\): lazo.</b> Rectángulo en el plano \(yz\) (perpendicular a \(\mathbf K\)), con lados de largo \(\ell\) a lo largo de \(y\), justo arriba y justo abajo, y lados cortos \(\to0\). Tomamos \(d\mathbf a\) en \(+\hat{\mathbf x}\) (en el sentido de \(\mathbf K\)), así que la corriente encerrada es \(I_{\text{enc}}=K\ell\). Por la regla de la mano derecha, el lazo va en \(+\hat{\mathbf y}\) por abajo y en \(-\hat{\mathbf y}\) por arriba:</p>
+$$\oint\B\cdot\dl = B_y^{\text{abajo}}\ell - B_y^{\text{arriba}}\ell = \mu_0K\ell
+\quad\Longrightarrow\quad
+B_y^{\text{arriba}} - B_y^{\text{abajo}} = -\mu_0K .$$
+<p>La componente paralela a la superficie y <b>perpendicular a la corriente</b> salta \(\mu_0K\).</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Componente tangencial paralela a \(\mathbf K\).</b> Un lazo igual pero en el plano \(xz\) (paralelo a la corriente) no encierra corriente: \(I_{\text{enc}}=0\). Entonces</p>
+$$B_x^{\text{arriba}} = B_x^{\text{abajo}} .$$
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Todo junto.</b> Con \(\mathbf K=K\hat{\mathbf x}\) y \(\hat{\mathbf n}=\hat{\mathbf z}\): \(\mathbf K\times\hat{\mathbf n}=K\,\hat{\mathbf x}\times\hat{\mathbf z}=-K\hat{\mathbf y}\). Los pasos 1–3 dicen que la diferencia solo tiene componente \(y\), igual a \(-\mu_0K\). O sea:</p>
+$$\boxed{\B_{\text{arriba}} - \B_{\text{abajo}} = \mu_0\,(\mathbf K\times\hat{\mathbf n})}$$
+<div class="box why"><b>Comprobación</b> con un plano infinito con \(\mathbf K=K\hat{\mathbf x}\): el campo es \(-\frac{\mu_0K}{2}\hat{\mathbf y}\) arriba y \(+\frac{\mu_0K}{2}\hat{\mathbf y}\) abajo. La diferencia es \(-\mu_0K\hat{\mathbf y}=\mu_0\mathbf K\times\hat{\mathbf z}\). ✓</div>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Potencial vector</b> (con \(\nabla\cdot\mathbf A=0\)). \(\mathbf A\) es <b>continuo</b>: la componente normal por \(\nabla\cdot\mathbf A=0\) (cajita) y la tangencial porque \(\oint\mathbf A\cdot\dl=\int\B\cdot\da\to0\) para un lazo de alto cero. Lo que salta es su derivada normal:</p>
+$$\mathbf A_{\text{arriba}} = \mathbf A_{\text{abajo}}, \qquad \frac{\partial\mathbf A_{\text{arriba}}}{\partial n}-\frac{\partial\mathbf A_{\text{abajo}}}{\partial n} = -\mu_0\mathbf K .$$
+</div>
+
+<div class="box why"><b>Comparación con electrostática:</b> allá \(E^\perp\) salta \(\sigma/\eo\) y \(\E^\parallel\) es continuo; acá \(B^\perp\) es continuo y \(\B^\parallel\) salta \(\mu_0K\). Es porque las fuentes de \(\E\) entran en la divergencia (Gauss) y las de \(\B\) en el rotor (Ampère).</div>
+
+<div class="box key">Cajita + \(\oint\B\cdot d\mathbf a=0\) ⇒ \(B^\perp\) continuo. Lazo + Ampère ⇒ la parte tangencial perpendicular a \(\mathbf K\) salta \(\mu_0K\). Resumen: \(\B_{\text{arriba}}-\B_{\text{abajo}}=\mu_0\mathbf K\times\hat{\mathbf n}\).</div>
+
+<p class="libro">Griffiths: §5.4.2 «Summary; Magnetostatic Boundary Conditions», pág. 240–242 (PDF 257–259), ec. 5.72–5.76 · plano infinito: Ejemplo 5.8.</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 29 a 31 (multipolos magnéticos, campo del dipolo magnético, torque y fuerza sobre un dipolo magnético). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
