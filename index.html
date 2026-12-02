@@ -132,9 +132,9 @@ document.addEventListener("DOMContentLoaded", function () {
 <ol start="21">
   <li><a href="#q21">Corriente; densidades superficial y volumétrica; cómo se relacionan.</a><span class="tag ok">lista</span></li>
   <li><a href="#q22">Fuerza magnética sobre corrientes lineales, superficiales y volumétricas.</a><span class="tag ok">lista</span></li>
-  <li class="todo">Ecuación de continuidad ⇔ conservación de la carga.<span class="tag no">pendiente</span></li>
-  <li class="todo">Corriente estacionaria; ley de Biot-Savart.<span class="tag no">pendiente</span></li>
-  <li class="todo">A partir de Biot-Savart, ley de Ampère (integral y diferencial).<span class="tag no">pendiente</span></li>
+  <li><a href="#q23">Ecuación de continuidad ⇔ conservación de la carga.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q24">Corriente estacionaria; ley de Biot-Savart.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q25">A partir de Biot-Savart, ley de Ampère (integral y diferencial).</a><span class="tag ok">lista</span></li>
   <li class="todo">A partir de Biot-Savart, \(\nabla\cdot\B=0\).<span class="tag no">pendiente</span></li>
   <li class="todo">Potencial vector; ambigüedad (gauge); ecuación de Poisson para \(\mathbf A\).<span class="tag no">pendiente</span></li>
   <li class="todo">Condiciones de borde magnetostáticas con corriente superficial.<span class="tag no">pendiente</span></li>
@@ -1540,7 +1540,151 @@ $$\boxed{\F_{\text{mag}} = \int(\mathbf J\times\B)\,d\tau}$$
 
 <p class="libro">Griffiths: §5.1.3 «Currents», pág. 209 (PDF 226), ec. 5.15–5.17 (lineal) · pág. 211–212 (PDF 228–229), ec. 5.24 (superficial, con la advertencia del promedio) y 5.27 (volumétrica) · Ejemplo 5.3.</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 23 a 25 (ecuación de continuidad, corriente estacionaria y Biot-Savart, ley de Ampère). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q23">23 · Ecuación de continuidad ⇔ conservación de la carga <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Escriba la ecuación de continuidad que relaciona la densidad volumétrica de corriente con la densidad volumétrica de carga. Muestre que esta ecuación implica la conservación de la carga, y viceversa.</div>
+
+<div class="box pre">\(I=\int_S\mathbf J\cdot\da\) (pregunta 21) · H2 (divergencia) · H9.</div>
+
+<h3>La ecuación</h3>
+$$\boxed{\nabla\cdot\mathbf J = -\frac{\partial\rho}{\partial t}}$$
+
+<h3>Conservación ⇒ continuidad</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Qué significa conservación (local).</b> Tomamos un volumen fijo \(\mathcal V\) con borde \(S\). La carga adentro es \(Q_{\mathcal V}(t)=\int_{\mathcal V}\rho\,d\tau\). Si la carga se conserva (no se crea ni se destruye), la única forma de que \(Q_{\mathcal V}\) cambie es que entre o salga carga <b>a través de \(S\)</b>.</p>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Lo que sale por el borde.</b> La carga por unidad de tiempo que sale de \(\mathcal V\) es la corriente que atraviesa \(S\) hacia afuera: \(\oint_S\mathbf J\cdot\da\) (con \(d\mathbf a\) hacia afuera). Lo que sale es lo que se pierde adentro:</p>
+$$\oint_S\mathbf J\cdot\da = -\frac{d}{dt}\int_{\mathcal V}\rho\,d\tau = -\int_{\mathcal V}\frac{\partial\rho}{\partial t}\,d\tau .$$
+<div class="box why">El signo menos: si sale carga (flujo positivo), la carga adentro disminuye. La derivada entra a la integral porque el volumen está fijo.</div>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Teorema de la divergencia</b> (H2) en el lado izquierdo:</p>
+$$\int_{\mathcal V}\left(\nabla\cdot\mathbf J + \frac{\partial\rho}{\partial t}\right)d\tau = 0 .$$
+<p>Vale para <b>todo</b> volumen \(\mathcal V\), así que por H9 el integrando es cero: \(\nabla\cdot\mathbf J=-\partial\rho/\partial t\). ∎</p>
+</div>
+
+<h3>Continuidad ⇒ conservación</h3>
+
+<div class="step"><span class="n">4</span>
+<p><b>Integrar la ecuación</b> sobre un volumen fijo cualquiera y usar H2 al revés:</p>
+$$\frac{dQ_{\mathcal V}}{dt} = \int_{\mathcal V}\frac{\partial\rho}{\partial t}\,d\tau = -\int_{\mathcal V}\nabla\cdot\mathbf J\,d\tau = -\oint_S\mathbf J\cdot\da .$$
+<p>La carga dentro de cualquier región cambia <b>solo</b> por lo que cruza su borde: eso es conservación local de la carga.</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Conservación global.</b> Si tomamos un volumen que encierra todas las cargas y corrientes (en su borde \(\mathbf J=0\)), el flujo es cero y</p>
+$$\frac{dQ_{\text{total}}}{dt} = 0 .$$
+</div>
+
+<div class="box warn">La ecuación expresa conservación <b>local</b>, que es más fuerte que la global: no permite que la carga desaparezca en un lugar y aparezca en otro lejano sin «viajar» (corriente) entre ellos.</div>
+
+<div class="box key">«Lo que sale por el borde = lo que se pierde adentro» ⇒ teorema de la divergencia ⇒ vale para todo volumen ⇒ \(\nabla\cdot\mathbf J=-\partial\rho/\partial t\). Al revés: integrar la ecuación da \(dQ_{\mathcal V}/dt=-\oint\mathbf J\cdot d\mathbf a\).</div>
+
+<p class="libro">Griffiths: §5.1.3, pág. 213–214 (PDF 230–231), ec. 5.28–5.29.</p>
+
+<!-- ===================================================== -->
+<h2 id="q24">24 · Corriente estacionaria; ley de Biot-Savart <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Explique qué es una corriente estacionaria y escriba las condiciones que debe satisfacer. Escriba la ley de Biot-Savart para el campo magnético generado por una corriente estacionaria.</div>
+
+<div class="box pre">Ecuación de continuidad (pregunta 23) · notación \(\sr=\r-\rp\) (H1) · pregunta 21.</div>
+
+<h3>Corriente estacionaria</h3>
+<div class="step"><span class="n">1</span>
+<p><b>Definición.</b> Un flujo continuo de carga que existe desde siempre, <b>sin cambiar en el tiempo</b> y <b>sin que se acumule carga en ningún lugar</b>. Así como las cargas quietas producen campos eléctricos constantes (electrostática), las corrientes estacionarias producen campos magnéticos constantes (<b>magnetostática</b>).</p>
+</div>
+<div class="step"><span class="n">2</span>
+<p><b>Condiciones.</b></p>
+<ul>
+  <li>\(\mathbf J\) no depende del tiempo: \(\partial\mathbf J/\partial t=0\).</li>
+  <li>La carga no se acumula: \(\partial\rho/\partial t=0\). Con la ecuación de continuidad (pregunta 23):</li>
+</ul>
+$$\boxed{\nabla\cdot\mathbf J = 0}$$
+<ul>
+  <li>En un cable: la corriente \(I\) es la <b>misma en todo el cable</b>. Si en un tramo entrara más de lo que sale, se acumularía carga ahí.</li>
+</ul>
+<div class="box why">\(\nabla\cdot\mathbf J=0\) dice que el flujo de \(\mathbf J\) por cualquier superficie cerrada es cero: todo lo que entra sale. Las líneas de corriente no empiezan ni terminan: se cierran.</div>
+</div>
+
+<div class="box warn">Una carga puntual en movimiento <b>no</b> es una corriente estacionaria: está acá ahora y allá después, así que \(\rho\) cambia en el tiempo. Por eso la magnetostática no puede partir de «una carga puntual» como la electrostática; trabaja directamente con distribuciones de corriente.</div>
+
+<h3>Ley de Biot-Savart</h3>
+<div class="step"><span class="n">3</span>
+<p><b>Corriente lineal</b> (cable), integrando a lo largo del cable en el sentido de la corriente:</p>
+$$\boxed{\B(\r) = \frac{\mu_0}{4\pi}\int\frac{\mathbf I\times\srh}{\srm^2}\,dl' = \frac{\mu_0 I}{4\pi}\int\frac{d\mathbf l'\times\srh}{\srm^2}}$$
+<p>\(d\mathbf l'\) es un elemento del cable (en el punto fuente \(\rp\)) y \(\srh\) va de ese elemento al punto campo \(\r\). La constante es la <b>permeabilidad del vacío</b>, \(\mu_0=4\pi\times10^{-7}\,\text{N/A}^2\). \(\B\) se mide en teslas: \(1\,\text{T}=1\,\text{N/(A·m)}\).</p>
+</div>
+<div class="step"><span class="n">4</span>
+<p><b>Superficial y volumétrica</b>, con el reemplazo \(\mathbf I\,dl\leftrightarrow\mathbf K\,da\leftrightarrow\mathbf J\,d\tau\) (pregunta 21):</p>
+$$\B(\r) = \frac{\mu_0}{4\pi}\int\frac{\mathbf K(\rp)\times\srh}{\srm^2}\,da', \qquad
+\boxed{\B(\r) = \frac{\mu_0}{4\pi}\int\frac{\mathbf J(\rp)\times\srh}{\srm^2}\,d\tau'}$$
+</div>
+
+<div class="box why">Biot-Savart es a la magnetostática lo que Coulomb es a la electrostática: el punto de partida. Las dos caen como \(1/\srm^2\). La diferencia es el producto vectorial: \(\B\) es perpendicular tanto a la corriente como a \(\srh\).</div>
+
+<div class="box key">Estacionaria = no cambia en el tiempo y no acumula carga ⇒ \(\nabla\cdot\mathbf J=0\) (en un cable, \(I\) constante). Biot-Savart: \(\B=\frac{\mu_0}{4\pi}\int\frac{\mathbf J\times\srh}{\srm^2}d\tau'\).</div>
+
+<p class="libro">Griffiths: §5.2.1 «Steady Currents», pág. 215 (PDF 232), ec. 5.31 · §5.2.2 «The Magnetic Field of a Steady Current», pág. 215–216 (PDF 232–233), ec. 5.32–5.34 · volumétrica: ec. 5.45, pág. 222 (PDF 239).</p>
+
+<!-- ===================================================== -->
+<h2 id="q25">25 · Ley de Ampère a partir de Biot-Savart (integral y diferencial) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Demuestre, a partir de la ley de Biot-Savart, la Ley de Ampère (en versión integral y diferencial).</div>
+
+<div class="box pre">Biot-Savart volumétrica (pregunta 24) · \(\nabla\cdot\mathbf J=0\) (pregunta 24) · H1, H2, H3, H5, H6 · regla del producto para el rotor de un producto vectorial (abajo).</div>
+
+<p><b>Regla del producto que vamos a usar:</b></p>
+$$\nabla\times(\mathbf A\times\mathbf C) = (\mathbf C\cdot\nabla)\mathbf A - (\mathbf A\cdot\nabla)\mathbf C + \mathbf A(\nabla\cdot\mathbf C) - \mathbf C(\nabla\cdot\mathbf A).$$
+
+<div class="step"><span class="n">1</span>
+<p><b>Rotor de Biot-Savart.</b> \(\nabla\) actúa sobre \(\r\) (el punto campo) y la integral es sobre \(\rp\), así que el rotor entra a la integral:</p>
+$$\nabla\times\B = \frac{\mu_0}{4\pi}\int\nabla\times\left(\mathbf J(\rp)\times\frac{\srh}{\srm^2}\right)d\tau' .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Desarrollar con la regla del producto</b> (\(\mathbf A=\mathbf J\), \(\mathbf C=\srh/\srm^2\)). \(\mathbf J(\rp)\) no depende de \(\r\), así que todas sus derivadas respecto de \(\r\) son cero (se van el primer y el último término):</p>
+$$\nabla\times\left(\mathbf J\times\frac{\srh}{\srm^2}\right) = \mathbf J\left(\nabla\cdot\frac{\srh}{\srm^2}\right) - (\mathbf J\cdot\nabla)\frac{\srh}{\srm^2} .$$
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Primer término: delta.</b> Por H6, \(\nabla\cdot(\srh/\srm^2)=4\pi\delta^3(\r-\rp)\), y la delta elige \(\rp=\r\) (H5):</p>
+$$\frac{\mu_0}{4\pi}\int\mathbf J(\rp)\,4\pi\,\delta^3(\r-\rp)\,d\tau' = \mu_0\,\mathbf J(\r) .$$
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Segundo término: hay que ver que integra a cero.</b> Como \(\srh/\srm^2\) depende solo de \(\r-\rp\), derivar respecto de \(\r\) es lo mismo que derivar respecto de \(\rp\) con un signo menos: \(-(\mathbf J\cdot\nabla)\frac{\srh}{\srm^2}=(\mathbf J\cdot\nabla')\frac{\srh}{\srm^2}\). Miramos la componente \(x\) y usamos la regla del producto \(\nabla'\cdot(f\mathbf J)=f\,\nabla'\cdot\mathbf J+\mathbf J\cdot\nabla'f\):</p>
+$$(\mathbf J\cdot\nabla')\frac{x-x'}{\srm^3} = \nabla'\cdot\left[\frac{x-x'}{\srm^3}\,\mathbf J\right] - \frac{x-x'}{\srm^3}\,(\nabla'\cdot\mathbf J) .$$
+<p>Para corrientes estacionarias \(\nabla'\cdot\mathbf J=0\) (pregunta 24), y el último término se va. El primero es una divergencia; por H2:</p>
+$$\int_{\mathcal V}\nabla'\cdot\left[\frac{x-x'}{\srm^3}\mathbf J\right]d\tau' = \oint_S\frac{x-x'}{\srm^3}\,\mathbf J\cdot\da' = 0 ,$$
+<p>porque el volumen \(\mathcal V\) de Biot-Savart encierra <b>toda</b> la corriente, así que en su borde \(\mathbf J=0\). Igual con \(y\) y \(z\).</p>
+<div class="box why">Pasar de \(\nabla\) a \(\nabla'\) es justamente lo que permite integrar por partes, porque la integral es sobre \(\rp\). Y acá se usa de verdad que la corriente es <b>estacionaria</b>.</div>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Forma diferencial.</b> Juntando los pasos 3 y 4:</p>
+$$\boxed{\nabla\times\B = \mu_0\,\mathbf J}$$
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Forma integral.</b> Integramos sobre una superficie \(S\) cualquiera con borde \(\partial S\) y usamos Stokes (H3):</p>
+$$\oint_{\partial S}\B\cdot\dl = \int_S(\nabla\times\B)\cdot\da = \mu_0\int_S\mathbf J\cdot\da .$$
+<p>\(\int_S\mathbf J\cdot\da\) es la corriente que atraviesa \(S\), es decir, la corriente encerrada por el lazo:</p>
+$$\boxed{\oint\B\cdot\dl = \mu_0\,I_{\text{enc}}}$$
+<div class="box why">¿Y si elijo otra superficie con el mismo borde? Da la misma corriente, porque \(\nabla\cdot\mathbf J=0\): todo lo que entra por una superficie sale por la otra. Esto deja de valer si la corriente no es estacionaria: es el problema que arregla Maxwell en la pregunta 46.</div>
+</div>
+
+<div class="box warn">El sentido del lazo y el de \(d\mathbf a\) van por la regla de la mano derecha. \(I_{\text{enc}}\) es positiva si va en el sentido de \(d\mathbf a\).</div>
+
+<div class="box key">Rotor de Biot-Savart: \(\mathbf J\,\nabla\cdot(\srh/\srm^2)=4\pi\mathbf J\delta^3\) da \(\mu_0\mathbf J\); el otro término es una divergencia (gracias a \(\nabla\cdot\mathbf J=0\)) que se anula en el borde. Stokes da \(\oint\B\cdot d\mathbf l=\mu_0I_{\text{enc}}\).</div>
+
+<p class="libro">Griffiths: §5.3.2 «The Divergence and Curl of B», pág. 222–224 (PDF 239–241), ec. 5.45 y 5.49–5.53 · forma integral: ec. 5.42–5.44, pág. 222, y §5.3.3 · regla del producto: «product rule 8», cap. 1.</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 26 a 28 (divergencia de B, potencial vector y gauge, condiciones de borde magnetostáticas). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
