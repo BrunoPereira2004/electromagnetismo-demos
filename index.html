@@ -105,12 +105,12 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><a href="#q5">Trabajo para armar un conjunto de cargas: \(W=\tfrac12\sum_i q_iV(\r_i)\).</a><span class="tag ok">lista</span></li>
   <li><a href="#q6">Energía de una distribución continua: \(W=\tfrac{\eo}{2}\int E^2\,d\tau\).</a><span class="tag ok">lista</span></li>
   <li><a href="#q7">Conductor: \(\E=0\) adentro y \(\E\) normal a la superficie.</a><span class="tag ok">lista</span></li>
-  <li class="todo">Fuerza por unidad de área sobre un conductor: \(P=\tfrac{\eo}{2}E^2\).<span class="tag no">pendiente</span></li>
-  <li class="todo">Capacitor y capacitancia; \(W=\tfrac12 CV^2\).<span class="tag no">pendiente</span></li>
+  <li><a href="#q8">Fuerza por unidad de área sobre un conductor: \(P=\tfrac{\eo}{2}E^2\).</a><span class="tag ok">lista</span></li>
+  <li><a href="#q9">Capacitor y capacitancia; \(W=\tfrac12 CV^2\).</a><span class="tag ok">lista</span></li>
 </ol>
 <h3>Ecuación de Laplace</h3>
 <ol start="10">
-  <li class="todo">Teorema del valor medio; los extremos de \(V\) están en el borde.<span class="tag no">pendiente</span></li>
+  <li><a href="#q10">Teorema del valor medio; los extremos de \(V\) están en el borde.</a><span class="tag ok">lista</span></li>
   <li class="todo">Teoremas de unicidad.<span class="tag no">pendiente</span></li>
   <li class="todo">Separación de variables en cartesianas.<span class="tag no">pendiente</span></li>
   <li class="todo">Separación de variables en esféricas con simetría azimutal; solución general.<span class="tag no">pendiente</span></li>
@@ -671,7 +671,195 @@ $$\boxed{\E_{\text{afuera}} = E^\perp\,\hat{\mathbf n}}$$
 
 <p class="libro">Griffiths: §2.5.1 «Basic Properties», pág. 96–98 (PDF 113–115), propiedades (i)–(v) · condiciones de borde: §2.3.5, pág. 88–89 (PDF 105–106) · campo justo afuera: §2.5.3, ec. 2.48.</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 8 a 10 (fuerza sobre un conductor, capacitores, valor medio de Laplace). <a href="#indice">â†‘ volver al Ã­ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q8">8 · Fuerza por unidad de área sobre un conductor: \(P=\tfrac{\eo}{2}E^2\) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Calcule la fuerza electrostática por unidad de área sobre la superficie de un conductor. Muestre que puede escribirse como \(P=\frac{\eo}{2}E^2\).</div>
+
+<div class="box pre">Condiciones de borde (pregunta 4) · conductores: \(\E=0\) adentro y \(\E=\frac{\sigma}{\eo}\hat{\mathbf n}\) justo afuera (pregunta 7) · campo de un plano infinito: \(\frac{\sigma}{2\eo}\) a cada lado, apuntando hacia afuera del plano.</div>
+
+<h3>El problema</h3>
+<p>Una carga superficial \(\sigma\) en un campo \(\E\) siente una fuerza por unidad de área \(\mathbf f=\sigma\E\). Pero en la superficie \(\E\) es <b>discontinuo</b> (pregunta 4): ¿usamos \(\E_{\text{arriba}}\), \(\E_{\text{abajo}}\) o algo intermedio? La respuesta es el <b>promedio</b>. Primero mostramos eso para una superficie cargada cualquiera y después lo aplicamos al conductor.</p>
+
+<div class="step"><span class="n">1</span>
+<p><b>Separar el campo en dos partes.</b> Miramos un parchecito muy chico de la superficie, tan chico que es plano y con \(\sigma\) constante. El campo en ese lugar es</p>
+$$\E = \E_{\text{parche}} + \E_{\text{resto}},$$
+<p>donde \(\E_{\text{resto}}\) es el campo de todas las demás cargas (el resto de la superficie y cualquier fuente externa).</p>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>El parche no se empuja a sí mismo.</b> Ningún objeto puede ejercer una fuerza neta sobre sí mismo (tercera ley de Newton: las fuerzas internas se cancelan de a pares). Entonces la fuerza sobre el parche es solo</p>
+$$\mathbf f = \sigma\,\E_{\text{resto}} .$$
+<p>Y \(\E_{\text{resto}}\) es <b>continuo</b> en el parche: si sacáramos el parche, en el «agujero» el campo de las demás cargas sería perfectamente suave.</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Todo el salto viene del parche.</b> Visto de muy cerca, el parche parece un plano infinito, que produce \(\frac{\sigma}{2\eo}\) a cada lado, apuntando hacia afuera del plano:</p>
+$$\E_{\text{arriba}} = \E_{\text{resto}} + \frac{\sigma}{2\eo}\hat{\mathbf n}, \qquad
+\E_{\text{abajo}} = \E_{\text{resto}} - \frac{\sigma}{2\eo}\hat{\mathbf n}.$$
+<p>(La diferencia da \(\frac{\sigma}{\eo}\hat{\mathbf n}\), como debe ser por la pregunta 4.) Sumando las dos ecuaciones, los términos del parche se cancelan:</p>
+$$\E_{\text{resto}} = \tfrac12\left(\E_{\text{arriba}}+\E_{\text{abajo}}\right) \equiv \E_{\text{promedio}} .$$
+$$\boxed{\mathbf f = \sigma\,\E_{\text{promedio}} = \frac{\sigma}{2}\left(\E_{\text{arriba}}+\E_{\text{abajo}}\right)}$$
+<div class="box why">Promediar es simplemente una forma de sacar el aporte del propio parche, que no puede empujarse a sí mismo.</div>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Caso del conductor.</b> Adentro \(\E_{\text{abajo}}=0\); justo afuera \(\E_{\text{arriba}}=\frac{\sigma}{\eo}\hat{\mathbf n}\) (pregunta 7). El promedio es \(\frac{\sigma}{2\eo}\hat{\mathbf n}\), y</p>
+$$\mathbf f = \sigma\cdot\frac{\sigma}{2\eo}\hat{\mathbf n} = \frac{\sigma^2}{2\eo}\,\hat{\mathbf n}.$$
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>En términos del campo.</b> Justo afuera \(E=\sigma/\eo\), o sea \(\sigma=\eo E\). Reemplazando:</p>
+$$\boxed{P = \frac{\sigma^2}{2\eo} = \frac{\eo}{2}E^2}$$
+<p>donde \(E\) es el módulo del campo justo afuera de la superficie.</p>
+</div>
+
+<div class="box warn">Es una <b>presión hacia afuera</b> (\(\hat{\mathbf n}\) apunta hacia afuera del conductor) y no depende del signo de \(\sigma\), porque aparece al cuadrado. El campo siempre «tira» de la superficie del conductor hacia afuera.</div>
+
+<div class="box warn">El error típico es usar \(\mathbf f=\sigma\E_{\text{afuera}}=\frac{\sigma^2}{\eo}\): da el doble. El factor \(\tfrac12\) sale del promedio.</div>
+
+<div class="box key">La fuerza sobre una carga superficial usa el campo <i>promedio</i> de los dos lados, porque el parche no se empuja a sí mismo. En un conductor el promedio es \(\tfrac12\cdot\frac{\sigma}{\eo}\), así que \(P=\frac{\sigma^2}{2\eo}=\frac{\eo}{2}E^2\).</div>
+
+<p class="libro">Griffiths: §2.5.3 «Surface Charge and the Force on a Conductor», pág. 102–103 (PDF 119–120), ec. 2.48–2.52 · campo del plano infinito: Ejemplo 2.4, pág. 73 (PDF 90).</p>
+
+<!-- ===================================================== -->
+<h2 id="q9">9 · Capacitor y capacitancia; \(W=\tfrac12CV^2\) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Defina capacitor y capacitancia. Muestre que la energía almacenada en un capacitor puede escribirse como \(W=\frac12CV^2\).</div>
+
+<div class="box pre">Conductores equipotenciales (pregunta 7) · trabajo para mover una carga \(dW=V\,dq\) (pregunta 5, paso 1) · Coulomb lineal en la carga.</div>
+
+<h3>Definiciones</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Capacitor.</b> Dos conductores, uno con carga \(+Q\) y el otro con \(-Q\). Como cada conductor es equipotencial (pregunta 7), la diferencia de potencial entre ellos está bien definida, sin importar de qué punto de cada uno salgamos:</p>
+$$V \equiv V_+ - V_- = -\int_{(-)}^{(+)}\E\cdot\dl .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>\(V\) es proporcional a \(Q\).</b> El campo sale de Coulomb, \(\E=\frac{1}{4\pi\eo}\int\frac{\rho}{\srm^2}\srh\,d\tau'\), que es <b>lineal</b> en \(\rho\). Si multiplicamos todas las cargas por un factor, \(\rho\) se multiplica por ese factor (la carga no se reacomoda distinto, solo escala: Griffiths lo justifica con los teoremas de unicidad del capítulo 3). Entonces \(\E\propto Q\) y, como \(V\) es una integral de \(\E\), también \(V\propto Q\).</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Capacitancia</b> es la constante de proporcionalidad:</p>
+$$\boxed{C \equiv \frac{Q}{V}}$$
+<p>Depende solo de la <b>geometría</b> (tamaños, formas y separación de los conductores), no de \(Q\). Es positiva, porque \(Q\) es la carga del conductor positivo y \(V\) es el potencial del positivo menos el del negativo. Se mide en faradios: \(1\,\text{F}=1\,\text{C}/\text{V}\).</p>
+<details><summary>Ejemplo rápido: placas paralelas</summary>
+<p>Placas de área \(A\) a distancia \(d\): \(\sigma=Q/A\), el campo entre placas es \(E=\sigma/\eo\), entonces \(V=Ed=\frac{Qd}{A\eo}\) y \(C=\frac{A\eo}{d}\).</p>
+</details>
+</div>
+
+<h3>Energía almacenada</h3>
+
+<div class="step"><span class="n">4</span>
+<p><b>Cargar el capacitor de a poco.</b> Partimos del capacitor descargado y vamos pasando carga del conductor negativo al positivo. En un momento intermedio, el positivo tiene carga \(q\) (y el negativo \(-q\)), así que la diferencia de potencial es \(q/C\).</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Trabajo para pasar un poquito más de carga \(dq\).</b> Mover \(dq\) del conductor negativo al positivo, contra el campo, cuesta (pregunta 5, paso 1: \(W=Q[V(\mathbf b)-V(\mathbf a)]\)):</p>
+$$dW = \left(V_+-V_-\right)dq = \frac{q}{C}\,dq .$$
+<div class="box why">Hay que «subir» la carga positiva del potencial bajo al alto. El campo entre las placas la empuja de vuelta, así que hay que hacer trabajo.</div>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Integrar</b> desde \(q=0\) hasta la carga final \(Q\) (con \(C\) constante, porque solo depende de la geometría):</p>
+$$W = \int_0^{Q}\frac{q}{C}\,dq = \frac{Q^2}{2C} .$$
+</div>
+
+<div class="step"><span class="n">7</span>
+<p><b>Usar \(Q=CV\):</b></p>
+$$\boxed{W = \frac{Q^2}{2C} = \frac12 QV = \frac12 CV^2}$$
+<p>donde \(V\) es la diferencia de potencial final.</p>
+</div>
+
+<div class="box why"><b>Otra forma, con la pregunta 5:</b> \(W=\tfrac12\int\sigma V\,da\). En el conductor positivo \(V=V_+\) (constante) y su carga total es \(Q\); en el negativo \(V=V_-\) y su carga es \(-Q\). Entonces \(W=\tfrac12(QV_+-QV_-)=\tfrac12QV\). Da lo mismo.</div>
+
+<div class="box warn">El \(\tfrac12\) aparece porque la diferencia de potencial va creciendo de 0 a \(V\) mientras cargás: en promedio, cada pedacito de carga se movió contra \(V/2\).</div>
+
+<div class="box key">\(C=Q/V\) es geométrica porque Coulomb es lineal. Cargar el capacitor de a \(dq\) cuesta \(\frac{q}{C}dq\); integrando sale \(\frac{Q^2}{2C}=\tfrac12CV^2\).</div>
+
+<p class="libro">Griffiths: §2.5.4 «Capacitors», pág. 103–106 (PDF 120–123), ec. 2.53–2.55 · placas paralelas: Ejemplo 2.10, pág. 104–105.</p>
+
+<!-- ===================================================== -->
+<h2 id="q10">10 · Teorema del valor medio para Laplace; extremos en el borde <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Muestre que si \(V\) satisface la ecuación de Laplace, entonces su valor en un punto \(\r\) puede escribirse como el promedio de \(V\) sobre un cascarón esférico alrededor de ese punto. Muestre que esto implica que los valores extremos de \(V\) deben ocurrir en los bordes del volumen donde \(V\) satisface la ecuación de Laplace.</div>
+
+<div class="box pre">Ecuación de Laplace \(\nabla^2V=0\) (pregunta 3) · H2 (divergencia) · H10 (ángulo sólido) · potencial de carga puntual · superposición.</div>
+
+<p><b>Lo que hay que demostrar.</b> Si \(\nabla^2V=0\) en una región que contiene la esfera \(S_R\) de radio \(R\) centrada en \(\r\) (y su interior), entonces</p>
+$$V(\r) = \frac{1}{4\pi R^2}\oint_{S_R} V\,da .$$
+<p>Doy dos demostraciones. La <b>A</b> es la del libro (con cargas). La <b>B</b> es más general (solo usa \(\nabla^2V=0\)). Con una alcanza.</p>
+
+<h3>Demostración A (Griffiths): una carga afuera de la esfera</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Por qué alcanza con cargas afuera.</b> Si \(\nabla^2V=0\) dentro de la esfera, por Poisson (\(\nabla^2V=-\rho/\eo\)) no hay carga adentro. Todas las cargas que producen \(V\) están afuera. Por superposición, alcanza con probar el teorema para <b>una</b> carga puntual afuera.</p>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Elegir coordenadas.</b> Centramos la esfera en el origen y ponemos la carga \(q\) en el eje \(z\), a distancia \(z&gt;R\). Un punto de la esfera está a distancia \(\srm\) de la carga, con (ley del coseno)</p>
+$$\srm^2 = z^2+R^2-2zR\cos\theta .$$
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Promedio sobre la esfera</b> (\(da=R^2\sin\theta\,d\theta\,d\phi\); la integral en \(\phi\) da \(2\pi\)):</p>
+$$V_{\text{prom}} = \frac{1}{4\pi R^2}\,\kc\,q\;2\pi R^2\int_0^{\pi}\frac{\sin\theta\,d\theta}{\sqrt{z^2+R^2-2zR\cos\theta}} .$$
+<p>La integral se hace con la sustitución \(u=z^2+R^2-2zR\cos\theta\), \(du=2zR\sin\theta\,d\theta\):</p>
+$$\int_0^{\pi}\frac{\sin\theta\,d\theta}{\sqrt{\cdots}} = \frac{1}{zR}\Big[\sqrt{z^2+R^2-2zR\cos\theta}\Big]_0^{\pi} = \frac{1}{zR}\big[(z+R)-(z-R)\big] = \frac{2}{z}.$$
+<div class="box why">En \(\theta=\pi\) la raíz es \(\sqrt{(z+R)^2}=z+R\); en \(\theta=0\) es \(\sqrt{(z-R)^2}=|z-R|=z-R\), porque la carga está afuera (\(z&gt;R\)). Si estuviera adentro daría \(R-z\) y el resultado cambiaría.</div>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Resultado:</b></p>
+$$V_{\text{prom}} = \frac{1}{4\pi R^2}\,\kc\,q\,2\pi R^2\,\frac{2}{z} = \kc\frac{q}{z} .$$
+<p>¡Es exactamente el potencial de \(q\) en el <b>centro</b> de la esfera! Por superposición vale para cualquier conjunto de cargas afuera: \(V_{\text{prom}}=V(\text{centro})\). ∎</p>
+</div>
+
+<h3>Demostración B: con el teorema de la divergencia</h3>
+
+<div class="step"><span class="n">1</span>
+<p><b>Definir el promedio como función del radio.</b> Escribimos los puntos de la esfera como \(\r+R\hat{\mathbf n}\), con \(\hat{\mathbf n}\) recorriendo todas las direcciones, y \(da=R^2d\Omega\) (H10):</p>
+$$A(R) \equiv \frac{1}{4\pi R^2}\oint_{S_R} V\,da = \frac{1}{4\pi}\oint V(\r+R\hat{\mathbf n})\,d\Omega .$$
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Derivar respecto de \(R\).</b> El dominio de integración (todas las direcciones, \(4\pi\)) no depende de \(R\), así que la derivada entra. La derivada de \(V\) al alejarse en la dirección \(\hat{\mathbf n}\) es \(\nabla V\cdot\hat{\mathbf n}\):</p>
+$$\frac{dA}{dR} = \frac{1}{4\pi}\oint\nabla V\cdot\hat{\mathbf n}\,d\Omega = \frac{1}{4\pi R^2}\oint_{S_R}\nabla V\cdot\da .$$
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Teorema de la divergencia</b> (H2) con \(\F=\nabla V\), y \(\nabla\cdot\nabla V=\nabla^2V=0\) adentro:</p>
+$$\frac{dA}{dR} = \frac{1}{4\pi R^2}\int_{\text{bola}}\nabla^2V\,d\tau = 0 .$$
+<p>Entonces el promedio <b>no depende del radio</b>.</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Radio tendiendo a cero.</b> Cuando \(R\to0\), todos los puntos de la esfera se acercan a \(\r\) y, como \(V\) es continua, \(A(R)\to V(\r)\). Como \(A\) es constante, \(A(R)=V(\r)\) para todo \(R\). ∎</p>
+</div>
+
+<h3>Consecuencia: los extremos están en el borde</h3>
+
+<div class="step"><span class="n">5</span>
+<p><b>No hay máximos ni mínimos locales adentro.</b> Supongamos que \(V\) tiene un máximo local en un punto interior \(\r_0\). Entonces podemos dibujar una esferita alrededor de \(\r_0\) (dentro de la región) donde todos los valores de \(V\) son <b>menores</b> que \(V(\r_0)\). Su promedio también es menor que \(V(\r_0)\). Pero el teorema dice que el promedio es <b>igual</b> a \(V(\r_0)\): contradicción. Igual con un mínimo.</p>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Conclusión.</b> Una función continua en una región cerrada y acotada alcanza su máximo y su mínimo en algún punto (teorema de Weierstrass). Como no puede ser en el interior, tiene que ser en el <b>borde</b> de la región.</p>
+<details><summary>Detalle fino: ¿y si el máximo no es estricto?</summary>
+<p>Si \(V\) alcanza su valor máximo \(M\) en un punto interior, el promedio sobre cualquier esferita alrededor es \(M\), pero todos los valores son \(\le M\). La única forma es que \(V=M\) en toda la esferita. Repitiendo el argumento, \(V=M\) en toda la región (si es conexa), y entonces el máximo también está en el borde. Así que la conclusión vale siempre.</p>
+</details>
+</div>
+
+<div class="box warn">El teorema exige que \(\nabla^2V=0\) en <b>toda</b> la bola, no solo en la superficie de la esfera. Si hay carga adentro, no vale (el promedio difiere del centro por \(Q_{\text{enc}}/(4\pi\eo R)\), problema 3.1).</div>
+
+<div class="box why"><b>Consecuencia física (Earnshaw):</b> una carga no puede quedar en equilibrio estable solo con fuerzas electrostáticas, porque necesitaría un mínimo de la energía potencial \(qV\) en un lugar sin carga, y \(V\) no tiene mínimos ahí.</div>
+
+<div class="box key">Si \(\nabla^2V=0\), el promedio de \(V\) en una esfera no depende del radio (su derivada es el flujo de \(\nabla V\), que es \(\int\nabla^2V=0\)), así que es igual al valor en el centro. Un punto que es igual al promedio de sus vecinos no puede ser máximo ni mínimo.</div>
+
+<p class="libro">Griffiths: §3.1.4 «Laplace's Equation in Three Dimensions», pág. 114–115 (PDF 131–132), con la demostración A · casos 1D y 2D (misma idea): §3.1.2–3.1.3, pág. 111–114 · problemas 3.1 y 3.2.</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 11 a 13 (unicidad, separación de variables en cartesianas y esféricas). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
