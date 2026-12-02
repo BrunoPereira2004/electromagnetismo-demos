@@ -147,12 +147,12 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><a href="#q32">Magnetización; corrientes ligadas de volumen y de superficie.</a><span class="tag ok">lista</span></li>
   <li><a href="#q33">Paramagnetismo y diamagnetismo: mecanismos microscópicos.</a><span class="tag ok">lista</span></li>
   <li><a href="#q34">Campo \(\mathbf H\); susceptibilidad y permeabilidad.</a><span class="tag ok">lista</span></li>
-  <li class="todo">Ferromagnetismo (cualitativo).<span class="tag no">pendiente</span></li>
+  <li><a href="#q35">Ferromagnetismo (cualitativo).</a><span class="tag ok">lista</span></li>
 </ol>
 <h3>Electrodinámica</h3>
 <ol start="36">
-  <li class="todo">Resistividad y conductividad; en régimen estacionario, \(\E\) en un óhmico cumple las ecuaciones de la electrostática sin cargas.<span class="tag no">pendiente</span></li>
-  <li class="todo">Fuerza electromotriz; circulación de \(\E\) nula en un circuito estacionario.<span class="tag no">pendiente</span></li>
+  <li><a href="#q36">Resistividad y conductividad; en régimen estacionario, \(\E\) en un óhmico cumple las ecuaciones de la electrostática sin cargas.</a><span class="tag ok">lista</span></li>
+  <li><a href="#q37">Fuerza electromotriz; circulación de \(\E\) nula en un circuito estacionario.</a><span class="tag ok">lista</span></li>
   <li class="todo">Fem de movimiento; regla del flujo para una espira rectangular.<span class="tag no">pendiente</span></li>
   <li class="todo">Fem magnética aunque la fuerza magnética no hace trabajo.<span class="tag no">pendiente</span></li>
   <li class="todo">Ley de Faraday integral; relación con la regla del flujo.<span class="tag no">pendiente</span></li>
@@ -2151,7 +2151,144 @@ $$\boxed{\mu \equiv \mu_0(1+\chi_m)}, \qquad \mu_r \equiv \frac{\mu}{\mu_0} = 1+
 
 <p class="libro">Griffiths: §6.3.1 «Ampère's Law in Magnetized Materials», pág. 269 (PDF 286), ec. 6.17–6.20 · §6.3.2 «A Deceptive Parallel» · §6.4.1 «Magnetic Susceptibility and Permeability», pág. 274–275 (PDF 291–292), ec. 6.29–6.32, tabla 6.1, Ejemplo 6.3.</p>
 
-<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 35 a 37 (ferromagnetismo, ley de Ohm y conductores en régimen estacionario, fuerza electromotriz). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
+<!-- ===================================================== -->
+<h2 id="q35">35 · Ferromagnetismo (cualitativo) <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Explique cualitativamente qué es un material ferromagnético.</div>
+
+<div class="box pre">Paramagnetismo (pregunta 33) · torque \(\mathbf m\times\B\) (pregunta 31) · \(\mathbf H\), \(\B=\mu_0(\mathbf H+\mathbf M)\) (pregunta 34).</div>
+
+<div class="step"><span class="n">1</span>
+<p><b>Qué lo distingue.</b> En para- y diamagnéticos, la magnetización la sostiene un campo externo y desaparece al sacarlo. Un <b>ferromagnético</b> (hierro, níquel, cobalto) puede quedar magnetizado <b>sin campo externo</b>: la alineación queda «congelada». Además es fuertemente <b>no lineal</b>.</p>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Mecanismo: interacción entre vecinos.</b> Como en el paramagnetismo, los responsables son los dipolos de los spines de electrones desapareados. Lo nuevo es que cada dipolo «prefiere» apuntar igual que sus <b>vecinos</b>. Esa preferencia es un efecto cuántico (no se explica clásicamente) y es tan fuerte que alinea prácticamente el 100 % de los spines desapareados.</p>
+</div>
+
+<div class="step"><span class="n">3</span>
+<p><b>Dominios.</b> ¿Por qué entonces no todo clavo es un imán? Porque la alineación ocurre en zonas chicas llamadas <b>dominios</b>: dentro de cada uno, miles de millones de dipolos apuntan igual, pero los dominios están orientados al azar y sus campos se cancelan. Un clavo «normal» no está magnetizado a gran escala.</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>Cómo se magnetiza.</b> En un campo externo intenso, el torque \(\mathbf m\times\B\) empuja a alinearse con el campo. Dentro de un dominio los dipolos resisten (prefieren a sus vecinos), pero en la <b>frontera entre dominios</b> hay vecinos en competencia y el torque inclina la balanza a favor del dominio más alineado con el campo. Resultado: <b>las fronteras se mueven</b>; los dominios alineados crecen y los otros se achican. Si el campo es suficientemente intenso, un solo dominio ocupa todo: <b>saturación</b>.</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Histéresis e imanes permanentes.</b> El movimiento de las fronteras no es del todo reversible: al apagar el campo, los dominios no vuelven del todo al azar y queda una magnetización <b>remanente</b>: tenemos un imán permanente. Para anularla hay que aplicar un campo en sentido contrario. Si se grafica \(\B\) (o \(M\)) contra \(H\) mientras se sube y baja la corriente de una bobina, se obtiene un <b>ciclo de histéresis</b>: la magnetización depende no solo del campo actual sino de la <b>historia</b> del material.</p>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Temperatura de Curie.</b> La agitación térmica compite con la alineación entre vecinos. Por encima de una temperatura crítica (la de Curie, unos 770 °C para el hierro), la alineación se pierde de golpe y el material pasa a ser paramagnético. Es una transición de fase.</p>
+</div>
+
+<div class="box warn">En un ferromagnético no tiene mucho sentido hablar de «la» susceptibilidad o permeabilidad: \(\mathbf M\) no es proporcional a \(\mathbf H\). Cuando se usan esos términos, se refieren al cociente de cambios diferenciales, y dependen de \(H\) (y de la historia).</div>
+
+<div class="box key">Ferro = spines desapareados que se alinean con sus vecinos (efecto cuántico) ⇒ dominios magnetizados. Un campo externo mueve las fronteras de los dominios; el proceso es irreversible (histéresis) y deja imanes permanentes. Por encima de la temperatura de Curie se vuelve paramagnético.</div>
+
+<p class="libro">Griffiths: §6.4.2 «Ferromagnetism», pág. 278–281 (PDF 295–298): dominios, ciclo de histéresis y punto de Curie (pág. 281).</p>
+
+<!-- ===================================================== -->
+<h2 id="q36">36 · Resistividad y conductividad; campo en un óhmico en régimen estacionario <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Defina resistividad y conductividad. Muestre que, en condiciones estacionarias, el campo eléctrico en materiales óhmicos satisface las mismas ecuaciones de electrostática sin cargas.</div>
+
+<div class="box pre">\(\nabla\cdot\mathbf J=0\) para corrientes estacionarias (pregunta 24) · \(\nabla\times\E=0\) y \(\E=-\nabla V\) (pregunta 2) · Laplace (pregunta 3).</div>
+
+<h3>Definiciones</h3>
+<div class="step"><span class="n">1</span>
+<p><b>Conductividad.</b> Para que circule corriente hay que empujar las cargas. En la mayoría de los materiales, la densidad de corriente es proporcional a la fuerza por unidad de carga \(\mathbf f\):</p>
+$$\mathbf J = \sigma\,\mathbf f .$$
+<p>\(\sigma\) es la <b>conductividad</b> (constante empírica del material; no confundir con la carga superficial). Su inversa es la <b>resistividad</b>, \(\rho\equiv1/\sigma\) (tampoco confundir con la densidad de carga), medida en \(\Omega\cdot\text{m}\). Ejemplos: cobre \(1{,}7\times10^{-8}\), vidrio \(10^{10}\)–\(10^{14}\).</p>
+</div>
+<div class="step"><span class="n">2</span>
+<p><b>Ley de Ohm.</b> Si la fuerza es electromagnética, \(\mathbf f=\E+\mathbf v\times\B\); como las cargas van muy lento, el término magnético se desprecia:</p>
+$$\boxed{\mathbf J = \sigma\E}$$
+<p>Un material que cumple esto es <b>óhmico</b>. De acá sale la versión conocida \(V=IR\), con \(R\) dependiente de la geometría y de \(\sigma\) (por ejemplo, \(R=\frac{L}{\sigma A}\) para un cilindro).</p>
+<div class="box why">¿No era \(\E=0\) en un conductor? Eso era con cargas quietas (\(\mathbf J=0\)). Con corriente, \(\E=\mathbf J/\sigma\), que es muy chico en un buen conductor (y cero en uno perfecto, \(\sigma=\infty\)). Por eso los cables se tratan como equipotenciales.</div>
+</div>
+
+<h3>Régimen estacionario ⇒ ecuaciones de la electrostática sin carga</h3>
+<div class="step"><span class="n">3</span>
+<p><b>Divergencia.</b> Corriente estacionaria ⇒ \(\nabla\cdot\mathbf J=0\) (pregunta 24). Con Ohm y \(\sigma\) <b>uniforme</b> (material homogéneo):</p>
+$$0 = \nabla\cdot\mathbf J = \nabla\cdot(\sigma\E) = \sigma\,\nabla\cdot\E
+\quad\Longrightarrow\quad \boxed{\nabla\cdot\E = 0} .$$
+<p>Por Gauss, \(\rho=\eo\nabla\cdot\E=0\): <b>no hay carga dentro del material</b>. (Si hay carga sin compensar, está en la superficie.)</p>
+</div>
+<div class="step"><span class="n">4</span>
+<p><b>Rotor.</b> En régimen estacionario las densidades de carga no cambian en el tiempo, y el campo eléctrico es el producido por esas cargas estáticas (en el material y en su superficie): es un campo electrostático.</p>
+$$\boxed{\nabla\times\E = 0}$$
+<p>(Más adelante se ve que \(\nabla\times\E=-\partial\B/\partial t\), que es cero si nada cambia en el tiempo.)</p>
+</div>
+<div class="step"><span class="n">5</span>
+<p><b>Conclusión.</b> Dentro del óhmico, \(\nabla\cdot\E=0\) y \(\nabla\times\E=0\): exactamente las ecuaciones de la electrostática en una región <b>sin carga</b>. Entonces \(\E=-\nabla V\) con</p>
+$$\boxed{\nabla^2V = 0}$$
+<p>Y se puede usar todo lo del capítulo 3 (unicidad, separación de variables, etc.).</p>
+<div class="box why"><b>Condiciones de borde típicas:</b> en los electrodos, \(V\) dado; en una cara lateral que limita con aislante, no puede salir corriente, así que \(J_n=0\), o sea \(\partial V/\partial n=0\).</div>
+</div>
+
+<details><summary>Ejemplo: el campo en un resistor cilíndrico es uniforme</summary>
+<p>Cilindro de largo \(L\), extremos a potenciales \(0\) y \(V_0\), caras laterales aisladas. La función \(V=V_0z/L\) cumple Laplace, da los valores correctos en los extremos y \(\partial V/\partial n=0\) en las caras laterales. Por unicidad (versión con esas condiciones de borde, Griffiths Prob. 3.4), es la solución: \(\E\) uniforme, \(I=JA=\sigma\frac{V_0}{L}A\), \(R=\frac{L}{\sigma A}\).</p>
+</details>
+
+<div class="box warn">Hace falta \(\sigma\) <b>uniforme</b> para pasar de \(\nabla\cdot(\sigma\E)=0\) a \(\nabla\cdot\E=0\). Si \(\sigma\) varía en el espacio, puede haber carga dentro del material.</div>
+
+<div class="box key">\(\mathbf J=\sigma\E\), \(\rho=1/\sigma\). Estacionario ⇒ \(\nabla\cdot\mathbf J=0\) ⇒ (\(\sigma\) uniforme) \(\nabla\cdot\E=0\), sin carga adentro. Además \(\nabla\times\E=0\) ⇒ \(\nabla^2V=0\): electrostática sin cargas.</div>
+
+<p class="libro">Griffiths: §7.1.1 «Ohm's Law», pág. 285–288 (PDF 302–305), ec. 7.1–7.4, tabla 7.1; el argumento \(\nabla\cdot\E=0\) ⇒ Laplace es la ec. 7.5 (pág. 288), y el ejemplo del cilindro es el Ejemplo 7.3.</p>
+
+<!-- ===================================================== -->
+<h2 id="q37">37 · Fuerza electromotriz; circulación de \(\E\) nula en un circuito estacionario <a class="top" href="#indice">↑ índice</a></h2>
+
+<div class="box enunciado">Defina fuerza electromotriz (fem). Explique de manera cualitativa cómo, en un circuito con una corriente estacionaria soportada por una fem, la circulación del campo eléctrico es cero.</div>
+
+<div class="box pre">Ley de Ohm \(\mathbf J=\sigma\mathbf f\) (pregunta 36) · \(\oint\E\cdot\dl=0\) para campos electrostáticos (pregunta 2) · corriente estacionaria (pregunta 24).</div>
+
+<h3>Las dos fuerzas en un circuito</h3>
+<div class="step"><span class="n">1</span>
+<p><b>Fuente y campo electrostático.</b> En un circuito (por ejemplo, pila + lamparita) hay dos fuerzas por unidad de carga empujando a las cargas:</p>
+$$\mathbf f = \mathbf f_s + \E .$$
+<ul>
+  <li>\(\mathbf f_s\) es la de la <b>fuente</b>, en general concentrada en una parte del circuito: química en una pila, mecánica en un piezoeléctrico, térmica en una termocupla, luz en una fotocelda…</li>
+  <li>\(\E\) es el campo <b>electrostático</b> de las cargas que se acumulan en el circuito (sobre todo en las superficies de los cables). Su papel es transmitir el «empujón» de la fuente a todo el circuito y emparejar el flujo.</li>
+</ul>
+</div>
+
+<div class="step"><span class="n">2</span>
+<p><b>Definición de fem.</b></p>
+$$\boxed{\mathcal E \equiv \oint\mathbf f\cdot\dl = \oint\mathbf f_s\cdot\dl}$$
+<p>La segunda igualdad vale porque \(\oint\E\cdot\dl=0\) (lo explicamos abajo). Pese al nombre, no es una fuerza: es la integral de una fuerza por unidad de carga (se mide en volts). Se puede interpretar como el trabajo por unidad de carga que hace la fuente en una vuelta.</p>
+</div>
+
+<h3>Por qué la circulación de \(\E\) es cero</h3>
+
+<div class="step"><span class="n">3</span>
+<p><b>Las cargas se acomodan solas.</b> Si en algún tramo la corriente que entra fuera mayor que la que sale (por ejemplo, en un codo del cable apenas se cierra la llave), se acumularía carga ahí. El campo de esa carga apunta hacia afuera del lugar de acumulación: <b>frena</b> la corriente que llega y <b>acelera</b> la que sale, hasta que se igualan. Es un sistema que se autocorrige, y lo hace muy rápido.</p>
+</div>
+
+<div class="step"><span class="n">4</span>
+<p><b>En régimen estacionario la carga ya no cambia.</b> Una vez que la corriente es la misma en todo el circuito, ya no se acumula carga (\(\partial\rho/\partial t=0\)). Las cargas superficiales quedan <b>quietas en su distribución</b> (aunque los electrones individuales circulen), y producen un campo \(\E\) que no cambia en el tiempo: un campo <b>electrostático</b>, producido por una distribución de carga fija mediante Coulomb.</p>
+</div>
+
+<div class="step"><span class="n">5</span>
+<p><b>Entonces \(\oint\E\cdot\dl=0\).</b> Como cualquier campo electrostático, tiene rotor cero (pregunta 2), y su circulación por cualquier camino cerrado, en particular a lo largo del circuito, es nula:</p>
+$$\boxed{\oint\E\cdot\dl = 0}$$
+<p>El campo eléctrico no aporta nada «neto» en una vuelta: <b>toda la fem viene de la fuente</b>.</p>
+</div>
+
+<div class="step"><span class="n">6</span>
+<p><b>Cómo se reparte.</b> Afuera de la fuente, \(\E\) empuja las cargas en el sentido de la corriente (del borne \(+\) al \(-\) por el circuito externo). Adentro de una fuente ideal (sin resistencia, \(\sigma=\infty\)), la fuerza neta sobre las cargas tiene que ser cero, así que \(\E=-\mathbf f_s\): ahí \(\E\) apunta <b>en contra</b> de la corriente y la fuente empuja contra él. Los dos tramos se compensan:</p>
+$$\int_{\text{afuera}}\E\cdot\dl = -\int_{\text{adentro}}\E\cdot\dl = \int_{\text{adentro}}\mathbf f_s\cdot\dl = \mathcal E .$$
+<p>La diferencia de potencial entre bornes es \(V=\mathcal E\): la función de una pila es mantener esa diferencia de potencial, y el campo electrostático resultante mueve la corriente por el resto del circuito.</p>
+</div>
+
+<div class="box warn">Una pila real tiene resistencia interna \(r\); entonces la tensión entre bornes es \(\mathcal E-Ir\), menor que la fem.</div>
+
+<div class="box key">\(\mathbf f=\mathbf f_s+\E\); \(\mathcal E=\oint\mathbf f\cdot d\mathbf l\). En régimen estacionario la carga acumulada en el circuito queda fija ⇒ \(\E\) es electrostático ⇒ \(\oint\E\cdot d\mathbf l=0\). Por eso \(\mathcal E=\oint\mathbf f_s\cdot d\mathbf l\): la fem es toda de la fuente; \(\E\) solo la distribuye.</div>
+
+<p class="libro">Griffiths: §7.1.2 «Electromotive Force», pág. 292–293 (PDF 309–310), ec. 7.8–7.10.</p>
+
+<p class="sub" style="margin-top:60px">Próximo bloque: preguntas 38 a 40 (fem de movimiento y regla del flujo, la fuerza magnética no hace trabajo, ley de Faraday). <a href="#indice">&uarr; volver al &iacute;ndice</a></p>
 
 </main>
 </body>
