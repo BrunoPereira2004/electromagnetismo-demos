@@ -7,48 +7,28 @@
 <link rel="stylesheet" href="katex/katex.min.css">
 <script defer src="katex/katex.min.js"></script>
 <script defer src="katex/contrib/auto-render.min.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  renderMathInElement(document.body, {
-    delimiters: [
-      {left: "$$", right: "$$", display: true},
-      {left: "\\(", right: "\\)", display: false}
-    ],
-    macros: {
-      "\\sr": "\\boldsymbol{\\mathscr{R}}",
-      "\\srh": "\\hat{\\boldsymbol{\\mathscr{R}}}",
-      "\\srm": "\\mathscr{R}",
-      "\\E": "\\mathbf{E}",
-      "\\B": "\\mathbf{B}",
-      "\\F": "\\mathbf{F}",
-      "\\r": "\\mathbf{r}",
-      "\\rp": "\\mathbf{r}'",
-      "\\da": "\\,d\\mathbf{a}",
-      "\\dl": "\\,d\\mathbf{l}",
-      "\\eo": "\\varepsilon_0",
-      "\\kc": "\\dfrac{1}{4\\pi\\varepsilon_0}"
-    },
-    throwOnError: false
-  });
-});
-</script>
+<script>document.documentElement.classList.add("wait");</script>
+<script defer src="comun.js"></script>
+<script defer src="app.js"></script>
+<link rel="stylesheet" href="comun.css">
 <style>
   :root {
-    --bg: #fbfaf7; --fg: #1f2328; --muted: #6b7280; --line: #e5e2da;
+    --bg: #f7f7f5; --fg: #1f2328; --muted: #5f6672; --line: #e2e2dd;
     --accent: #1d4ed8; --accent-bg: #eef2ff; --why: #065f46; --why-bg: #ecfdf5;
-    --warn: #92400e; --warn-bg: #fffbeb; --key-bg: #f5f3ff; --key: #5b21b6;
+    --warn: #92400e; --warn-bg: #fffbeb; --key-bg: #f5f3ff; --key: #5b21b6; --bar: 52px;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg);
-         font: 17px/1.65 Georgia, "Times New Roman", serif; }
+  html { -webkit-text-size-adjust: 100%; }
+  html.wait body { visibility: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 Georgia, "Times New Roman", serif; }
   main { max-width: 860px; margin: 0 auto; padding: 32px 22px 80px; }
-  h1 { font-size: 1.9em; line-height: 1.2; margin: 0 0 6px; }
+  h1 { font: 700 1.75em/1.2 system-ui, sans-serif; margin: 0 0 6px; }
   h2 { font-size: 1.45em; margin: 56px 0 10px; padding-top: 18px; border-top: 2px solid var(--line); }
-  h3 { font-size: 1.12em; margin: 28px 0 8px; font-family: system-ui, sans-serif; }
-  h4 { font-size: 1em; margin: 22px 0 6px; font-family: system-ui, sans-serif; color: var(--accent); }
+  h3 { font: 600 1.05em/1.35 system-ui, sans-serif; margin: 24px 0 8px; }
+  h4 { font: 600 1em/1.35 system-ui, sans-serif; margin: 22px 0 6px; color: var(--accent); }
   .sub { color: var(--muted); font-family: system-ui, sans-serif; font-size: .92em; }
   a { color: var(--accent); }
-  .box { border-radius: 8px; padding: 12px 16px; margin: 14px 0; }
+  .box { border-radius: 8px; padding: 10px 16px; margin: 14px 0; }
   .enunciado { background: var(--accent-bg); border-left: 4px solid var(--accent); }
   .why { background: var(--why-bg); border-left: 4px solid #10b981; color: #0f3d2e; }
   .why::before { content: "¿Por qué? "; font-weight: bold; color: var(--why); font-family: system-ui, sans-serif; }
@@ -58,18 +38,8 @@ document.addEventListener("DOMContentLoaded", function () {
   .key::before { content: "Idea clave: "; font-weight: bold; color: var(--key); font-family: system-ui, sans-serif; }
   .libro { font-family: system-ui, sans-serif; font-size: .9em; color: var(--muted); }
   .step { position: relative; padding-left: 46px; margin: 18px 0; }
-  .step > .n { position: absolute; left: 0; top: 2px; width: 32px; height: 32px; border-radius: 50%;
-               background: var(--accent); color: #fff; font: bold 15px/32px system-ui, sans-serif; text-align: center; }
-  .pre { background: #fff; border: 1px solid var(--line); }
-  .pre::before { content: "Lo que necesitás antes: "; font-weight: bold; font-family: system-ui, sans-serif; }
-  nav.toc { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 20px 14px; }
-  nav.toc h3 { margin-top: 16px; }
-  nav.toc ol { margin: 4px 0; padding-left: 26px; }
-  nav.toc li { margin: 3px 0; }
-  nav.toc li.todo, nav.toc li.todo a { color: #a3a3a3; }
-  .tag { font: 12px system-ui, sans-serif; padding: 1px 7px; border-radius: 10px; margin-left: 6px; vertical-align: 2px; }
-  .tag.ok { background: #dcfce7; color: #166534; }
-  .tag.no { background: #f3f4f6; color: #9ca3af; }
+  .n { display: inline-block; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font: bold 14px/30px system-ui, sans-serif; text-align: center; }
+  .step > .n { position: absolute; left: 0; top: 2px; }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   details { margin: 10px 0; }
   main table { border-collapse: collapse; margin: 12px 0; font-size: .95em; display: block; overflow-x: auto; }
@@ -77,7 +47,108 @@ document.addEventListener("DOMContentLoaded", function () {
   main th { background: #f3f4f6; }
   summary { cursor: pointer; font-family: system-ui, sans-serif; color: var(--accent); }
   .top { font: 13px system-ui, sans-serif; float: right; }
-  @media print { .top, summary { display: none; } details { display: block; } h2 { page-break-before: always; } }
+  .tag { display: none; }
+
+  /* Armazón */
+  .bar { position: sticky; top: 0; z-index: 20; height: var(--bar); display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #fff; border-bottom: 1px solid var(--line); font-family: system-ui, sans-serif; }
+  .bar button { font: 600 14px system-ui, sans-serif; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--fg); cursor: pointer; white-space: nowrap; }
+  .bar-t { flex: 1; min-width: 0; font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .in-home #bT { display: none; }
+  .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr) 400px; align-items: start; }
+  .in-home .layout { grid-template-columns: 270px minmax(0, 1fr); }
+  .in-home .tools { display: none; }
+  .side, .tools { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; padding: 12px; }
+  .side { border-right: 1px solid var(--line); background: #fff; font-family: system-ui, sans-serif; }
+  .tools { border-left: 1px solid var(--line); background: #fbfbfa; font-size: 15px; }
+  .side, .tools, .katex-display, .tabs { scrollbar-width: thin; }
+  .tools .katex-display { font-size: .93em; }
+  main.view { max-width: 900px; width: 100%; padding: 22px 28px 70px; }
+  .in-home main.view { max-width: 1240px; }
+  .shade { display: none; position: fixed; inset: 0; z-index: 25; background: rgba(20, 24, 35, .3); }
+  .shade.on { display: block; }
+
+  /* Lista de preguntas */
+  .side h3, .topic h3 { font-size: 13px; color: var(--muted); margin: 16px 8px 4px; }
+  .side-x { display: flex; gap: 14px; padding: 2px 8px 4px; font-size: 14px; }
+  .sq { display: flex; gap: 9px; padding: 6px 8px; border-radius: 8px; text-decoration: none; color: var(--fg); font: 14px/1.35 system-ui, sans-serif; }
+  .sq b { flex: 0 0 26px; height: 22px; line-height: 22px; text-align: center; border-radius: 6px; background: #eceef1; font-size: 12.5px; }
+  .sq span { min-width: 0; }
+  .sq:hover { background: #f1f3f6; }
+  .sq.cur { background: var(--accent-bg); font-weight: 600; }
+  .sq.d0 > b { background: #fecaca; color: #7f1d1d; } .sq.d1 > b { background: #fde68a; color: #78350f; } .sq.d2 > b { background: #bbf7d0; color: #14532d; }
+
+  /* Inicio */
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 42px; padding: 8px 16px; border: 1px solid #cdd1d8; border-radius: 9px; background: #fff; color: var(--fg); font: 600 15px/1.3 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .topics { columns: 330px 3; column-gap: 18px; }
+  .topic { break-inside: avoid; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px 8px 10px; margin: 0 0 18px; }
+  .topic .sq { font-size: 15px; }
+  .tgrid { columns: 360px 3; column-gap: 14px; font-size: 15.5px; }
+  .tgrid .tool { break-inside: avoid; }
+
+  /* Pregunta */
+  .crumb { font: 14px system-ui, sans-serif; color: var(--muted); margin: 0 0 4px; }
+  .qt { font-size: 1.45em; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 14px; scroll-margin-top: calc(var(--bar) + 8px); }
+  .tab { font: 600 14.5px/1.3 system-ui, sans-serif; min-height: 40px; padding: 7px 14px; border: 1px solid #cdd1d8; border-radius: 9px; background: #fff; color: var(--fg); cursor: pointer; text-align: left; }
+  .tab.on { background: var(--fg); border-color: var(--fg); color: #fff; }
+  .all { display: flex; align-items: center; gap: 7px; justify-content: flex-end; font: 14px system-ui, sans-serif; color: var(--muted); margin: 0 2px 8px; cursor: pointer; }
+  .free { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px; margin: 0 0 10px; overflow-wrap: break-word; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; margin: 0 0 8px; scroll-margin-top: calc(var(--bar) + 10px); }
+  .card.open { border-color: #a9b8e8; }
+  .card-h { display: flex; align-items: center; gap: 8px; padding-right: 14px; }
+  .card-b { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 6px 10px 14px; min-height: 52px; background: none; border: 0; cursor: pointer; text-align: left; color: inherit; font: 600 16px/1.35 system-ui, sans-serif; border-radius: 12px; }
+  .card:not(.open) .n { background: #e6e9ef; color: #374151; }
+  .chips { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+  .card-c { display: none; padding: 0 20px 14px 56px; overflow-wrap: break-word; }
+  .card.open .card-c { display: block; }
+  .card-c > p:first-child { margin-top: 2px; }
+  .nx { margin: 14px 0 2px; }
+  .sec-next { margin: 16px 0 0; }
+  .foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+  /* Panel de herramientas */
+  .tools-h { display: flex; align-items: center; justify-content: space-between; font: 16px system-ui, sans-serif; margin: 0 2px 8px; }
+  .tools-h .pop-x { display: none; }
+  .tools h3 { font-size: 13.5px; color: var(--muted); margin: 14px 2px 6px; }
+  .need { font-size: 14.5px; margin: 0 2px; }
+  .need b { font-family: system-ui, sans-serif; }
+  .tool.now { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: #f8faff; }
+  details.tool > summary { color: var(--fg); }
+
+  @media (min-width: 1341px) { #bQ { display: none; } }
+  @media (max-width: 1340px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 370px; }
+    .in-home .layout { grid-template-columns: minmax(0, 1fr); }
+    .side { position: fixed; left: 0; top: 0; bottom: 0; height: auto; width: min(330px, 88vw); z-index: 30; display: none; }
+    .side.on { display: block; }
+  }
+  @media (min-width: 1001px) { #bT { display: none; } }
+  @media (max-width: 1000px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .tools { position: fixed; right: 0; top: 0; bottom: 0; height: auto; width: min(420px, 92vw); z-index: 30; display: none; }
+    .tools.on { display: block; }
+    .tools-h .pop-x { display: block; }
+  }
+  @media (max-width: 700px) {
+    body { font-size: 16.5px; }
+    #bQ span { display: none; }
+    main.view { padding: 16px 12px 60px; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 12px -12px; padding: 2px 12px; }
+    .tab { flex: 0 0 auto; max-width: 75vw; }
+    .card-h { flex-wrap: wrap; padding-right: 0; }
+    .card-b { flex: 1 0 100%; }
+    .chips { padding: 0 14px 10px 56px; margin-top: -8px; justify-content: flex-start; }
+    .katex-display { font-size: .92em; }
+    .card-c { padding: 0 14px 14px; }
+    .free { padding: 2px 14px; }
+    .ref-tool { padding: 3px 8px; }
+  }
+  .in-home:not(.in-ref) .layout { grid-template-columns: minmax(0, 1fr); }
+  .in-home:not(.in-ref) .side, .in-home:not(.in-ref) #bQ { display: none; }
+  @media print { .bar, .side, .tools, .tabs, .foot, .nx, .all, .shade { display: none !important; } .layout { display: block; } .card-c { display: block; } }
 </style>
 </head>
 <body>
@@ -177,7 +248,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <h4>H1 · Notación: punto fuente, punto campo y el vector separación</h4>
 <p>\(\rp\) (con prima) es donde está la carga: el <b>punto fuente</b>. \(\r\) (sin prima) es donde medimos el campo: el <b>punto campo</b>. El vector que va de la fuente al punto campo es</p>
-$$\sr = \r - \rp, \qquad \srm = |\r-\rp|, \qquad \srh = \frac{\sr}{\srm}.$$
+$$\sr = \r - \rp, \quad \srm = |\r-\rp|, \quad \srh = \frac{\sr}{\srm}$$
 <p>Griffiths lo escribe con una «r» cursiva; acá usamos \(\srm\). Cuando escribimos \(\nabla\), siempre derivamos respecto de \(\r\) (el punto campo), nunca respecto de \(\rp\).</p>
 
 <h4>H2 · Teorema de la divergencia (de Gauss, el matemático)</h4>
@@ -194,7 +265,7 @@ $$\int_{\mathbf a}^{\mathbf b} (\nabla f)\cdot\dl = f(\mathbf b)-f(\mathbf a)$$
 
 <h4>H5 · Delta de Dirac en 3D</h4>
 <p>\(\delta^3(\r)\) vale 0 en todos lados salvo en el origen, y su integral es 1:</p>
-$$\int_{\text{todo el espacio}} \delta^3(\r)\,d\tau = 1, \qquad \int f(\rp)\,\delta^3(\r-\rp)\,d\tau' = f(\r).$$
+$$\begin{aligned}\int_{\text{todo el espacio}} \delta^3(\r)\,d\tau &= 1\\ \int f(\rp)\,\delta^3(\r-\rp)\,d\tau' &= f(\r)\end{aligned}$$
 <p>La segunda igualdad es la que más se usa: integrar contra una delta «elige» el valor de la función en el punto donde la delta se dispara.</p>
 
 <h4>H6 · La divergencia de \(\srh/\srm^2\)</h4>
@@ -225,6 +296,67 @@ $$\nabla^2\!\left(\frac{1}{\srm}\right) = -4\pi\,\delta^3(\r-\rp).$$
 $$d\Omega = \frac{\hat{\mathbf r}\cdot\da}{r^2}.$$
 <p>\(\hat{\mathbf r}\cdot d\mathbf a\) es la parte del área «de frente» al origen (la proyección perpendicular a la línea de visión), y dividir por \(r^2\) es lo mismo que proyectarla sobre la esfera de radio 1. Una superficie cerrada que rodea al origen lo ve entero: \(\oint d\Omega = 4\pi\). Es \(d\Omega=\sin\theta\,d\theta\,d\phi\) en esféricas.</p>
 
+<h4>H11 · Reglas del producto (e integrar por partes)</h4>
+$$\begin{aligned}
+\nabla\cdot(f\mathbf A)&=f\,\nabla\cdot\mathbf A+\mathbf A\cdot\nabla f\\
+\nabla\times(f\mathbf A)&=f\,\nabla\times\mathbf A-\mathbf A\times\nabla f\\
+\nabla\cdot(\mathbf A\times\mathbf C)&=\mathbf C\cdot(\nabla\times\mathbf A)-\mathbf A\cdot(\nabla\times\mathbf C)\\
+\nabla\times(\mathbf A\times\mathbf C)&=(\mathbf C\cdot\nabla)\mathbf A-(\mathbf A\cdot\nabla)\mathbf C\\
+&\quad+\mathbf A(\nabla\cdot\mathbf C)-\mathbf C(\nabla\cdot\mathbf A)
+\end{aligned}$$
+<p><b>Integrar por partes</b> es integrar una de estas reglas, despejar el término que querés y pasar la divergencia al borde con H2. Con la primera:</p>
+$$\int_V f\,(\nabla\cdot\mathbf A)\,d\tau=\oint_S f\mathbf A\cdot\da-\int_V\mathbf A\cdot\nabla f\,d\tau .$$
+
+<h4>H12 · Segundas derivadas</h4>
+$$\begin{aligned}
+\nabla\times(\nabla f)&=0\\
+\nabla\cdot(\nabla\times\mathbf A)&=0\\
+\nabla\cdot(\nabla f)&=\nabla^2f\\
+\nabla\times(\nabla\times\mathbf A)&=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A
+\end{aligned}$$
+<p>Las dos primeras valen para cualquier \(f\) y \(\mathbf A\) suaves: salen de que las derivadas cruzadas son iguales.</p>
+
+<h4>H13 · Coordenadas esféricas</h4>
+$$\begin{aligned}
+d\mathbf l&=dr\,\hat{\mathbf r}+r\,d\theta\,\hat{\boldsymbol\theta}+r\sin\theta\,d\phi\,\hat{\boldsymbol\phi}\\
+d\tau&=r^2\sin\theta\,dr\,d\theta\,d\phi\\
+\nabla f&=\tfrac{\partial f}{\partial r}\hat{\mathbf r}+\tfrac1r\tfrac{\partial f}{\partial\theta}\hat{\boldsymbol\theta}+\tfrac1{r\sin\theta}\tfrac{\partial f}{\partial\phi}\hat{\boldsymbol\phi}\\
+\nabla\cdot\mathbf A&=\tfrac1{r^2}\tfrac{\partial}{\partial r}(r^2A_r)+\tfrac1{r\sin\theta}\tfrac{\partial}{\partial\theta}(\sin\theta\,A_\theta)\\
+&\quad+\tfrac1{r\sin\theta}\tfrac{\partial A_\phi}{\partial\phi}\\
+\nabla\times\mathbf A&=\tfrac1{r\sin\theta}\big[\tfrac{\partial}{\partial\theta}(\sin\theta\,A_\phi)-\tfrac{\partial A_\theta}{\partial\phi}\big]\hat{\mathbf r}\\
+&\quad+\tfrac1r\big[\tfrac1{\sin\theta}\tfrac{\partial A_r}{\partial\phi}-\tfrac{\partial}{\partial r}(rA_\phi)\big]\hat{\boldsymbol\theta}\\
+&\quad+\tfrac1r\big[\tfrac{\partial}{\partial r}(rA_\theta)-\tfrac{\partial A_r}{\partial\theta}\big]\hat{\boldsymbol\phi}\\
+\nabla^2f&=\tfrac1{r^2}\tfrac{\partial}{\partial r}\big(r^2\tfrac{\partial f}{\partial r}\big)+\tfrac1{r^2\sin\theta}\tfrac{\partial}{\partial\theta}\big(\sin\theta\tfrac{\partial f}{\partial\theta}\big)\\
+&\quad+\tfrac1{r^2\sin^2\theta}\tfrac{\partial^2f}{\partial\phi^2}
+\end{aligned}$$
+<p>\(\theta\) es el ángulo con el eje \(z\) y \(\phi\) el ángulo alrededor de ese eje.</p>
+
+<h4>H14 · Ortogonalidad: senos y polinomios de Legendre</h4>
+$$\begin{aligned}
+\int_0^a\sin\tfrac{n\pi y}{a}\,\sin\tfrac{m\pi y}{a}\,dy&=\tfrac a2\,\delta_{nm}\\
+\int_0^\pi P_l(\cos\theta)P_{m}(\cos\theta)\sin\theta\,d\theta&=\tfrac{2}{2l+1}\,\delta_{lm}
+\end{aligned}$$
+<p>Primeros polinomios: \(P_0=1\), \(P_1=\cos\theta\), \(P_2=\tfrac12(3\cos^2\theta-1)\).</p>
+<p><b>Para qué sirve.</b> Multiplicás la serie por uno de los senos (o polinomios) e integrás: mueren todos los términos menos uno, y despejás su coeficiente.</p>
+
+<h4>H15 · Productos de tres vectores</h4>
+$$\begin{aligned}
+\mathbf a\cdot(\mathbf b\times\mathbf c)&=\mathbf b\cdot(\mathbf c\times\mathbf a)=\mathbf c\cdot(\mathbf a\times\mathbf b)\\
+\mathbf a\times(\mathbf b\times\mathbf c)&=\mathbf b(\mathbf a\cdot\mathbf c)-\mathbf c(\mathbf a\cdot\mathbf b)
+\end{aligned}$$
+<p>El primero (producto mixto) no cambia si rotás los tres vectores en orden, y cambia de signo si intercambiás dos.</p>
+
+<h4>H16 · Taylor y binomio a primer orden</h4>
+$$\begin{aligned}
+f(\mathbf r+\mathbf d)&\approx f(\mathbf r)+\mathbf d\cdot\nabla f\\
+(1+\varepsilon)^{n}&\approx1+n\,\varepsilon\\
+(1+\varepsilon)^{-1/2}&=1-\tfrac12\varepsilon+\tfrac38\varepsilon^2-\dots
+\end{aligned}$$
+<p>Valen para \(\mathbf d\) y \(\varepsilon\) chicos.</p>
+
+<h4>C · Campo de Coulomb con superposición</h4>
+$$\E(\r)=\kc\int\frac{\rho(\rp)}{\srm^2}\,\srh\,d\tau'$$
+<p>Es la ecuación (C) de la pregunta 1: cada pedacito de carga \(dq=\rho(\rp)\,d\tau'\) aporta como una carga puntual y se suman todos.</p>
 <!-- ===================================================== -->
 <h2 id="q1">1 · Ley de Gauss a partir de la ley de Coulomb <a class="top" href="#indice">↑ índice</a></h2>
 
@@ -405,7 +537,7 @@ $$\E = -\nabla V \qquad\qquad V(\r) = -\int_{\mathcal O}^{\r}\E\cdot\dl$$
 <h3>Ecuación de Poisson</h3>
 
 <div class="step"><span class="n">1</span>
-<p>Partimos de las dos ecuaciones del campo electrostático: \(\nabla\cdot\E=\rho/\eo\) y \(\nabla\times\E=0\). La segunda ya la «usamos» al escribir \(\E=-\nabla V\). Metemos esto en la primera:</p>
+<p><b>Meter \(\E=-\nabla V\) en la ley de Gauss.</b> Partimos de las dos ecuaciones del campo electrostático: \(\nabla\cdot\E=\rho/\eo\) y \(\nabla\times\E=0\). La segunda ya la «usamos» al escribir \(\E=-\nabla V\). Metemos esto en la primera:</p>
 $$\nabla\cdot\E = \nabla\cdot(-\nabla V) = -\nabla^2 V = \frac{\rho}{\eo} .$$
 $$\boxed{\nabla^2 V = -\frac{\rho}{\eo}} \qquad\text{(Poisson)}$$
 <p>Donde no hay carga (\(\rho=0\)) queda \(\nabla^2V=0\): la <b>ecuación de Laplace</b>.</p>
@@ -1464,14 +1596,14 @@ $$\boxed{\mathbf I = \lambda\,\mathbf v}$$
 
 <h3>Densidad superficial de corriente \(\mathbf K\)</h3>
 <div class="step"><span class="n">3</span>
-<p>Cuando la carga fluye sobre una superficie, tomamos una cinta de ancho \(dl_\perp\) <b>perpendicular al flujo</b>. Si por ella pasa una corriente \(dI\):</p>
+<p><b>Definición con una cinta.</b> Cuando la carga fluye sobre una superficie, tomamos una cinta de ancho \(dl_\perp\) <b>perpendicular al flujo</b>. Si por ella pasa una corriente \(dI\):</p>
 $$\boxed{\mathbf K \equiv \frac{d\mathbf I}{dl_\perp}} \qquad\text{(corriente por unidad de ancho; A/m)}$$
 <p>Con densidad superficial de carga móvil \(\sigma\) y velocidad \(\mathbf v\): \(\mathbf K=\sigma\mathbf v\) (mismo argumento que el paso 2, por unidad de ancho).</p>
 </div>
 
 <h3>Densidad volumétrica de corriente \(\mathbf J\)</h3>
 <div class="step"><span class="n">4</span>
-<p>Cuando la carga fluye en una región 3D, tomamos un tubito de sección \(da_\perp\) <b>perpendicular al flujo</b>. Si por él pasa \(dI\):</p>
+<p><b>Definición con un tubito.</b> Cuando la carga fluye en una región 3D, tomamos un tubito de sección \(da_\perp\) <b>perpendicular al flujo</b>. Si por él pasa \(dI\):</p>
 $$\boxed{\mathbf J \equiv \frac{d\mathbf I}{da_\perp}} \qquad\text{(corriente por unidad de área; A/m}^2\text{)}$$
 <p>Con densidad de carga móvil \(\rho\) y velocidad \(\mathbf v\): \(\mathbf J=\rho\mathbf v\).</p>
 </div>
@@ -2141,6 +2273,7 @@ $$\boxed{\mu \equiv \mu_0(1+\chi_m)}, \qquad \mu_r \equiv \frac{\mu}{\mu_0} = 1+
 
 <h3>Para vs. dia</h3>
 <div class="step"><span class="n">5</span>
+<p><b>Signo de la susceptibilidad.</b></p>
 <ul>
   <li><b>Paramagnético: \(\chi_m&gt;0\)</b>, \(\mu&gt;\mu_0\). \(\mathbf M\) apunta en el mismo sentido que \(\mathbf H\) (y que \(\B\)): refuerza el campo.</li>
   <li><b>Diamagnético: \(\chi_m&lt;0\)</b>, \(\mu&lt;\mu_0\). \(\mathbf M\) apunta en contra: debilita el campo.</li>
@@ -2302,7 +2435,7 @@ $$\int_{\text{afuera}}\E\cdot\dl = -\int_{\text{adentro}}\E\cdot\dl = \int_{\tex
 
 <h3>Qué es</h3>
 <div class="step"><span class="n">1</span>
-<p>Cuando un <b>cable se mueve dentro de un campo magnético</b>, las cargas del cable se mueven con él y sienten la fuerza magnética \(q\,\mathbf v\times\B\). Si esa fuerza tiene componente <b>a lo largo del cable</b>, empuja las cargas por el circuito: actúa como una fuente. La fem que produce se llama <b>fem de movimiento</b>:</p>
+<p><b>Las cargas se mueven con el cable.</b> Cuando un <b>cable se mueve dentro de un campo magnético</b>, las cargas del cable se mueven con él y sienten la fuerza magnética \(q\,\mathbf v\times\B\). Si esa fuerza tiene componente <b>a lo largo del cable</b>, empuja las cargas por el circuito: actúa como una fuente. La fem que produce se llama <b>fem de movimiento</b>:</p>
 $$\mathcal E = \oint \mathbf f_{\text{mag}}\cdot\dl .$$
 <p>Es el principio de los <b>generadores</b>.</p>
 </div>
@@ -2435,7 +2568,7 @@ $$W_{\text{pull}}/q = (uB)\cdot\frac{vh}{u} = vBh = \mathcal E .$$
 
 <h3>Los tres experimentos de Faraday</h3>
 <div class="step"><span class="n">1</span>
-<p>Faraday (1831) observó corriente inducida en una espira en tres situaciones:</p>
+<p><b>Qué observó.</b> Faraday (1831) observó corriente inducida en una espira en tres situaciones:</p>
 <ol>
   <li><b>Se mueve la espira</b> en un campo fijo.</li>
   <li><b>Se mueve el imán</b> y la espira queda quieta.</li>
@@ -2596,6 +2729,7 @@ $$\boxed{M_{21}=\frac{\mu_0}{4\pi}\oint_1\oint_2\frac{\dl_1\cdot\dl_2}{\sr}}$$
 
 <h3>Consecuencias</h3>
 <div class="step"><span class="n">6</span>
+<p><b>Qué nos dice la fórmula.</b></p>
 <ol>
   <li><b>\(M\) es puramente geométrico:</b> depende solo de las formas, tamaños y posiciones relativas de las espiras, no de las corrientes.</li>
   <li><b>Es simétrico:</b> la integral no cambia si se intercambian 1 y 2 (\(\dl_1\cdot\dl_2=\dl_2\cdot\dl_1\) y \(\sr\) es la misma distancia). Entonces

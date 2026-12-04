@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="katex/katex.min.css">
 <script defer src="katex/katex.min.js"></script>
 <script defer src="katex/contrib/auto-render.min.js"></script>
+<script defer src="comun.js"></script>
+<link rel="stylesheet" href="comun.css">
 <style>
   :root {
     --bg: #fbfaf7; --fg: #1f2328; --muted: #6b7280; --line: #e5e2da;
@@ -585,17 +587,8 @@
   var EXAM = new Date(2026, 11, 15);               // 15 de diciembre de 2026
   var KEY = "em2026-repaso-v1";
   var INTERVALS = [1, 2, 4, 7, 10];                // días tras «Me salió», según racha
-  var KATEX_OPTS = {
-    delimiters: [{left: "$$", right: "$$", display: true}, {left: "\\(", right: "\\)", display: false}],
-    macros: {
-      "\\sr": "\\boldsymbol{\\mathscr{R}}", "\\srh": "\\hat{\\boldsymbol{\\mathscr{R}}}", "\\srm": "\\mathscr{R}",
-      "\\E": "\\mathbf{E}", "\\B": "\\mathbf{B}", "\\F": "\\mathbf{F}", "\\r": "\\mathbf{r}", "\\rp": "\\mathbf{r}'",
-      "\\da": "\\,d\\mathbf{a}", "\\dl": "\\,d\\mathbf{l}", "\\eo": "\\varepsilon_0", "\\kc": "\\dfrac{1}{4\\pi\\varepsilon_0}"
-    },
-    throwOnError: false
-  };
   function $(id) { return document.getElementById(id); }
-  function math(el) { if (window.renderMathInElement) renderMathInElement(el, KATEX_OPTS); }
+  function math(el) { EM.math(el); }
 
   /* ---------- Fechas (locales) ---------- */
   function dstr(d) { var m = d.getMonth() + 1, x = d.getDate(); return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (x < 10 ? "0" : "") + x; }
@@ -623,26 +616,13 @@
   /* ---------- Datos de las tarjetas (leídos de la página de demostraciones) ---------- */
   var CARDS = [];  // {q, title, topic, enun, solNodes}
   function buildCards(doc) {
-    var topicOf = {}, topics = [], cur = null;
-    var nav = doc.querySelector("nav.toc");
-    if (nav) nav.querySelectorAll("h3, a[href^='#q']").forEach(function (el) {
-      if (el.tagName === "H3") { var t = el.textContent.trim(); if (t !== "Índice") { cur = t; topics.push(t); } }
-      else if (cur) topicOf[el.getAttribute("href").slice(1)] = cur;
-    });
-    doc.querySelectorAll("h2[id^='q']").forEach(function (h) {
-      if (!/^q\d+$/.test(h.id)) return;
-      var q = +h.id.slice(1), h2 = h.cloneNode(true);
-      h2.querySelectorAll(".top").forEach(function (a) { a.remove(); });
-      var enun = "", sol = [];
-      for (var n = h.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) {
-        if (n.classList.contains("enunciado")) { enun = n.innerHTML; continue; }
-        if (n.tagName === "P" && n.classList.contains("sub")) continue;   // marcadores de fin de bloque
-        sol.push(n.outerHTML);
-      }
-      CARDS.push({ q: q, title: h2.innerHTML.trim(), topic: topicOf[h.id] || "", enun: enun, sol: sol.join("\n") });
+    var D = EM.parse(doc);
+    Object.keys(D.qs).forEach(function (k) {
+      var Q = D.qs[k];
+      CARDS.push({ q: Q.q, title: Q.q + " · " + Q.title, topic: Q.topic, enun: Q.enun, sol: Q.sol });
     });
     CARDS.sort(function (a, b) { return a.q - b.q; });
-    return topics;
+    return D.topics.map(function (t) { return t.name; });
   }
   function card(q) { for (var i = 0; i < CARDS.length; i++) if (CARDS[i].q === q) return CARDS[i]; return null; }
 
@@ -733,7 +713,7 @@
       var h = a.getAttribute("href"); if (h === "#indice") { a.remove(); return; }
       a.setAttribute("href", "index.html" + h); a.target = "_blank"; a.rel = "noopener";
     });
-    math(sol);
+    EM.link(sol, { q: curQ }); math(sol);
     $("cSolWrap").classList.remove("hidden"); $("cPunteoBox").classList.remove("hidden"); $("btnShowPunteo").classList.add("hidden");
     $("showBar").classList.add("hidden"); $("rateBar").classList.remove("hidden");
     var s = st(curQ), n = nextInterval(curQ);
@@ -809,7 +789,7 @@
       rd.readAsText(f); this.value = "";
     };
     document.addEventListener("keydown", function (e) {
-      if ($("session").classList.contains("hidden") || e.target.tagName === "INPUT") return;
+      if ($("session").classList.contains("hidden") || e.target.tagName === "INPUT" || EM.isOpen()) return;
       if (!revealed && (e.key === " " || e.key === "Enter")) { e.preventDefault(); reveal(); }
       else if (revealed && (e.key === "1" || e.key === "2" || e.key === "3")) { e.preventDefault(); rate(+e.key - 1); }
       else if (e.key === "Escape") exitSession();
@@ -826,6 +806,8 @@
         if (!CARDS.length) throw new Error("sin preguntas");
         setupTopics(topics); wire(topics); renderHome();
         $("loadmsg").classList.add("hidden"); $("homeBody").classList.remove("hidden");
+        var h = location.hash.match(/^#q(\d+)$/);                       // repaso.html#q5 abre directo esa tarjeta
+        if (h && card(+h[1])) startSession([+h[1]], "Pregunta " + h[1]);
       })
       .catch(function (e) {
         var m = $("loadmsg"); m.className = "box ui err";
